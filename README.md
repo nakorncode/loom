@@ -29,13 +29,15 @@ repo/
 └── spec-scratch.md
 ```
 
-With loom, the same repository gets a fixed set of entry points and documents:
+With loom, planning and decisions have fixed places. This is the layout with Claude Code, Codex and
+OpenCode selected:
 
 ```text
 repo/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── GLOSSARY.md
+├── skills-lock.json
 ├── .loom/
 ├── .agents/skills/
 ├── .claude/skills/
@@ -49,11 +51,13 @@ repo/
     │       │   └── NN-slug.md
     │       └── review.md
     ├── decisions/
+    │   └── INDEX.md
     ├── research/
     └── handoff/
 ```
 
-Documents appear only when a piece of work needs them. Other files in the repository are left alone.
+Documents appear only when a piece of work needs them. loom does not move or delete the files a
+repository already has.
 
 ## Install
 
@@ -89,8 +93,9 @@ Run `/loom-init` once per repository. `/loom-interview` settles the open decisio
 `/loom-spec-and-implement <id>` writes the spec and does the work in one run. The alternative is
 `/loom-spec` followed by `/loom-implement <id>`.
 
-Each skill ends by recommending the next command to type. A run stops to ask you only for an
-undecided question, a blocked task, work outside a task's paths, and before anything is pushed.
+Each skill ends by recommending the next command to type. A run stops to ask you for an undecided
+question, a blocked task or a claimed task that may be your own, work outside a task's paths,
+uncommitted changes it did not make on those paths, and before pushing or opening a pull request.
 Codex writes skill names as `$name` and OpenCode writes them as `@name`.
 
 The roadmap is optional. It is a notebook of what may come next, including what will not be done and
@@ -118,7 +123,8 @@ loom targets Claude Code, Codex and OpenCode.
 The validator judges only loom's own documents: `docs/work/`, `docs/decisions/`, `docs/research/`,
 `docs/handoff/` and `docs/ROADMAP.md`. It checks file names, frontmatter, status values, superseded
 links, the decision index, the roadmap, evidence on finished tasks, a passing review on finished
-work, and that copies of repository skills have not drifted. Every other file is left alone.
+work, and that copies of repository skills have not drifted. Every other file is left alone. A file
+already inside those folders is listed in `.loom/allow` at setup.
 
 CI is off unless you ask for it. The same check runs in any CI with Git and Node:
 `node .loom/validate.mjs check`. The GitHub and GitLab jobs that setup can write have not been tried
@@ -152,8 +158,9 @@ MIT licence. The adapted skills are `loom-interview`, `loom-spec`, `loom-impleme
 "Adapted from mattpocock/skills (MIT)."
 
 Also looked at while designing loom, with no material taken as adapted:
-[OpenSpec](https://github.com/Fission-AI/OpenSpec), [spec-kit](https://github.com/github/spec-kit)
-and [microsoft/apm](https://github.com/microsoft/apm).
+[OpenSpec](https://github.com/Fission-AI/OpenSpec), [spec-kit](https://github.com/github/spec-kit),
+[BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) and
+[microsoft/apm](https://github.com/microsoft/apm).
 
 loom is installed with [vercel-labs/skills](https://github.com/vercel-labs/skills).
 

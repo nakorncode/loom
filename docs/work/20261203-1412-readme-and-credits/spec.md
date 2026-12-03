@@ -1,6 +1,6 @@
 ---
 id: 20261203-1412-readme-and-credits
-status: active
+status: done
 created: 2026-12-03T14:12:43+07:00
 kind: feature
 ---
@@ -26,7 +26,7 @@ covers.
 | D5 | The README has a short Contributing section and one badge for the test workflow. | Enough for a first release. | interview round 1, Q5 |
 | D6 | The first run is: run loom-init, settle one change with loom-interview, then run loom-spec-and-implement. | It is the shortest path that shows the whole flow. | proposed |
 | D7 | The notes on what is checked and on the roadmap stay in short form, and the link to the design spec moves under Contributing. | A quick start still has to say what setup will enforce. | proposed |
-| D8 | The surveyed tools named are OpenSpec, spec-kit, microsoft/apm and vercel-labs/skills. | They are the tools the repository records as looked at. | proposed |
+| D8 | The surveyed tools named are OpenSpec, spec-kit, BMAD-METHOD, microsoft/apm and vercel-labs/skills. | They are the tools the repository records as looked at. | proposed |
 | D9 | The badge points at the future public repository and shows nothing until it is published. | Publishing follows this work and owns no second edit for the badge. | proposed |
 
 Withdrawn: a long showcase README; an image or diagram; a single credit line; a Thai README; a
@@ -34,17 +34,17 @@ separate contributing file and issue templates.
 
 ## Acceptance
 
-- [ ] The README has sections for the reason to use loom, before and after, install, a first run, the
+- [x] The README has sections for the reason to use loom, before and after, install, a first run, the
       skills, contributing, credits and licence, and its skill table lists all nine skills.
-- [ ] Before and after is shown as two text folder trees whose after tree matches the document layout
+- [x] Before and after is shown as two text folder trees whose after tree matches the document layout
       loom checks.
-- [ ] Credits name Matt Pocock, link mattpocock/skills, state MIT, list the interview, spec,
+- [x] Credits name Matt Pocock, link mattpocock/skills, state MIT, list the interview, spec,
       implement, research and handoff skills as adapted, and name surveyed tools separately.
-- [ ] One badge shows the test workflow.
-- [ ] The install command, the Node requirement and the note that Codex and OpenCode are untried with a
+- [x] One badge shows the test workflow.
+- [x] The install command, the Node requirement and the note that Codex and OpenCode are untried with a
       model are still stated.
-- [ ] Every relative link in the README resolves to a file in the repository.
-- [ ] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
+- [x] Every relative link in the README resolves to a file in the repository.
+- [x] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
 
 ## Out of scope
 

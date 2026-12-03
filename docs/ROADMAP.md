@@ -10,7 +10,7 @@ Highest id used: R8
 |---|---|---|---|
 | R1 | Clearer skill names, a roadmap, one sync command and the pre-release fixes | 20261203-0916-rename-sync-roadmap | done |
 | R4 | Make the roadmap an optional notebook that can reject and remove plans | 20261203-1007-optional-roadmap | done |
-| R6 | README content and credits for adapted work | 20261203-1412-readme-and-credits | in progress |
+| R6 | README content and credits for adapted work | 20261203-1412-readme-and-credits | done |
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | in progress |
 | R5 | A roadmap "next" mode that recommends which item to interview and the command to run | none | not started |
 
