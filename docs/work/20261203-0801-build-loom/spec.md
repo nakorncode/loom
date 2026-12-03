@@ -20,8 +20,10 @@ and the same skills for every contributor without per-person setup.
 
 Source `D<n>` is the numbered decision of the design interview of 2026-12-03. Source `brief` is the
 rebuild brief written after that interview. Source `proposed` was not discussed in the interview:
-approving this spec decides it. Source `review` is the spec review of 2026-12-03. A row marked
-`proposed` that cites `review` was added or changed after the first approval and awaits the user.
+approving this spec decides it. Source `review` is the spec review of 2026-12-03. A row citing
+`review, approved` was added or changed after the first approval and approved by the user on
+2026-12-03 (reply "approved, send it", translated from Thai, given in the reviewing session and
+relayed to the building session).
 
 ### Settled
 
@@ -37,7 +39,7 @@ approving this spec decides it. Source `review` is the spec review of 2026-12-03
 | S8 | The validator is one Node file with no dependencies, run by both the local hook and CI. | One rule set, nothing to install. | D8 |
 | S9 | The validator blocks Markdown files and agent scratch folders outside an allowlist, and malformed loom documents. It does not judge code. `loom-init` seeds the allowlist with the documents that already exist. | Stray files are the original complaint; existing documents must keep working. | D9 |
 | S10 | `loom-shape` embeds the maintainer's customised grilling round format, with attribution to mattpocock/skills (MIT). | The format is proven and the pack must not depend on a personal skill. | D10 |
-| S11 | Every decision record is kept. A replaced one is marked superseded and links its successor. A separate command generates a short index of the records in force, and the validator refuses a stale one. | Full history without making an agent read dead decisions. A commit hook that writes files is awkward and CI cannot write. | D11; review, proposed |
+| S11 | Every decision record is kept. A replaced one is marked superseded and links its successor. A separate command generates a short index of the records in force, and the validator refuses a stale one. | Full history without making an agent read dead decisions. A commit hook that writes files is awkward and CI cannot write. | D11; review, approved |
 | S12 | `loom-do` works one task at a time, one commit per task, with no parallel mode and no worktrees. | The first release favours predictability. | D12 |
 | S13 | `loom-do` works on one branch per work item and asks before pushing or opening a pull request. A person merges. A repository without a remote stops at the commit. | Outward actions stay with people. | D13 |
 | S14 | Specs and tasks exist only as files in the repository. Issue trackers are a possible later mode. | One source of truth. | D14 |
@@ -53,28 +55,28 @@ approving this spec decides it. Source `review` is the spec review of 2026-12-03
 | M3 | A task names what blocks it, which paths it owns and the command that verifies it. It closes only with that command's real output as evidence. | No claim without proof. | brief |
 | M4 | A spec contains no source paths and no code, and every decision names its source. | Paths go stale; an unsourced decision was made by nobody. | brief |
 | M5 | The interview record separates verified facts from unverified ones. | A guess must not harden into a decision. | brief |
-| M6 | Work item status is `open` (awaiting approval), `active` (approved), `done` or `dropped`. Task status is `open`, `claimed`, `blocked`, `done` or `dropped`. | Approval becomes visible in the file. `claimed` marks work in progress; others see it only once the branch is pushed. | proposed; review, proposed |
+| M6 | Work item status is `open` (awaiting approval), `active` (approved), `done` or `dropped`. Task status is `open`, `claimed`, `blocked`, `done` or `dropped`. | Approval becomes visible in the file. `claimed` marks work in progress; others see it only once the branch is pushed. | proposed; review, approved |
 | M7 | A work item whose tasks are all `done` or `dropped` still needs its review record before it can be `done`. | The previous pack routed finished tasks past the review. | brief, proposed |
 | M8 | A decision that binds later work gets its own record outside the work item; the spec points to it. Decisions local to one work item stay in its spec. | Written once, and the index stays short. | proposed |
 | M9 | Beside work items the repository holds only decision records, research records, handoff records and a glossary. Research and handoff records name their work item and can be superseded. | A fixed set is what makes the validator possible. | brief, proposed |
 | M10 | `loom-init` writes one managed block in `AGENTS.md`. It makes `CLAUDE.md` import `AGENTS.md`; an existing `CLAUDE.md` gains only that line. | Claude Code skips `AGENTS.md` when a `CLAUDE.md` exists. | brief |
-| M11 | Decision, research and handoff records are named `YYYYMMDD-HHmm-<slug>`, like work items. | Sequential numbers collide across branches. | review, proposed |
+| M11 | Decision, research and handoff records are named `YYYYMMDD-HHmm-<slug>`, like work items. | Sequential numbers collide across branches. | review, approved |
 
 ### Behaviour
 
 | # | Decision | Why | Source |
 |---|---|---|---|
 | B1 | Each template has one owning skill, and each skill refers to its own files in a way that still resolves after installation. | Copied templates drifted and some references broke. | brief |
-| B2 | The skills and validator need only Git, Node and the `skills` CLI. The GitHub CLI is optional: without it `loom-do` prints the manual push and pull request steps. | The previous pack needed a search tool without saying so. | brief, proposed; review, proposed |
-| B3 | `loom-init` copies the validator into the target repository, where it is committed. The validator carries a version; running `loom-init` again replaces an older copy and keeps a newer one. | The hook and CI must work on a fresh clone, and a copy needs an upgrade path. | proposed; review, proposed |
+| B2 | The skills and validator need only Git, Node and the `skills` CLI. The GitHub CLI is optional: without it `loom-do` prints the manual push and pull request steps. | The previous pack needed a search tool without saying so. | brief, proposed; review, approved |
+| B3 | `loom-init` copies the validator into the target repository, where it is committed. The validator carries a version; running `loom-init` again replaces an older copy and keeps a newer one. | The hook and CI must work on a fresh clone, and a copy needs an upgrade path. | proposed; review, approved |
 | B4 | A commit check judges the content being committed, not the working tree. | A fixed working copy must not let a broken commit through. | brief |
 | B5 | `loom-equip` offers find, add, create, check, remove and update. Before the user approves a third-party skill it shows that skill's scripts and requested permissions. | A repository skill runs on every contributor's machine. | brief |
 | B6 | Before creating a skill, `loom-equip` applies a creation gate that includes a name-collision check. | A personal skill of the same name silently wins in Claude Code. | brief, proposed |
 | B7 | `loom-init` and `loom-equip` report personal skills that would shadow a repository skill, and remove them only on request. | Leftover global copies confuse results. | brief, proposed |
-| B8 | After the last task, the session running `loom-do`, or the `loom-reviewer` profile when present, checks the diff from the branch point against every acceptance item and the repository's written rules, and writes the review record. A blocking finding becomes a task. The person who merges is the independent review. | A required record needs a stated content and author. | review, proposed |
-| B9 | CI runs the validator over the whole checkout on pushes and pull requests. `loom-init` recommends requiring that check through branch protection. | It is the only layer that binds a contributor who never enabled the hook. | review, proposed |
-| B10 | The allowlist is `.loom/allow`: one pattern per line, `*` within a folder, `**` across folders, `#` comments, read from the content being checked. CI flags every pull request that changes the allowlist, the validator or the loom workflow, and `loom-init` recommends code owners for them. The flag informs; required review is the control, because a pull request can also change the workflow. | An agent can edit the allowlist to pass. | proposed; review, proposed |
-| B11 | After setup `loom-init` tells the user, for each chosen harness, which files it received, how to prepare it and how to use its orchestration features. Every harness gets the shared skills and `AGENTS.md`. Claude Code also gets its skill copies and the import line. Claude Code and OpenCode get agent profiles only when chosen; Codex gets no profile file in this release. | Contributors need to know how to run the workflow in their own harness. | review, proposed |
+| B8 | After the last task, the session running `loom-do`, or the `loom-reviewer` profile when present, checks the diff from the branch point against every acceptance item and the repository's written rules, and writes the review record. A blocking finding becomes a task. The person who merges is the independent review. | A required record needs a stated content and author. | review, approved |
+| B9 | CI runs the validator over the whole checkout on pushes and pull requests. `loom-init` recommends requiring that check through branch protection. | It is the only layer that binds a contributor who never enabled the hook. | review, approved |
+| B10 | The allowlist is `.loom/allow`: one pattern per line, `*` within a folder, `**` across folders, `#` comments, read from the content being checked. CI flags every pull request that changes the allowlist, the validator or the loom workflow, and `loom-init` recommends code owners for them. The flag informs; required review is the control, because a pull request can also change the workflow. | An agent can edit the allowlist to pass. | proposed; review, approved |
+| B11 | After setup `loom-init` tells the user, for each chosen harness, which files it received, how to prepare it and how to use its orchestration features. Every harness gets the shared skills and `AGENTS.md`. Claude Code also gets its skill copies and the import line. Claude Code and OpenCode get agent profiles only when chosen; Codex gets no profile file in this release. | Contributors need to know how to run the workflow in their own harness. | review, approved |
 
 Withdrawn: a router skill, a combined spec-and-do skill (D1); an own installer, APM (D3); a graphical
 setup (D5); parallel tasks and worktrees (D12); an issue tracker as the store (D14).
