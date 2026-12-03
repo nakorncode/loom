@@ -1,6 +1,6 @@
 ---
 id: 20261203-0843-shorter-flow
-status: active
+status: done
 created: 2026-12-03T08:43:44+07:00
 kind: feature
 ---
@@ -30,12 +30,12 @@ Withdrawn: the approval wait after the spec, and the exact-word gate after the i
 
 ## Acceptance
 
-- [ ] The pack holds eight skills, listing it shows `loom-init` only, and setup installs the other seven.
-- [ ] No loom skill waits for approval of a spec or for an exact word.
-- [ ] Every loom skill ends by naming one next step.
-- [ ] A run of the new flow in a scratch project closes a work item without an approval stop and reports
+- [x] The pack holds eight skills, listing it shows `loom-init` only, and setup installs the other seven.
+- [x] No loom skill waits for approval of a spec or for an exact word.
+- [x] Every loom skill ends by naming one next step.
+- [x] A run of the new flow in a scratch project closes a work item without an approval stop and reports
       the proposed choices.
-- [ ] This repository's installed copies, lock file and instruction block match the pack.
+- [x] This repository's installed copies, lock file and instruction block match the pack.
 
 ## Out of scope
 
