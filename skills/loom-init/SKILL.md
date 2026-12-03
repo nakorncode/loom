@@ -53,5 +53,13 @@ shadow repository skills, and acting on them is the user's choice. List the path
 `.loom/allow` so the user can prune it.
 
 Show `git status`, then ask whether to commit. Contributors get the setup only once it is committed.
-End by naming one next step: `loom-shape` for the first piece of work.
 When it fails, quote the error and stop.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Recommend `loom-interview` for the first piece of work. The alternative is `loom-roadmap` when there
+are many plans to lay out first.

@@ -11,10 +11,10 @@ const work = 'docs/work/20260105-0900-greeting-flag';
 test('every template exists in its owning skill', () => {
   for (const path of [
     'loom-init/templates/agents-block.md', 'loom-init/templates/allow',
-    'loom-init/templates/glossary.md', 'loom-shape/templates/interview.md',
+    'loom-init/templates/glossary.md', 'loom-interview/templates/interview.md',
     'loom-spec/templates/spec.md', 'loom-spec/templates/task.md',
-    'loom-spec/templates/decision.md', 'loom-do/templates/review.md',
-    'loom-research/templates/research.md', 'loom-handoff/templates/handoff.md',
+    'loom-spec/templates/decision.md', 'loom-implement/templates/review.md',
+    'loom-research/templates/research.md', 'loom-roadmap/templates/roadmap.md', 'loom-handoff/templates/handoff.md',
   ]) assert.ok(existsSync(join(root, 'skills', path)), path);
 });
 

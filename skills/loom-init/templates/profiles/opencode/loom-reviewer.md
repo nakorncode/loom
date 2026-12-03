@@ -1,5 +1,5 @@
 ---
-description: Reviews the diff of a loom work item against its spec. Use when loom-do asks for a review.
+description: Reviews the diff of a loom work item against its spec. Use when loom-implement asks for a review.
 mode: subagent
 ---
 

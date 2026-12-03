@@ -4,7 +4,8 @@
   `AGENTS.md`, and `.claude/agents/loom-*.md` when profiles are on.
 - **Prepare:** open the repository and accept the workspace trust dialog. A personal skill of the
   same name beats the repository's, so remove or rename the ones reported.
-- **Use:** type `/loom-shape`, `/loom-spec`, `/loom-do`, or `/loom-spec-and-do`.
+- **Use:** type `/loom-roadmap`, `/loom-interview`, `/loom-spec`, `/loom-implement` or
+  `/loom-spec-and-implement`.
 - **Orchestrate:** keep decisions and commits in the main session and send searches or one task to a
   subagent. Project agents outrank personal ones of the same name; set `model` in the agent file or
   leave it out to inherit.

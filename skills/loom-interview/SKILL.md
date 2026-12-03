@@ -1,12 +1,12 @@
 ---
-name: loom-shape
+name: loom-interview
 description: Interview the user in rounds until every open decision is settled, and record the interview in a work item. Use when the user wants to shape, plan or stress-test a feature or change before a spec.
 license: MIT
 metadata:
   internal: true
 ---
 
-# loom-shape
+# loom-interview
 
 Interview the user relentlessly until you reach a shared understanding. Map it as a **design tree**:
 every decision branches into the decisions that hang off it.
@@ -17,7 +17,8 @@ Adapted from mattpocock/skills (MIT).
 
 The interview lives in `docs/work/<id>/interview.md`, `<id>` being `YYYYMMDD-HHmm-<slug>` from the
 current time. Continue the existing folder when the topic already has one; otherwise create it from
-`templates/interview.md` (beside this file). Update it after every round. Write it in English,
+`templates/interview.md` (beside this file). Update it after every round. When `docs/ROADMAP.md` has a row for this topic, put the work item id
+in its Work column and run `node .loom/validate.mjs roadmap`. Write it in English,
 recording each answer faithfully and translating it when the chat is in another language.
 
 ## Rounds
@@ -73,13 +74,13 @@ The interview is done when the frontier is empty. Post one summary in the chat l
 - **Out of scope / open items.**
 - **Risk and undo:** what can be reverted and what cannot.
 
-End the summary with this choice:
+## Next step
 
-- **A:** write the spec and do the work now (`loom-spec-and-do`). Recommend this.
-- **B:** write the spec only (`loom-spec`).
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
 
-When the work should happen in a fresh session, add **C:** save a handoff (`loom-handoff`).
-
-`go` or `do it` means A. A reply that contains a correction or a new answer updates the summary and
-offers the choice again, even if it also names a letter. Otherwise a letter starts that skill for
-this work item at once.
+After the summary recommend `loom-spec-and-implement <id>`, which writes the spec and does the work.
+The alternatives are `loom-spec <id>` for the spec only and, when the work belongs in a fresh
+session, `loom-handoff`. A reply that corrects or adds an answer updates the record and the summary,
+then recommends again.
