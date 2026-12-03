@@ -30,8 +30,9 @@ commits.
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
 it one), a blocked task, a claimed task that may be your own,
 a change outside a task's `owns` (including another uncommitted change a
-task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, and
-before pushing or opening a pull request. Otherwise keep going until step 5.
+task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, a merge
+that is not safe (step 5), and before pushing or opening a pull request. Otherwise keep going until
+step 5.
 
 ## 2. Next task
 
@@ -65,8 +66,8 @@ Return to step 2.
 
 ## 4. Review
 
-You run the review, or the `loom-reviewer` profile when present; the person who merges is the
-independent review. Review the diff from the branch point against two things: the spec (every acceptance item, checked by
+You run the review, or the `loom-reviewer` profile when present; the independent review is the person
+who merges, or who reads the report where the repository finishes by merging. Review the diff from the branch point against two things: the spec (every acceptance item, checked by
 running or reading, and ticked when it holds) and the repository's written rules. Write `review.md` from `templates/review.md`
 beside this file.
 
@@ -78,12 +79,33 @@ validator and commit.
 ## 5. Hand over
 
 Report the tasks closed, the review verdict, and every decision marked `proposed` so the user can
-check those choices before merging.
+check those choices.
+
+The `finish` value in `.loom/config.json` says how a work item whose review verdict is `pass` ends:
+`branch`, also when the value or the file is missing, or `merge`. The user's words in this run may
+choose the other one, for this run only.
+
+### branch
 
 With a git remote, ask before pushing the branch and opening a pull request. A person merges it. The
 GitHub CLI is optional: when `gh` is missing or not signed in, print the push command and tell the
 user to open the pull request on the hosting site. Without a remote, stop at the commit and report the
 branch.
+
+### merge
+
+Merge without asking. The default branch is the one the remote's head names, otherwise the local
+`main` or `master`; ask when neither or both exist. With a remote, fetch first. The merge is not safe,
+so stop and ask, when any of these holds:
+
+- the fetch fails, or the local default branch is behind its remote branch;
+- the default branch is not an ancestor of `loom/<id>`, so a fast-forward is impossible;
+- `git log <default>..loom/<id>` lists a commit this work item did not make.
+
+Otherwise run `git switch <default>`, `git merge --ff-only loom/<id>`,
+`node .loom/validate.mjs check` and `git branch -d loom/<id>`, going on only while each succeeds. When
+one fails, quote it, say which branch holds the work and stop. Never push: with a remote, print the
+push command for the user to run and ask nothing. Report the commits now on the default branch.
 
 ## Agents
 

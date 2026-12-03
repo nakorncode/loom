@@ -29,6 +29,7 @@ Stop to ask the user only for:
 - a blocked task, or a claimed task that may be your own,
 - a change outside a task's owned paths,
 - a path a task owns that already holds uncommitted changes you did not make,
+- a merge that is not safe, where the repository finishes by merging,
 - pushing or opening a pull request.
 
 A choice you made yourself is marked `proposed` in the spec and does not stop the run.
@@ -36,7 +37,7 @@ A choice you made yourself is marked `proposed` in the spec and does not stop th
 ## Report
 
 Finish with the work item, its commits, the review verdict, and every `proposed` decision so the user
-can check them before merging.
+can check them before merging, or afterwards where the repository finishes by merging.
 
 ## Next step
 
