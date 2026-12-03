@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [skills/loom-init/assets, tests/validate.test.mjs, tests/fixtures/sample-repo]
 verify: node --test tests/validate.test.mjs
@@ -15,12 +15,12 @@ copy and refuses overlapping wildcard ownership.
 
 ## Acceptance
 
-- [ ] A roadmap with a wrong status is refused, `roadmap` rewrites it, and each status follows its work item.
-- [ ] `index` refuses to replace an index without the generated header.
-- [ ] A skill only under `.claude/skills` is reported unless allowlisted.
-- [ ] Two open tasks owning `src/*.js` and `src/a.js`, or `src/**/*.ts` and `src/lib/a.ts`, are refused.
-- [ ] An allowlisted skill folder is exempt from the drift check, locked or not.
-- [ ] `controls` flags a changed validator and a changed workflow, each proven by a test.
+- [x] A roadmap with a wrong status is refused, `roadmap` rewrites it, and each status follows its work item.
+- [x] `index` refuses to replace an index without the generated header.
+- [x] A skill only under `.claude/skills` is reported unless allowlisted.
+- [x] Two open tasks owning `src/*.js` and `src/a.js`, or `src/**/*.ts` and `src/lib/a.ts`, are refused.
+- [x] An allowlisted skill folder is exempt from the drift check, locked or not.
+- [x] `controls` flags a changed validator and a changed workflow, each proven by a test.
 
 ## Notes
 
@@ -49,3 +49,11 @@ Index: refuse (exit 1) when `docs/decisions/INDEX.md` exists and does not start 
 comment line.
 
 ## Evidence
+
+```
+$ node --test tests/validate.test.mjs
+ℹ tests 46
+ℹ pass 46
+ℹ fail 0
+exit 0
+```

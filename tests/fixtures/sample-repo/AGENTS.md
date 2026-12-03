@@ -8,10 +8,10 @@ English.
 
 | To | Use the skill |
 |---|---|
-| settle open questions | `loom-shape` |
+| settle open questions | `loom-interview` |
 | write a spec and its tasks | `loom-spec` |
-| work the tasks | `loom-do` |
-| write the spec and do the work in one run | `loom-spec-and-do` |
+| work the tasks | `loom-implement` |
+| write the spec and do the work in one run | `loom-spec-and-implement` |
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
