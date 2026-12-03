@@ -1,6 +1,6 @@
 ---
 id: 20261203-0916-rename-sync-roadmap
-status: active
+status: done
 created: 2026-12-03T09:37:18+07:00
 kind: feature
 ---
@@ -40,6 +40,9 @@ made while writing or building, checked by the person who merges.
 | W13 | An allowlisted skill folder is exempt from the drift check, locked or not. | A repository with existing edited skills must still pass after setup, and allowlist changes are flagged. | proposed |
 | W14 | The index command refuses to replace an index it did not generate. | A hand-written file belongs to its author. | proposed |
 | W15 | An existing roadmap file that is allowlisted is neither checked nor rewritten. | Setup must not break a repository that already has one. | proposed |
+| W16 | Setup keeps an existing pack skill that is missing from the lock file and reports it. | It may hold local work, and setup cannot tell. | proposed |
+| W17 | Two ownership entries that both hold wildcards are compared by their literal folders only. | Refusing a doubtful pair is safer than accepting it. | proposed |
+| W18 | The ending and sequential-work decision records name the roadmap start and the new skill name; the first was clarified in place before it was ever merged. | The rule must match what the skills do. | proposed |
 
 Withdrawn: symbolic links for installed copies; a hand-ticked roadmap; one file per roadmap item;
 the lettered choice and the bare reply that started the next skill; the roadmap running several items
@@ -47,29 +50,29 @@ by itself.
 
 ## Acceptance
 
-- [ ] The pack folder holds nine skills, the three renamed ones under their new names, and no living
+- [x] The pack folder holds nine skills, the three renamed ones under their new names, and no living
       file outside closed records still uses an old name.
-- [ ] Every skill states that it ends with one recommended command and at most two alternatives for
+- [x] Every skill states that it ends with one recommended command and at most two alternatives for
       the harness in use, and none offers a lettered choice or a bare-word start.
-- [ ] One command refreshes the installed copies, the lock file and the installed validator, removes
+- [x] One command refreshes the installed copies, the lock file and the installed validator, removes
       copies of renamed skills, and the test comparing copies with sources passes afterwards.
-- [ ] A setup rerun that adds a harness keeps a locally edited skill, and setup succeeds with a locked
+- [x] A setup rerun that adds a harness keeps a locally edited skill, and setup succeeds with a locked
       third-party skill that lacked a copy.
-- [ ] Setup refuses an instructions file with an unpaired marker and changes nothing in it.
-- [ ] Setup leaves the hook path alone when any active hook exists, and says so.
-- [ ] On Windows, setup does not run a program named like the package runner found in the repository.
-- [ ] The index command keeps a hand-written index.
-- [ ] A skill present in only the Claude Code folder is reported.
-- [ ] Overlapping ownership written with wildcards is refused.
-- [ ] The skill checking helper reports the same result from a subfolder, and its inspection shows
+- [x] Setup refuses an instructions file with an unpaired marker and changes nothing in it.
+- [x] Setup leaves the hook path alone when any active hook exists, and says so.
+- [x] On Windows, setup does not run a program named like the package runner found in the repository.
+- [x] The index command keeps a hand-written index.
+- [x] A skill present in only the Claude Code folder is reported.
+- [x] Overlapping ownership written with wildcards is refused.
+- [x] The skill checking helper reports the same result from a subfolder, and its inspection shows
       permissions of a file starting with a byte order mark and fails when it finds no frontmatter.
-- [ ] The building skill says how to resume a task it had claimed, and the seeded glossary no longer
+- [x] The building skill says how to resume a task it had claimed, and the seeded glossary no longer
       defines the interview term differently.
-- [ ] A roadmap with a wrong status is refused, the roadmap command rewrites it, and each status
+- [x] A roadmap with a wrong status is refused, the roadmap command rewrites it, and each status
       follows its work item.
-- [ ] A change to the validator or the workflow is flagged, proven by a test.
-- [ ] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
-- [ ] This repository has a roadmap listing this work, publishing and the deferred harness trial.
+- [x] A change to the validator or the workflow is flagged, proven by a test.
+- [x] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
+- [x] This repository has a roadmap listing this work, publishing and the deferred harness trial.
 
 ## Out of scope
 

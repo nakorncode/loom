@@ -6,7 +6,7 @@ Status is written by `node .loom/validate.mjs roadmap`.
 
 | ID | Item | Work | Status |
 |---|---|---|---|
-| R1 | Clearer skill names, a roadmap, one sync command and the pre-release fixes | 20261203-0916-rename-sync-roadmap | in progress |
+| R1 | Clearer skill names, a roadmap, one sync command and the pre-release fixes | 20261203-0916-rename-sync-roadmap | done |
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | in progress |
 
 ## Later
