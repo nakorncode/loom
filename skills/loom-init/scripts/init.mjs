@@ -112,9 +112,11 @@ function describeHarnesses(config) {
 
 function installSkills(config, source) {
   const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
-  const earlier = Object.keys(lock).filter((name) => name.startsWith('loom-'));
+  const earlier = SKILLS.filter((name) => lock[name]);
   const bases = ['.agents/skills', ...(config.harnesses.includes('claude-code') ? ['.claude/skills'] : [])];
-  const missing = SKILLS.filter((s) => !lock[s] || bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
+  // A project-level install of loom-init is locked too, so every shared folder needs its copy.
+  const managed = lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS;
+  const missing = managed.filter((s) => !lock[s] || bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
   if (!missing.length) return;
   // The codex target is the shared .agents/skills directory, which every setup keeps.
   const agents = [...new Set(['codex', ...config.harnesses])];

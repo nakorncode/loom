@@ -144,6 +144,20 @@ test('setup names what each harness received and where its advice is', (t) => {
   assert.match(out, /protect\.md/);
 });
 
+test('setup works after loom-init was installed into the repository itself', (t) => {
+  const dir = setup(t);
+  const windows = process.platform === 'win32';
+  const args = ['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--skill', 'loom-init', '-a', 'claude-code', '--copy', '-y'];
+  const added = windows
+    ? spawnSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true })
+    : spawnSync('npx', args, { cwd: dir, encoding: 'utf8' });
+  assert.equal(added.status, 0, added.stdout + added.stderr);
+  const out = run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.doesNotMatch(out.stdout, /to an existing setup/);
+  assert.ok(existsSync(join(dir, '.agents/skills/loom-init/SKILL.md')));
+});
+
 test('adding skills to an existing setup says the earlier ones were not updated', (t) => {
   const dir = setup(t);
   assert.equal(run(dir, '--harnesses', 'codex').status, 0);
