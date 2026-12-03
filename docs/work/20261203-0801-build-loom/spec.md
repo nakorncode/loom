@@ -28,7 +28,9 @@ approved by the user on 2026-12-03 (reply "approved, send it", translated from T
 reviewing session and relayed to the building session). Source `shorter-flow` is the work item
 `20261203-0843-shorter-flow`, whose decisions the user approved the same day. Source
 `rename-sync-roadmap` is the work item `20261203-0916-rename-sync-roadmap`, which renamed three
-skills, added the roadmap skill and withdrew the trial in a second harness.
+skills, added the roadmap skill and withdrew the trial in a second harness. Source
+`lighter-validation` is the work item `20261203-1023-lighter-validation`, which limited the check to
+loom's own documents and made CI opt-in.
 
 ### Settled
 
@@ -38,11 +40,11 @@ skills, added the roadmap skill and withdrew the trial in a second harness.
 | S2 | Installing the pack lists only `loom-init`. It installs the other eight into the target repository, where they are committed. | A contributor who clones needs no setup. | D2; shorter-flow, approved; rename-sync-roadmap |
 | S3 | Distribution uses the `skills` CLI in copy mode with a committed lock file. loom ships no installer. | An own installer is code to maintain. | D3 |
 | S4 | The first release supports Claude Code, Codex and OpenCode. | These are the harnesses to be served first. | D4 |
-| S5 | `loom-init` is a short text interview in chat with lettered options, a recommendation and loose answers. It asks which harnesses and which extras: CI check (default on), local commit hook (default on), agent profiles (default off). Running it again changes nothing that is already right. | Setup stays readable in any harness and is safe to repeat. | D5 |
+| S5 | `loom-init` is a short text interview in chat with lettered options, a recommendation and loose answers. It asks which harnesses and which extras: local commit hook (default on), CI check for GitHub or GitLab (default off), agent profiles (default off). Running it again changes nothing that is already right. | Setup stays readable in any harness and is safe to repeat. | D5; lighter-validation |
 | S6 | Agent profiles are optional, prefixed `loom-`, and name no model unless the repository owner picks one. Every skill works without them. | Contributors are not locked to a vendor or a plan. | D6 |
 | S7 | Repository documents are English only. Chat follows the user's language. No skill hard-codes headings in another language. | One readable history for a mixed team. | D7, brief |
-| S8 | The validator is one Node file with no dependencies, run by both the local hook and CI. | One rule set, nothing to install. | D8 |
-| S9 | The validator blocks Markdown files and agent scratch folders outside an allowlist, and malformed loom documents. It does not judge code. `loom-init` seeds the allowlist with the documents that already exist. | Stray files are the original complaint; existing documents must keep working. | D9 |
+| S8 | The validator is one Node file with no dependencies, run by the local hook and by CI where it is chosen. | One rule set, nothing to install. | D8; lighter-validation |
+| S9 | The validator checks only loom's own documents and the skill copies. It does not judge code or files elsewhere. `loom-init` seeds the allowlist with existing documents in loom's folders that do not follow the layout. | One pattern for records, without getting in the way of a repository. | D9; lighter-validation |
 | S10 | `loom-interview` embeds the maintainer's customised grilling round format, with attribution to mattpocock/skills (MIT). | The format is proven and the pack must not depend on a personal skill. | D10 |
 | S11 | Every decision record is kept. A replaced one is marked superseded and links its successor. A separate command generates a short index of the records in force, and the validator refuses a stale one. | Full history without making an agent read dead decisions. A commit hook that writes files is awkward and CI cannot write. | D11; review, approved |
 | S12 | `loom-implement` works one task at a time, one commit per task, with no parallel mode and no worktrees. | The first release favours predictability. | D12 |
@@ -79,7 +81,7 @@ skills, added the roadmap skill and withdrew the trial in a second harness.
 | B6 | Before creating a skill, `loom-equip` applies a creation gate that includes a name-collision check. | A personal skill of the same name silently wins in Claude Code. | brief, proposed |
 | B7 | `loom-init` and `loom-equip` report personal skills that would shadow a repository skill, and remove them only on request. | Leftover global copies confuse results. | brief, proposed |
 | B8 | After the last task, the session running `loom-implement`, or the `loom-reviewer` profile when present, checks the diff from the branch point against every acceptance item and the repository's written rules, and writes the review record. A blocking finding becomes a task. The person who merges is the independent review. | A required record needs a stated content and author. | review, approved |
-| B9 | CI runs the validator over the whole checkout on pushes and pull requests. `loom-init` recommends requiring that check through branch protection. | It is the only layer that binds a contributor who never enabled the hook. | review, approved |
+| B9 | Where CI is chosen, it runs the validator over the whole checkout on pull or merge requests and on pushes to the default branch, and `loom-init` recommends requiring that check through branch protection where the hosting plan allows it. | It is the only layer that binds a contributor who never enabled the hook, and it costs the owner. | review, approved; lighter-validation |
 | B10 | The allowlist is `.loom/allow`: one pattern per line, `*` within a folder, `**` across folders, `#` comments, read from the content being checked. CI flags every pull request that changes the allowlist, the validator or the loom workflow, and `loom-init` recommends code owners for them. The flag informs; required review is the control, because a pull request can also change the workflow. | An agent can edit the allowlist to pass. | proposed; review, approved |
 | B11 | After setup `loom-init` tells the user, for each chosen harness, which files it received, how to prepare it and how to use its orchestration features. Every harness gets the shared skills and `AGENTS.md`. Claude Code also gets its skill copies and the import line. Claude Code and OpenCode get agent profiles only when chosen; Codex gets no profile file in this release. | Contributors need to know how to run the workflow in their own harness. | review, approved |
 
@@ -96,15 +98,13 @@ Install and setup
 - [ ] Right after setup, a repository with existing documents passes the validator.
 - [ ] For each chosen harness, setup ends by listing what that harness received and giving its setup and
       orchestration advice.
-- [ ] Setup recommends branch protection for the CI check and code owners for the allowlist, the
-      validator and the workflow.
+- [ ] With CI on, setup recommends branch protection for the CI check and code owners for the
+      allowlist, the validator and the workflow.
 - [ ] Running setup again over an older validator updates it, and a newer one is kept.
 Validator, each with a passing and a failing test, all passing on Windows
 
-- [ ] An ordinary documentation file recorded in the allowlist is accepted.
-- [ ] A root to-do file, a versioned plan file, a stray plans folder and a scratch folder are refused.
-- [ ] A cycle of blocking tasks is refused.
-- [ ] A task owning a folder and another owning a file inside it are refused while both are open.
+- [ ] A file inside loom's folders that is recorded in the allowlist is accepted.
+- [ ] A misnamed document inside loom's folders is refused, and files elsewhere are accepted.
 - [ ] A staged malformed document is refused even when the working copy is correct.
 - [ ] A work item cannot be `done` without a review record.
 - [ ] A repository skill whose copies differ from each other or from the lock file is reported,
@@ -114,7 +114,8 @@ Validator, each with a passing and a failing test, all passing on Windows
 
 CI
 
-- [ ] On a clone with no hook enabled, the CI check refuses a pull request that adds a stray file.
+- [ ] On a clone with no hook enabled, the opted-in CI check refuses a pull request that adds a
+      misnamed record.
 - [ ] A pull request that changes the allowlist, the validator or the loom workflow is flagged.
 
 Workflow

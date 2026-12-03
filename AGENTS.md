@@ -16,7 +16,7 @@ acceptance list and the delivery order.
   `node scripts/sync-skills.mjs`.
 - Adapted material keeps its attribution line: `Adapted from mattpocock/skills (MIT).`
 
-<!-- loom:start v:2 -->
+<!-- loom:start v:3 -->
 ## Working with loom
 
 Specs, tasks and decisions live in the repository. Chat in the user's language; write documents in
@@ -36,8 +36,11 @@ English.
 - Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`),
   `docs/decisions/`, `docs/research/`, `docs/handoff/`, `docs/ROADMAP.md`, `GLOSSARY.md`. `<id>` is
   `YYYYMMDD-HHmm-<slug>`.
-- Create only the files the current task needs. A new Markdown file elsewhere needs a line in
-  `.loom/allow`, added with the user's agreement.
+- Create only the files the current task needs, and keep loom's notes inside the work item. Leave
+  documents and folders of other tools alone.
+- loom checks `docs/work/`, `docs/decisions/`, `docs/research/`, `docs/handoff/` and
+  `docs/ROADMAP.md`. A file there that does not follow the layout needs a line in `.loom/allow`, added
+  with the user's agreement.
 - `status` in frontmatter is the only record of progress. Closed work stays where it is.
 - After a work item's status changes, refresh the roadmap with `node .loom/validate.mjs roadmap`.
 - Check documents with `node .loom/validate.mjs check`.

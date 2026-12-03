@@ -24,13 +24,26 @@ npx skills@1.10.0 add nakorncode/loom -g
 ```
 
 2. Open a git repository with your agent and run `loom-init`. It asks two questions, then installs
-   the other skills, a document validator and the shared instructions into that repository.
+   the other skills, a document validator and the shared instructions into that repository. The commit
+   check is on by default; a CI job for GitHub or GitLab is opt-in.
 3. Commit the result. Contributors who clone the repository get the skills with no setup. Each clone
    enables the commit check once:
 
 ```bash
 git config core.hooksPath .loom/hooks
 ```
+
+## What is checked
+
+The validator judges only loom's own documents: `docs/work/`, `docs/decisions/`, `docs/research/`,
+`docs/handoff/` and `docs/ROADMAP.md`. It checks file names, frontmatter, status values, superseded
+links, the decision index, the roadmap, evidence on finished tasks and a passing review on finished
+work, and that copies of repository skills have not drifted. Every other file in your repository is
+left alone. A file inside those folders that predates loom is listed in `.loom/allow` at setup.
+
+CI is off unless you ask for it. The same check runs in any CI with Git and Node:
+`node .loom/validate.mjs check`. The GitHub and GitLab jobs setup can write have not been tried on
+those services in their current shape.
 
 ## Skills
 

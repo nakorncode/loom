@@ -4,7 +4,7 @@
     "codex",
     "opencode"
   ],
-  "ci": true,
+  "ci": "github",
   "hook": true,
   "profiles": false,
   "model": "none"

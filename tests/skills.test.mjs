@@ -137,3 +137,11 @@ test('the roadmap is optional, records rejected plans and keeps ids from being r
   assert.match(template, /^Highest id used: R\d+$/m);
   assert.match(template, /^## Not doing$/m);
 });
+
+test('this repository carries the managed block and workflow that setup writes', () => {
+  // Setup appends the hook line just before the end marker.
+  const [block] = read(join(skills, 'loom-init/templates/agents-block.md')).split('<!-- loom:end -->');
+  assert.ok(read(join(root, 'AGENTS.md')).includes(block), 'AGENTS.md is behind the block template');
+  assert.equal(read(join(root, '.github/workflows/loom.yml')),
+    read(join(skills, 'loom-init/templates/loom.yml')).replace('__DEFAULT_BRANCH__', '"main"'));
+});
