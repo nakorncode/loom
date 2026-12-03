@@ -59,32 +59,44 @@ test('the sample repository passes, in the working tree and staged', (t) => {
   r.passes('--staged');
 });
 
-test('an allowlisted ordinary document is accepted and an unlisted one refused', (t) => {
+test('an allowlisted file inside a loom folder is accepted and an unlisted one refused', (t) => {
   const r = repo(t);
+  r.write('docs/decisions/0001-old.md', '# old\n');
+  r.refuses(/docs\/decisions\/0001-old\.md: record file must be named/);
+  r.write('.loom/allow', 'docs/decisions/0001-old.md\n');
   r.passes();
-  r.write('.loom/allow', '');
-  r.refuses(/docs\/guides\/api\.md: Markdown outside/);
 });
 
-for (const path of ['TODO.md', 'PLAN_v2_final.md', 'plans/auth.md', '.scratch/x/spec.md', 'plans/data.json', 'src/.scratch/a.txt', `${WORK}/notes.md`]) {
-  test(`stray file ${path} is refused`, (t) => {
+for (const path of ['docs/decisions/notes/a.md', 'docs/research/plan.md', 'docs/handoff/x/y.md', 'docs/work/loose.md', `${WORK}/notes.md`]) {
+  test(`misplaced ${path} is refused`, (t) => {
     const r = repo(t);
     r.write(path, '# stray\n');
     r.refuses(new RegExp(path.replace(/[.]/g, '\\.')));
   });
 }
 
-test('code is left alone', (t) => {
-  const r = repo(t);
-  r.write('src/plans/pricing.js', 'export {};\n');
-  r.write('notes.txt', 'text\n');
-  r.passes();
-});
+for (const path of [
+  'TODO.md', 'CONTRIBUTING.md', 'SECURITY.md', '.github/PULL_REQUEST_TEMPLATE.md', 'packages/b/README.md',
+  'docs/intro.md', 'docs/guide/new-page.md', 'docs/adr/0001-x.md', 'plans/auth.md', '.scratch/x/spec.md',
+  'packages/a/docs/work/x/spec.md', 'docs/research/data.json', `${WORK}/diagram.svg`,
+]) {
+  test(`${path} is left alone`, (t) => {
+    const r = repo(t);
+    r.write(path, '# free\n');
+    r.passes();
+  });
+}
 
-test('a cycle of blocking tasks is refused', (t) => {
+test('blocker cycles, overlapping ownership and free document shapes are accepted', (t) => {
   const r = repo(t);
+  r.edit(SPEC, '| interview round 1 |', '|  |');
+  r.edit(SPEC, '## Technical shape', '## Technical shape\n\n```js\n1\n```\n');
+  r.edit(SPEC, '## Problem', '## Context');
+  r.write(`${WORK}/interview.md`, '---\nwork_item: 20260105-0900-greeting-flag\ncreated: 2026-01-05\n---\n\nfree text\n');
+  r.passes();
+  reopen(r, 'src/', 'src/a.ts');
   r.edit(TASK1, 'blocked_by: []', 'blocked_by: [02]');
-  r.refuses(/blocked_by cycle: 0[12] -> 0[12]/);
+  r.passes();
 });
 
 test('a dangling blocker is refused', (t) => {
@@ -100,26 +112,6 @@ function reopen(r, owns1, owns2) {
   r.edit(TASK2, 'status: dropped', 'status: open');
   r.edit(TASK1, 'owns: [src/greet.js]', `owns: [${owns1}]`);
   r.edit(TASK2, 'owns: [docs/guides]', `owns: [${owns2}]`);
-}
-
-test('open tasks with separate paths are accepted', (t) => {
-  const r = repo(t);
-  reopen(r, 'src/greet.js', 'src/greet.test.js');
-  r.passes();
-});
-
-test('wildcard ownership in separate folders is accepted', (t) => {
-  const r = repo(t);
-  reopen(r, 'src/*.js', 'docs/*.md');
-  r.passes();
-});
-
-for (const [a, b] of [['src/', 'src/a.ts'], ['src/a.ts', 'src'], ['src/**', 'src/lib/a.ts'], ['src/*.js', 'src/a.js'], ['src/**/*.ts', 'src/lib/a.ts']]) {
-  test(`nested ownership ${a} and ${b} is refused while both are open`, (t) => {
-    const r = repo(t);
-    reopen(r, a, b);
-    r.refuses(/overlaps/);
-  });
 }
 
 test('a done task needs the verify command, output and exit line', (t) => {
@@ -157,14 +149,6 @@ test('a work item cannot be done without a passing review record', (t) => {
   r.refuses(/review\.md with verdict pass/);
   r.remove(`${WORK}/review.md`);
   r.refuses(/review\.md with verdict pass/);
-});
-
-test('a spec rejects code blocks and unsourced decisions', (t) => {
-  const r = repo(t);
-  r.edit(SPEC, '| interview round 1 |', '|  |');
-  r.edit(SPEC, '## Technical shape', '## Technical shape\n\n```js\n1\n```\n');
-  r.refuses(/D1 has no source/);
-  r.refuses(/no code blocks/);
 });
 
 test('a work item folder with only an interview is accepted, with only tasks refused', (t) => {
@@ -385,14 +369,6 @@ test('roadmap leaves a table with a wrong header and a fenced example alone', (t
   r.refuses(/a table needs the header/);
 });
 
-for (const [a, b] of [['src/*.js', 'src/b.ts'], ['*.md', 'src/b.ts'], ['src/**/*.ts', 'docs/x']]) {
-  test(`ownership that cannot overlap is accepted, ${a} and ${b}`, (t) => {
-    const r = repo(t);
-    reopen(r, a, b);
-    r.passes();
-  });
-}
-
 test('a broad allowlist pattern does not switch off the skill drift check', (t) => {
   const r = repo(t);
   installed(r);
@@ -400,21 +376,6 @@ test('a broad allowlist pattern does not switch off the skill drift check', (t) 
   r.write('.claude/skills/loom-a/B.txt', 'changed\n');
   r.refuses(/differs from skills-lock/);
 });
-
-for (const [a, b] of [
-  ['packages/*-core/**', 'packages/a-core/index.js'],
-  ['src/*/lib/**', 'src/a/lib/x.ts'],
-  ['src/*/lib', 'src/a/lib/x.ts'],
-  ['src/mod-*', 'src/mod-a/x.js'],
-  ['src/mod-a/x.js', './src/mod-*/'],
-  ['*/lib', 'src/lib/x.ts'],
-]) {
-  test(`a wildcard folder overlaps what it holds, ${a} and ${b}`, (t) => {
-    const r = repo(t);
-    reopen(r, a, b);
-    r.refuses(/overlaps/);
-  });
-}
 
 test('inline code at the start of a line opens no fence', (t) => {
   const r = repo(t);
