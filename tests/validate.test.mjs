@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -399,4 +399,41 @@ test('a broad allowlist pattern does not switch off the skill drift check', (t) 
   r.write('.loom/allow', `${r.read('.loom/allow')}**/*.md\n**\n`);
   r.write('.claude/skills/loom-a/B.txt', 'changed\n');
   r.refuses(/differs from skills-lock/);
+});
+
+for (const [a, b] of [
+  ['packages/*-core/**', 'packages/a-core/index.js'],
+  ['src/*/lib/**', 'src/a/lib/x.ts'],
+  ['src/*/lib', 'src/a/lib/x.ts'],
+  ['src/mod-*', 'src/mod-a/x.js'],
+  ['src/mod-a/x.js', './src/mod-*/'],
+  ['*/lib', 'src/lib/x.ts'],
+]) {
+  test(`a wildcard folder overlaps what it holds, ${a} and ${b}`, (t) => {
+    const r = repo(t);
+    reopen(r, a, b);
+    r.refuses(/overlaps/);
+  });
+}
+
+test('inline code at the start of a line opens no fence', (t) => {
+  const r = repo(t);
+  r.edit(ROADMAP, '## Next', '```node x.mjs``` rewrites status.\n\n## Next');
+  r.edit(ROADMAP, '| done |', '| not started |');
+  r.refuses(/should be "done"/);
+});
+
+test('a roadmap fence left open is reported', (t) => {
+  const r = repo(t);
+  r.edit(ROADMAP, '## Next', '```\n\n## Next');
+  r.refuses(/never closed/);
+});
+
+test('check runs no Git program planted in the repository', { skip: process.platform !== 'win32' }, (t) => {
+  const r = repo(t);
+  copyFileSync(process.execPath, join(r.dir, 'git.exe'));
+  const env = { ...process.env };
+  delete env.NoDefaultCurrentDirectoryInExePath;
+  const out = spawnSync(process.execPath, [validator, 'check'], { cwd: r.dir, encoding: 'utf8', env });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
 });

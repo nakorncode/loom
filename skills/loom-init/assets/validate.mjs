@@ -175,7 +175,8 @@ function reaches(glob, path) {
     if (pattern[i].includes('**')) return true;
     if (!globToRegExp(pattern[i]).test(parts[i])) return false;
   }
-  return parts.length <= pattern.length || pattern.at(-1) === '*';
+  // Every shared segment matched: the shorter side names a folder, and a folder owns its contents.
+  return true;
 }
 
 /** Whether two owns entries can name the same file. Conservative when both hold wildcards. */
@@ -253,12 +254,13 @@ function roadmapTables(lines) {
   };
   let fence = null;
   lines.forEach((line, at) => {
-    const mark = line.match(/^\s*(`{3,}|~{3,})/);
+    // A backtick run followed by another backtick is inline code, not the opening of a fence.
+    const mark = line.match(/^\s*(`{3,}(?=[^`]*$)|~{3,})/);
     if (fence) {
-      if (mark && mark[1].startsWith(fence)) fence = null;
+      if (mark && mark[1].startsWith(fence.mark)) fence = null;
     } else if (mark) {
       close();
-      fence = mark[1];
+      fence = { mark: mark[1], at };
     } else if (line.trim().startsWith('|')) block.push({ at, line });
     else {
       close();
@@ -266,7 +268,7 @@ function roadmapTables(lines) {
     }
   });
   close();
-  return found;
+  return { found, unclosed: fence?.at };
 }
 
 /** Derived roadmap status of each work item folder; null when its spec status is not valid. */
@@ -292,7 +294,9 @@ function roadmapRows(lines, statuses) {
   const ids = new Set();
   const uses = new Map();
   if (lines.find((line) => line.startsWith('# '))?.trim() !== '# Roadmap') problems.push('needs a "# Roadmap" title');
-  for (const block of roadmapTables(lines)) {
+  const { found: blocks, unclosed } = roadmapTables(lines);
+  if (unclosed !== undefined) problems.push(`line ${unclosed + 1}: this code fence is never closed`);
+  for (const block of blocks) {
     if (cellsOf(block[0].line).join('|') !== ROADMAP_HEADER.join('|')) {
       problems.push(`line ${block[0].at + 1}: a table needs the header ${ROADMAP_HEADER.join(' | ')}`);
       continue;
