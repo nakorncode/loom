@@ -1,6 +1,6 @@
 ---
 id: 07
-status: open
+status: done
 blocked_by: [08, 09]
 owns: [README.md]
 verify: npx --yes skills add nakorncode/loom --list
@@ -14,7 +14,7 @@ loom is public and installable.
 
 ## Acceptance
 
-- [ ] The user saw the personal-data scan and approved publishing, and installation from GitHub lists loom-init only.
+- [x] The user saw the personal-data scan and approved publishing, and installation from GitHub lists loom-init only.
 
 ## Notes
 
@@ -25,3 +25,13 @@ Publishing also waits for the work item `20261203-0916-rename-sync-roadmap`. The
 local source afterwards, because loom develops itself from its own sources.
 
 ## Evidence
+
+```
+$ npx --yes skills add nakorncode/loom --list
+◇  Source: https://github.com/nakorncode/loom.git
+◇  Repository cloned
+◇  Found 1 skill
+◇  Available Skills
+│    loom-init
+exit 0
+```
