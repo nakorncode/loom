@@ -7,5 +7,6 @@
   "ci": "github",
   "hook": true,
   "profiles": false,
-  "model": "none"
+  "model": "none",
+  "finish": "merge"
 }

@@ -69,7 +69,7 @@ You need Git, Node 22.20 or later and network access.
 npx skills@1.10.0 add nakorncode/loom -g
 ```
 
-2. Open a git repository with your agent and run `loom-init`. It asks two questions, then installs
+2. Open a git repository with your agent and run `loom-init`. It asks three questions, then installs
    the other skills, a document validator and the shared instructions into that repository. The
    commit check is on by default; a CI job for GitHub or GitLab is opt-in.
 3. Commit the result. Contributors who clone the repository get the skills with no setup. Each clone
@@ -95,8 +95,15 @@ Run `/loom-init` once per repository. `/loom-interview` settles the open decisio
 
 Each skill ends by recommending the next command to type. A run stops to ask you for an undecided
 question, a blocked task or a claimed task that may be your own, work outside a task's paths,
-uncommitted changes it did not make on those paths, and before pushing or opening a pull request.
+uncommitted changes it did not make on those paths, a merge that is not safe, and before pushing or
+opening a pull request.
 Codex writes skill names as `$name` and OpenCode writes them as `@name`.
+
+Setup also asks how finished work is handled, saved as `finish` in `.loom/config.json`. With
+`branch`, the default, the work stays on its branch for a person to merge, and loom asks before
+pushing or opening a pull request. With `merge`, a passing review fast-forwards the default branch
+and deletes the work branch without asking; nothing is pushed, and no person checks the work before
+the merge. Saying otherwise in a run changes it for that run.
 
 The roadmap is optional. It is a notebook of what may come next, including what will not be done and
 why, kept in `docs/ROADMAP.md`. This repository's own is [docs/ROADMAP.md](docs/ROADMAP.md). Refresh
