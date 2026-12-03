@@ -1,6 +1,6 @@
 ---
 id: 20261203-1619-npm-publish
-status: active
+status: done
 created: 2026-12-03T16:19:39+07:00
 kind: feature
 ---
@@ -31,11 +31,11 @@ name; a version other than 1.0.0.
 
 ## Acceptance
 
-- [ ] `package.json` names `@nakorncode/loom`, version `1.0.0`, license `MIT`, and `publishConfig.access` `public`; `node --test tests/package.test.mjs` checks them and passes.
-- [ ] `npm pack --dry-run` lists `skills/` and `.loom/validate.mjs`, and no path under `docs/`, `tests/`, `.claude/` or `.agents/`; the same test checks it and passes.
-- [ ] `docs/ROADMAP.md` has an R9 row whose Work is `20261203-1619-npm-publish`, the `Highest id used` line reads R9, and an R9 note replaces the R2 npm statement; `node .loom/validate.mjs check` reports documents ok.
-- [ ] Nothing in this work item runs `npm publish`; the dry-run output is shown to the owner before the publish step.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `package.json` names `@nakorncode/loom`, version `1.0.0`, license `MIT`, and `publishConfig.access` `public`; `node --test tests/package.test.mjs` checks them and passes.
+- [x] `npm pack --dry-run` lists `skills/` and `.loom/validate.mjs`, and no path under `docs/`, `tests/`, `.claude/` or `.agents/`; the same test checks it and passes.
+- [x] `docs/ROADMAP.md` has an R9 row whose Work is `20261203-1619-npm-publish`, the `Highest id used` line reads R9, and an R9 note replaces the R2 npm statement; `node .loom/validate.mjs check` reports documents ok.
+- [x] Nothing in this work item runs `npm publish`; the dry-run output is shown to the owner before the publish step.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 

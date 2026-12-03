@@ -13,7 +13,7 @@ Highest id used: R9
 | R6 | README content and credits for adapted work | 20261203-1412-readme-and-credits | done |
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | done |
 | R5 | A roadmap "next" mode that recommends which item to interview and the command to run | 20261203-1554-roadmap-next-mode | done |
-| R9 | Publish loom to npm as @nakorncode/loom 1.0.0 | 20261203-1619-npm-publish | in progress |
+| R9 | Publish loom to npm as @nakorncode/loom 1.0.0 | 20261203-1619-npm-publish | done |
 
 ## Later
 
