@@ -20,5 +20,8 @@ Every document kind has one owning template and one filled example.
 
 ```
 $ node --test tests/fixtures.test.mjs
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
 exit 0
 ```
