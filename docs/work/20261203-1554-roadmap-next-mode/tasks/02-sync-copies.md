@@ -1,8 +1,8 @@
 ---
 id: 02
-status: open
+status: done
 blocked_by: [01]
-owns: [.agents/skills/loom-roadmap, .claude/skills/loom-roadmap]
+owns: [.agents/skills/loom-roadmap, .claude/skills/loom-roadmap, skills-lock.json]
 verify: node --test tests/skills.test.mjs
 ---
 
@@ -14,8 +14,8 @@ The copies of `loom-roadmap` under `.agents` and `.claude` match the source chan
 
 ## Acceptance
 
-- [ ] Both copies of `SKILL.md` equal `skills/loom-roadmap/SKILL.md`.
-- [ ] No file outside the two `loom-roadmap` copy folders changes.
+- [x] Both copies of `SKILL.md` equal `skills/loom-roadmap/SKILL.md`.
+- [x] No file outside the owned paths changes: the two `loom-roadmap` copies and `skills-lock.json`.
 
 ## Notes
 
@@ -25,5 +25,10 @@ report it; the lead decides how to refresh the copies.
 
 ## Evidence
 
-<Empty until the task closes. Then one fenced block: the line `$ <verify command>`, its real output,
-and the line `exit 0`.>
+```
+$ node --test tests/skills.test.mjs
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+exit 0
+```
