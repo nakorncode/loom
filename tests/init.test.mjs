@@ -56,7 +56,8 @@ test('initializes an empty repository, and a second run changes nothing', (t) =>
   assert.ok(!existsSync(join(dir, '.agents/skills/loom-init')));
   assert.equal(read(dir, 'CLAUDE.md'), '@AGENTS.md\n');
   assert.equal(git(dir, 'config', 'core.hooksPath').trim(), '.loom/hooks');
-  assert.ok(existsSync(join(dir, '.github/workflows/loom.yml')));
+  assert.ok(!existsSync(join(dir, '.github')));
+  assert.ok(!existsSync(join(dir, '.gitlab-ci.yml')));
   assert.ok(!existsSync(join(dir, '.claude/agents')));
   commit(dir, 'init');
   assert.match(git(dir, 'ls-files', '--stage', '.loom/hooks/pre-commit'), /^100755/);
@@ -84,16 +85,19 @@ test('existing documents keep passing, and CLAUDE.md gains only the import line'
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.equal(read(dir, 'CLAUDE.md'), `${files['CLAUDE.md']}@AGENTS.md\r\n`);
   assert.ok(read(dir, 'AGENTS.md').startsWith(files['AGENTS.md']));
-  assert.match(read(dir, '.loom/allow'), /^docs\/guides\/api\.md$/m);
+  assert.match(read(dir, '.loom/allow'), /^docs\/decisions\/0001-old\.md$/m);
+  assert.doesNotMatch(read(dir, '.loom/allow'), /guides|plans/);
   commit(dir, 'loom');
   assert.match(run(dir).stdout, /nothing to change/);
   assert.equal(read(dir, 'AGENTS.md').match(/loom:start/g).length, 1);
 
-  write(dir, 'TODO.md', '# todo\n');
-  git(dir, 'add', 'TODO.md');
+  for (const path of ['CONTRIBUTING.md', 'packages/b/README.md', 'docs/guides/new.md', '.scratch/x/spec.md']) write(dir, path, '# free\n');
+  commit(dir, 'ordinary files');
+  write(dir, 'docs/research/notes.md', '# notes\n');
+  git(dir, 'add', 'docs/research/notes.md');
   const refused = spawnSync('git', ['-C', dir, 'commit', '-m', 'stray'], { encoding: 'utf8' });
   assert.notEqual(refused.status, 0, 'the hook should refuse a stray file');
-  assert.match(refused.stderr, /TODO\.md/);
+  assert.match(refused.stderr, /docs\/research\/notes\.md/);
 });
 
 test('extras can be switched off, profiles on with a chosen model', (t) => {
@@ -113,19 +117,19 @@ test('refuses to run without a harness choice', (t) => {
   assert.match(out.stderr, /--harnesses is required/);
 });
 
-test('a clone without the hook still gets a stray file refused by the CI command', (t) => {
+test('a clone without the hook still gets a misplaced record refused by the CI command', (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
   commit(dir, 'init');
   const clone = folder(t, 'loom-clone-');
   execFileSync('git', ['clone', '-q', dir, clone]);
-  write(clone, 'TODO.md', '# todo\n');
+  write(clone, 'docs/research/notes.md', '# notes\n');
   git(clone, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'add', '-A');
   git(clone, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'commit', '-qm', 'stray');
   const command = read(clone, '.github/workflows/loom.yml').match(/- run: node (\S+) (\S+)\s*$/);
   const out = spawnSync(process.execPath, command.slice(1), { cwd: clone, encoding: 'utf8' });
   assert.equal(out.status, 1);
-  assert.match(out.stderr, /TODO\.md/);
+  assert.match(out.stderr, /docs\/research\/notes\.md/);
 });
 
 test('a rerun upgrades an older validator and keeps a newer one', (t) => {
@@ -144,7 +148,80 @@ test('a rerun upgrades an older validator and keeps a newer one', (t) => {
 test('setup names what each harness received and where its advice is', (t) => {
   const out = run(setup(t), ...ALL).stdout;
   for (const harness of ALL[1].split(',')) assert.match(out, new RegExp(`harness ${harness}: .*harness-${harness}\\.md`));
-  assert.match(out, /protect\.md/);
+  assert.doesNotMatch(out, /protect\.md/);
+  assert.match(out, /your own CI: node \.loom\/validate\.mjs check/);
+});
+
+const WORKFLOW = '.github/workflows/loom.yml';
+const config = (dir) => JSON.parse(read(dir, '.loom/config.json'));
+
+test('GitHub CI is opt-in, limited to pull requests and the default branch, and removable', (t) => {
+  const dir = setup(t);
+  git(dir, 'symbolic-ref', 'HEAD', 'refs/heads/trunk');
+  const out = run(dir, ...ALL, '--ci', 'github');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /protect\.md/);
+  assert.match(read(dir, WORKFLOW), /^on:\n  pull_request:\n  push:\n    branches: \["trunk"\]\n/m);
+  commit(dir, 'init');
+  git(dir, 'checkout', '-qb', 'feature');
+  assert.match(run(dir).stdout, /nothing to change/);
+  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.ok(!existsSync(join(dir, WORKFLOW)));
+});
+
+test('a setup saved with CI on keeps the GitHub job, and the earlier workflow can be removed', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
+  const earlier = read(dir, WORKFLOW).replace(/^on:\n(?: .*\n)+/m, 'on: [push, pull_request]\n');
+  write(dir, WORKFLOW, earlier);
+  write(dir, '.loom/config.json', JSON.stringify({ ...config(dir), ci: true }));
+  assert.equal(run(dir).status, 0);
+  assert.equal(config(dir).ci, 'github');
+  assert.match(read(dir, WORKFLOW), /branches: \[/);
+  write(dir, WORKFLOW, earlier);
+  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.ok(!existsSync(join(dir, WORKFLOW)));
+});
+
+test('an edited workflow is kept when CI is switched off', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
+  const edited = `${read(dir, WORKFLOW)}# mine\n`;
+  write(dir, WORKFLOW, edited);
+  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.equal(read(dir, WORKFLOW), edited);
+});
+
+test('GitLab CI writes a job file and a pipeline file that includes it, and removes both', (t) => {
+  const dir = setup(t);
+  const out = run(dir, ...ALL, '--ci', 'gitlab');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(read(dir, '.gitlab/loom.yml'), /node \.loom\/validate\.mjs check/);
+  assert.equal(read(dir, '.gitlab-ci.yml'), 'include:\n  - local: .gitlab/loom.yml\n');
+  assert.ok(!existsSync(join(dir, '.github')));
+  assert.match(run(dir).stdout, /nothing to change/);
+  assert.equal(run(dir, '--ci', 'github').status, 0);
+  assert.ok(!existsSync(join(dir, '.gitlab/loom.yml')));
+  assert.ok(!existsSync(join(dir, '.gitlab-ci.yml')));
+  assert.ok(existsSync(join(dir, WORKFLOW)));
+});
+
+test('an existing GitLab pipeline is never edited', (t) => {
+  const own = 'build:\n  script: [make]\n';
+  const dir = setup(t, { '.gitlab-ci.yml': own });
+  const out = run(dir, ...ALL, '--ci', 'gitlab');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: \.gitlab-ci\.yml was left unchanged.*- local: \.gitlab\/loom\.yml/);
+  assert.equal(read(dir, '.gitlab-ci.yml'), own);
+  write(dir, '.gitlab-ci.yml', `include:\n  - local: .gitlab/loom.yml\n${own}`);
+  assert.match(run(dir, '--ci', 'off').stdout, /still includes \.gitlab\/loom\.yml/);
+  assert.ok(existsSync(join(dir, '.gitlab-ci.yml')));
+});
+
+test('an unknown CI choice is refused', (t) => {
+  const out = run(setup(t), ...ALL, '--ci', 'jenkins');
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /--ci takes off, github, gitlab/);
 });
 
 test('setup works after loom-init was installed into the repository itself', (t) => {

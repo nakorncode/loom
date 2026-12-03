@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Set up loom in the git repository around the current directory. Safe to run again.
-//   node init.mjs --harnesses claude-code,codex,opencode [--ci on|off] [--hook on|off]
+//   node init.mjs --harnesses claude-code,codex,opencode [--ci off|github|gitlab] [--hook on|off]
 //                 [--profiles on|off] [--model <name>|none] [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -17,6 +17,9 @@ const HARNESSES = ['claude-code', 'codex', 'opencode'];
 const PROFILES = ['loom-implementer', 'loom-reviewer'];
 const HOOK_DIR = '.loom/hooks';
 const WORKFLOW = '.github/workflows/loom.yml';
+const GITLAB_JOB = '.gitlab/loom.yml';
+const GITLAB_CI = '.gitlab-ci.yml';
+const PROVIDERS = ['off', 'github', 'gitlab'];
 const BLOCK = /<!-- loom:start v:\d+ -->[\s\S]*?<!-- loom:end -->\n?/;
 
 // Setup runs inside a repository it does not trust: Windows must not take a program from its folder.
@@ -72,6 +75,13 @@ function options(argv) {
     if (!['on', 'off'].includes(given[key])) fail(`--${key} takes on or off`);
     return given[key] === 'on';
   };
+  // Earlier setups saved a switch, and on meant the GitHub workflow.
+  const provider = () => {
+    const value = given.ci ?? saved.ci ?? 'off';
+    const named = value === true || value === 'on' ? 'github' : value === false ? 'off' : value;
+    if (!PROVIDERS.includes(named)) fail(`--ci takes ${PROVIDERS.join(', ')}`);
+    return named;
+  };
   const harnesses = given.harnesses?.split(',').map((h) => h.trim()).filter(Boolean) ?? saved.harnesses;
   if (!harnesses?.length) fail(`--harnesses is required (${HARNESSES.join(', ')})`);
   for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}"`);
@@ -83,7 +93,7 @@ function options(argv) {
   return {
     config: {
       harnesses: HARNESSES.filter((h) => harnesses.includes(h)),
-      ci: flag('ci', true), hook: flag('hook', true), profiles: flag('profiles', false), model,
+      ci: provider(), hook: flag('hook', true), profiles: flag('profiles', false), model,
     },
     source,
   };
@@ -113,7 +123,9 @@ function describeHarnesses(config) {
   };
   for (const harness of config.harnesses)
     console.log(`harness ${harness}: ${received[harness]}; advice in ${join(skillRoot, 'references', `harness-${harness}.md`)}`);
-  console.log(`to make the check binding, read ${join(skillRoot, 'references', 'protect.md')}`);
+  console.log(config.ci === 'off'
+    ? 'no CI check was written; to run it in your own CI: node .loom/validate.mjs check'
+    : `to make the check binding, read ${join(skillRoot, 'references', 'protect.md')}`);
 }
 
 function installSkills(config, source) {
@@ -187,6 +199,43 @@ function writeInstructions(config) {
     const eol = claude.includes('\r\n') ? '\r\n' : '\n';
     put('CLAUDE.md', `${claude}${claude === '' || claude.endsWith('\n') ? '' : eol}@AGENTS.md${eol}`);
   }
+}
+
+/** The branch pushes are checked on: the remote's head, else what is already written, else a likely local one. */
+function defaultBranch(written) {
+  const remote = git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD').replace(/^origin\//, '');
+  const local = ['main', 'master'].find((name) => git('rev-parse', '--verify', '--quiet', `refs/heads/${name}`));
+  return remote || written || local || git('symbolic-ref', '--short', 'HEAD') || 'main';
+}
+
+function writeGithub(config) {
+  const template = shipped('templates/loom.yml');
+  const render = (branch) => template.replace('__DEFAULT_BRANCH__', () => JSON.stringify(branch));
+  const current = read(WORKFLOW)?.replace(/\r\n/g, '\n');
+  const written = current?.match(/^ {4}branches: \["([^"\n]+)"\]$/m)?.[1];
+  if (config.ci === 'github') return put(WORKFLOW, render(defaultBranch(written)));
+  // Remove only a workflow the owner left as setup wrote it, in this or the earlier shape.
+  const earlier = template.replace(/^on:\n(?: .*\n)+/m, 'on: [push, pull_request]\n');
+  if (current === earlier || (written && current === render(written))) drop(WORKFLOW);
+}
+
+function writeGitlab(config) {
+  const job = shipped('templates/gitlab-job.yml');
+  const include = shipped('templates/gitlab-ci.yml');
+  const same = (path, content) => read(path)?.replace(/\r\n/g, '\n') === content;
+  const pipeline = read(GITLAB_CI);
+  if (config.ci === 'gitlab') {
+    put(GITLAB_JOB, job);
+    // An existing pipeline belongs to the repository owner.
+    if (pipeline === null) put(GITLAB_CI, include);
+    else if (!pipeline.includes(GITLAB_JOB))
+      notes.push(`${GITLAB_CI} was left unchanged. To run the check, add this entry under its include key: - local: ${GITLAB_JOB}`);
+    return;
+  }
+  if (!same(GITLAB_JOB, job)) return;
+  drop(GITLAB_JOB);
+  if (same(GITLAB_CI, include)) drop(GITLAB_CI);
+  else if (pipeline?.includes(GITLAB_JOB)) notes.push(`${GITLAB_CI} still includes ${GITLAB_JOB}, which was removed; remove that entry.`);
 }
 
 function writeHook(config) {
@@ -277,8 +326,8 @@ writeValidator();
 put('.loom/config.json', `${JSON.stringify(config, null, 2)}\n`);
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
-if (config.ci) put(WORKFLOW, shipped('templates/loom.yml'));
-else if (read(WORKFLOW)?.replace(/\r\n/g, '\n') === shipped('templates/loom.yml')) drop(WORKFLOW);
+writeGithub(config);
+writeGitlab(config);
 writeHook(config);
 writeProfiles(config);
 seedAllowlist(existing);

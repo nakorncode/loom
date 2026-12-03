@@ -22,9 +22,11 @@ Post both questions in one plain-text message, then wait.
 **Q1. Which harnesses do contributors use?** A: Claude Code. B: Codex. C: OpenCode. Several letters
 are fine. State your recommendation and why.
 
-**Q2. Which extras?** A: CI check on pull requests (default on). B: local commit hook (default on).
-C: agent profiles `loom-implementer` and `loom-reviewer` (default off). Recommend A + B. If the user
-picks C, ask in the same reply thread whether to name a model; without an answer, name none.
+**Q2. Which extras?** A: local commit hook (default on). B: CI check, naming `github` or `gitlab`
+(default off, since it spends the owner's CI allowance). C: agent profiles `loom-implementer` and
+`loom-reviewer` (default off). Recommend A; add B when changes arrive from several people or from
+outside contributors. For another CI provider leave B off: setup prints the command to add. If the
+user picks C, ask in the same reply thread whether to name a model; without an answer, name none.
 
 Accept loose answers such as `A C`, `all`, `recommended` or a sentence. Ask again only for a
 question left unanswered.
@@ -34,10 +36,10 @@ question left unanswered.
 From inside the target repository:
 
 ```bash
-node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci on --hook on --profiles off
+node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci off --hook on --profiles off
 ```
 
-Harness values are `claude-code`, `codex`, `opencode`. Add `--model <name>` only when the user chose
+Harness values are `claude-code`, `codex`, `opencode`. `--ci` takes `off`, `github` or `gitlab`. Add `--model <name>` only when the user chose
 one. The script installs the other loom skills with the `skills` CLI, so it needs Node 22.20 or
 later and network access. It is safe to run again, and a rerun upgrades an older `.loom/validate.mjs`.
 
@@ -45,8 +47,9 @@ later and network access. It is safe to run again, and a rerun upgrades an older
 
 For each `harness` line the script prints, tell the user which files that harness received, then read
 its advice file (`references/harness-claude-code.md`, `references/harness-codex.md`,
-`references/harness-opencode.md`) and give its setup and orchestration advice. Then read
-`references/protect.md` and recommend branch protection and code owners.
+`references/harness-opencode.md`) and give its setup and orchestration advice. When CI is on, read
+`references/protect.md` and recommend its protection for the chosen provider, with the limits it
+states. When CI is off, pass on the command the script prints and recommend no protection.
 
 Relay the script's `note:` lines as they are: they name hooks left untouched and personal copies that
 shadow repository skills, and acting on them is the user's choice. List the paths added to

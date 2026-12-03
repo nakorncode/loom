@@ -33,7 +33,7 @@ pushed pull request, and adds little for a team whose agents already run the che
 | L11 | Checks tied to the kept ones stay: duplicate task numbers, blockers that name no task, tasks finished before their blockers or under a spec not started, list-shaped `blocked_by` and `owns`, review verdict values, and records naming a missing work item. The fact-state check of interviews is dropped. | The first group guards status and frontmatter; the last is content shape. | proposed |
 | L12 | Only Markdown files are judged inside loom's folders. | Images and data kept beside a record are not documents. | proposed |
 | L13 | A saved or passed CI value of on means GitHub, so earlier setups keep their CI. | A rerun must not silently drop a check. | proposed |
-| L14 | The GitHub job names the default branch found at setup: the remote's head, else a local main or master, else the current branch. | The workflow filter cannot ask the host for it. | proposed |
+| L14 | The GitHub job names the default branch found at setup: the remote's head, else the branch already written, else a local main or master, else the current branch. | The workflow filter cannot ask the host for it, and a rerun on another branch must not change it. | proposed |
 | L15 | The change warning also covers the GitLab files, though only the GitHub job prints it. | The list of controls stays complete. | proposed |
 | L16 | The first build work item is annotated where this work changes what it promised. | An active spec must not ask for behaviour that was withdrawn. | proposed |
 
