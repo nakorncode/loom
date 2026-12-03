@@ -43,11 +43,12 @@ function git(...args) {
 const root = git('rev-parse', '--show-toplevel') || fail('run this inside a git repository');
 process.chdir(root);
 const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
+const lf = (text) => text?.replace(/\r\n/g, '\n');
 
 /** Write a file only when its content differs, ignoring line endings. */
 function put(path, content) {
   const before = read(path);
-  if (before !== null && before.replace(/\r\n/g, '\n') === content.replace(/\r\n/g, '\n')) return;
+  if (before !== null && lf(before) === lf(content)) return;
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
   changed += 1;
@@ -205,8 +206,9 @@ function writeInstructions(config) {
 function defaultBranch(written) {
   const remote = git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD').replace(/^origin\//, '');
   if (remote) return remote;
-  const local = ['main', 'master'].find((name) => git('rev-parse', '--verify', '--quiet', `refs/heads/${name}`));
-  const guess = written || local || git('symbolic-ref', '--short', 'HEAD') || 'main';
+  const guess = written
+    || ['main', 'master'].find((name) => git('rev-parse', '--verify', '--quiet', `refs/heads/${name}`))
+    || git('symbolic-ref', '--short', 'HEAD') || 'main';
   notes.push(`No remote default branch is known, so ${WORKFLOW} checks pushes to "${guess}"; edit its branches list if that is wrong.`);
   return guess;
 }
@@ -214,7 +216,7 @@ function defaultBranch(written) {
 function writeGithub(config) {
   const template = shipped('templates/loom.yml');
   const render = (branch) => template.replace('__DEFAULT_BRANCH__', () => JSON.stringify(branch));
-  const current = read(WORKFLOW)?.replace(/\r\n/g, '\n');
+  const current = lf(read(WORKFLOW));
   const written = current?.match(/^ {4}branches: \["([^"\n]+)"\]$/m)?.[1];
   if (config.ci === 'github') return put(WORKFLOW, render(defaultBranch(written)));
   // Remove only a workflow the owner left as setup wrote it, in this or the earlier shape.
@@ -226,7 +228,7 @@ function writeGithub(config) {
 function writeGitlab(config) {
   const job = shipped('templates/gitlab-job.yml');
   const include = shipped('templates/gitlab-ci.yml');
-  const same = (path, content) => read(path)?.replace(/\r\n/g, '\n') === content;
+  const same = (path, content) => lf(read(path)) === content;
   const pipeline = read(GITLAB_CI);
   // A commented-out entry includes nothing.
   const included = pipeline?.split('\n').some((line) => !line.trim().startsWith('#') && line.includes(GITLAB_JOB));

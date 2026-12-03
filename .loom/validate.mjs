@@ -115,9 +115,8 @@ function parse(text) {
   return { meta, ...outline(lines.slice(end + 1)) };
 }
 
-/** Title, level-two sections and fenced blocks of a document body. */
+/** Title and fenced blocks of a document body, each block tagged with its level-two section. */
 function outline(lines) {
-  const sections = new Map();
   const fences = [];
   let title = '';
   let section = null;
@@ -132,14 +131,11 @@ function outline(lines) {
       fences.push(fence);
     } else if (line.startsWith('## ')) {
       section = line.slice(3).trim();
-      sections.set(section, []);
-      continue;
     } else if (!title && line.startsWith('# ')) {
       title = line.slice(2).trim();
     }
-    if (section) sections.get(section).push(line);
   }
-  return { title, sections, fences };
+  return { title, fences };
 }
 
 function findCycle(graph) {
