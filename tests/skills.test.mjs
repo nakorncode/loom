@@ -1,0 +1,85 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, execSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const skills = join(root, 'skills');
+const NAMES = ['loom-do', 'loom-equip', 'loom-handoff', 'loom-init', 'loom-research', 'loom-shape', 'loom-spec'];
+const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
+  .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
+
+test('the pack holds exactly the seven skills', () => {
+  assert.deepEqual(readdirSync(skills).sort(), NAMES);
+});
+
+for (const name of NAMES) {
+  test(`${name}: frontmatter and visibility`, () => {
+    const text = read(join(skills, name, 'SKILL.md'));
+    const front = text.match(/^---\n([\s\S]*?)\n---/)[1];
+    assert.match(front, new RegExp(`^name: ${name}$`, 'm'));
+    const description = front.match(/^description: (.*)$/m)[1];
+    assert.ok(description.length <= 1024);
+    assert.match(description, /Use when/);
+    assert.doesNotMatch(description, /: /, 'an unquoted colon breaks YAML');
+    assert.equal(/^ {2}internal: true$/m.test(front), name !== 'loom-init');
+  });
+
+  test(`${name}: its own files resolve, and every template is used`, () => {
+    const dir = join(skills, name);
+    const text = read(join(dir, 'SKILL.md'));
+    for (const [path] of text.matchAll(/(?<![\w./-])(templates|scripts|assets)\/[\w.-]+\.\w+/g))
+      assert.ok(existsSync(join(dir, path)), `${name} names ${path}`);
+    if (name !== 'loom-init' && existsSync(join(dir, 'templates')))
+      for (const file of readdirSync(join(dir, 'templates'))) assert.ok(text.includes(`templates/${file}`), file);
+  });
+}
+
+test('skills need no search tool and hard-code no Thai text', () => {
+  for (const path of files(skills)) {
+    const text = read(path);
+    assert.doesNotMatch(text, /\brg\b|ripgrep/, path);
+    assert.doesNotMatch(text, /[฀-๿]/, path);
+  }
+});
+
+function npx(args, cwd) {
+  const windows = process.platform === 'win32';
+  return windows
+    ? execSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd, encoding: 'utf8' })
+    : execFileSync('npx', args, { cwd, encoding: 'utf8' });
+}
+
+test('listing the pack shows loom-init only', () => {
+  const out = npx(['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--list']);
+  assert.match(out, /loom-init/);
+  for (const name of NAMES.filter((n) => n !== 'loom-init')) assert.ok(!out.includes(name), name);
+});
+
+test('equip inspect reports scripts, permissions and load-time commands', (t) => {
+  const source = mkdtempSync(join(tmpdir(), 'loom-source-'));
+  t.after(() => rmSync(source, { recursive: true, force: true }));
+  mkdirSync(join(source, 'skills/risky/scripts'), { recursive: true });
+  writeFileSync(join(source, 'skills/risky/SKILL.md'),
+    '---\nname: risky\ndescription: Risky. Use when testing.\nallowed-tools: Bash(rm:*)\n---\nState: !`git status`\n');
+  writeFileSync(join(source, 'skills/risky/scripts/run.sh'), '#!/bin/sh\necho hi\n');
+  const equip = join(skills, 'loom-equip/scripts/equip.mjs');
+  const out = spawnSync(process.execPath, [equip, 'inspect', source, 'risky'], { encoding: 'utf8' });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /allowed-tools: Bash\(rm:\*\)/);
+  assert.match(out.stdout, /scripts\/run\.sh/);
+  assert.match(out.stdout, /!`git status`/);
+  assert.match(out.stdout, /hash: [0-9a-f]{64}/);
+});
+
+test('no shipped file is empty or holds NUL bytes', () => {
+  for (const path of files(skills)) {
+    const bytes = readFileSync(path);
+    assert.ok(bytes.length > 0, `${path} is empty`);
+    assert.ok(!bytes.includes(0), `${path} holds NUL bytes`);
+  }
+});

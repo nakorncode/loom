@@ -1,7 +1,23 @@
 ---
 name: loom-research
-description: Stub. Use when testing.
+description: Investigate one question against primary sources and save a research record in the repository. Use when a decision waits on facts, API or tool behaviour, or a comparison of options.
+license: MIT
 metadata:
   internal: true
 ---
-stub
+
+# loom-research
+
+One question per record. Chat in the user's language; the record is English.
+
+Adapted from mattpocock/skills (MIT).
+
+1. State the question and the decision waiting on it. Check `docs/research/` for a current record
+   that already answers it.
+2. Gather from primary sources: official documentation, source code, a command you run. A sub-agent
+   may do the reading.
+3. Write `docs/research/<YYYYMMDD-HHmm-slug>.md` from `templates/research.md` beside this file. Done
+   when every finding is `verified` with its source, or `unverified` with what would settle it, and
+   the answer claims no more than the verified findings support.
+4. When it replaces an older record, set that one's `status: superseded` and `superseded_by`.
+5. Run `node .loom/validate.mjs check`, and report the answer in a few lines with the file path.

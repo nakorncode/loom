@@ -1,7 +1,52 @@
 ---
 name: loom-spec
-description: Stub. Use when testing.
+description: Write a work item's spec and task files from settled decisions, and record decisions that bind later work. Use when the user asks for a spec, a task breakdown, or to record or replace a decision.
+license: MIT
 metadata:
   internal: true
 ---
-stub
+
+# loom-spec
+
+Turn what is settled into documents. Templates are in `templates/` beside this file. Documents are
+English; chat in the user's language.
+
+Adapted from mattpocock/skills (MIT).
+
+## 1. Gather
+
+Use the work item's `interview.md` and the conversation. When `docs/decisions/INDEX.md` exists, read
+the decisions in force for the area you touch. List anything still undecided and ask it, or
+send the user to `loom-shape` when there is a tree of questions.
+
+## 2. Spec
+
+Write `docs/work/<id>/spec.md` from `templates/spec.md`, reusing the interview's folder or creating
+`YYYYMMDD-HHmm-<slug>`. Done when every decision names its source, every acceptance item can be
+checked, and the text holds no code blocks or source paths. An acceptance item may name a command
+inline. Mark a choice you made yourself with the
+source `proposed`.
+
+## 3. Tasks
+
+Write one file per task in `tasks/NN-slug.md` from `templates/task.md`, numbered from `01`.
+
+- Each task is a narrow, complete slice that one session can finish and verify.
+- `blocked_by` lists task numbers; the graph has no cycle.
+- Open tasks never own the same path or a folder containing another's path.
+- `verify` is one command line, unquoted, that fails now and passes when the task is done. Name the
+  test file or the expected result, because a test runner that finds no tests also exits 0.
+- Every spec acceptance item is covered by some task.
+
+## 4. Decisions that outlive the work item
+
+A choice that another work item would have to respect or reopen gets `docs/decisions/<YYYYMMDD-HHmm-slug>.md` from
+`templates/decision.md`, and the spec row names it as source instead of repeating it. To replace a
+decision, keep the old file, set its `status: superseded` and `superseded_by`, then run
+`node .loom/validate.mjs index`.
+
+## 5. Approve
+
+Run `node .loom/validate.mjs check` and fix every problem. Summarize the spec and tasks, name the
+`proposed` decisions, and ask the user to approve. The work item stays `status: open` until they do;
+then set `status: active` and offer `loom-do`.
