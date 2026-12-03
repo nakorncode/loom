@@ -1,8 +1,8 @@
 ---
 id: 06
-status: open
+status: claimed
 blocked_by: [05, 08]
-owns: [.loom, .agents, .claude, skills-lock.json]
+owns: [.loom, .agents, .claude, .github, AGENTS.md, GLOSSARY.md, skills-lock.json]
 verify: node .loom/validate.mjs check
 ---
 

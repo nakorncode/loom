@@ -4,7 +4,7 @@ A small spec-driven workflow skill pack for coding agents. It gives a repository
 documents, a full decision history, and the same skills for every contributor, whichever agent
 harness they use.
 
-**Status: under construction. Nothing is installable yet.**
+**Status: under construction. Not published yet, so nothing is installable from GitHub.**
 
 ## Why
 

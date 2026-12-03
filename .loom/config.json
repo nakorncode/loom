@@ -1,0 +1,11 @@
+{
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "opencode"
+  ],
+  "ci": true,
+  "hook": true,
+  "profiles": false,
+  "model": "none"
+}

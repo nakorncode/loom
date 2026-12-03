@@ -83,3 +83,11 @@ test('no shipped file is empty or holds NUL bytes', () => {
     assert.ok(!bytes.includes(0), `${path} holds NUL bytes`);
   }
 });
+
+test('this repository runs the validator and skills it ships', () => {
+  const same = (a, b) => assert.equal(read(a), read(b), `${b} is behind ${a}; run loom-init again`);
+  same(join(skills, 'loom-init/assets/validate.mjs'), join(root, '.loom/validate.mjs'));
+  for (const base of ['.agents/skills', '.claude/skills'])
+    for (const name of NAMES.filter((n) => n !== 'loom-init'))
+      for (const path of files(join(skills, name))) same(path, join(root, base, path.slice(skills.length)));
+});
