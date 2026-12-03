@@ -54,7 +54,9 @@ continue at step 3 with that task. A `blocked` task needs its blocker resolved f
    ask; then set `status: claimed`.
 2. Implement the task, changing only the paths in `owns` and the task file. When the work needs more,
    say so and ask before widening `owns`. Record a choice you make yourself as a row with source
-   `proposed` in the spec's decision table; editing that table is always allowed.
+   `proposed` in the spec's decision table; editing that table is always allowed. A change outside
+   every task, such as a documentation pass, is not part of this run: ask whether to make it a task,
+   or record it under `## Notes` of the work item before anything is committed.
 3. Run the `verify` command.
 4. On success, tick the acceptance items, and under `## Evidence` add one fenced block: the line
    `$ <verify command>`, the output as printed (trim long output to the lines that show the result),
@@ -129,5 +131,7 @@ and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@
 Add the work item id when there is one. Start none of them yourself.
 
 After closing, recommend what remains: `loom-roadmap` when `docs/ROADMAP.md` has items left, otherwise
-`loom-interview` for the next piece of work. After a stop, recommend the command that continues, such
-as `loom-implement <id>`.
+`loom-interview` for the next piece of work. After a stop that waits for a decision only the user can
+make, name that decision as the question instead of a command: a command that continues would stop at
+the same point. Recommend the continuing command, such as `loom-implement <id>`, only when it can
+proceed without that decision.
