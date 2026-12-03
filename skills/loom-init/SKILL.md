@@ -1,0 +1,51 @@
+---
+name: loom-init
+description: Set up the loom workflow in a git repository. Use when the user wants to initialize, reconfigure or repair loom in this repository.
+license: MIT
+---
+
+# loom-init
+
+Interview briefly in the user's chat language, run one script, report what changed. Paths below are
+relative to the folder holding this file.
+
+## 1. Look
+
+Read `.loom/config.json` in the target repository if it exists: its values are the current setup and
+become your recommendations. Without it, recommend the harnesses whose folders or instruction files
+the repository already has, or all three when there is no sign.
+
+## 2. Ask
+
+Post both questions in one plain-text message, then wait.
+
+**Q1. Which harnesses do contributors use?** A: Claude Code. B: Codex. C: OpenCode. Several letters
+are fine. State your recommendation and why.
+
+**Q2. Which extras?** A: CI check on pull requests (default on). B: local commit hook (default on).
+C: agent profiles `loom-implementer` and `loom-reviewer` (default off). Recommend A + B. If the user
+picks C, ask in the same reply thread whether to name a model; without an answer, name none.
+
+Accept loose answers such as `A C`, `all`, `recommended` or a sentence. Ask again only for a
+question left unanswered.
+
+## 3. Run
+
+From inside the target repository:
+
+```bash
+node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci on --hook on --profiles off
+```
+
+Harness values are `claude-code`, `codex`, `opencode`. Add `--model <name>` only when the user chose
+one. The script installs the six other loom skills with the `skills` CLI, so it needs Node 22.20 or
+later and network access. It is safe to run again.
+
+## 4. Report
+
+Relay the script's `note:` lines as they are: they name hooks left untouched and personal copies that
+shadow repository skills, and acting on them is the user's choice. List the paths added to
+`.loom/allow` so the user can prune it.
+
+Show `git status`, then ask whether to commit. Contributors get the setup only once it is committed.
+When it fails, quote the error and stop.

@@ -388,14 +388,15 @@ function inspect(files) {
     '',
   ].join('\n');
   const hasIndex = files.has(INDEX_FILE);
-  if ((records.decisions.length || hasIndex) && (!hasIndex || text(INDEX_FILE).replace(/\r\n/g, '\n') !== index))
+  const indexListed = allowed.some((re) => re.test(INDEX_FILE));
+  if (!indexListed && (records.decisions.length || hasIndex) && (!hasIndex || text(INDEX_FILE).replace(/\r\n/g, '\n') !== index))
     report(INDEX_FILE, 'decision index is stale; run "node .loom/validate.mjs index"');
 
-  checkSkillCopies(files, text, report);
+  checkSkillCopies(files, text, report, (path) => allowed.some((re) => re.test(path)));
   return { problems, index, decisions: records.decisions.length, hasIndex };
 }
 
-function checkSkillCopies(files, text, report) {
+function checkSkillCopies(files, text, report, listed) {
   const json = (path) => {
     if (!files.has(path)) return null;
     try { return JSON.parse(text(path)); } catch { report(path, 'is not valid JSON'); return null; }
@@ -422,10 +423,10 @@ function checkSkillCopies(files, text, report) {
       else for (const copy of found)
         if (copy.hash !== expected) report(copy.path, `differs from ${LOCK_FILE}`);
       if (!copies['.agents/skills'].has(name)) report(`.agents/skills/${name}`, `listed in ${LOCK_FILE} but missing`);
-    } else if (new Set(found.map((c) => c.hash)).size > 1) {
+    } else if (new Set(found.map((c) => c.hash)).size > 1 && !listed(`.claude/skills/${name}/SKILL.md`)) {
       report(`.claude/skills/${name}`, `differs from .agents/skills/${name}`);
     }
-    if (harnesses.includes('claude-code') && !copies['.claude/skills'].has(name))
+    if (locked[name] && harnesses.includes('claude-code') && !copies['.claude/skills'].has(name))
       report(`.claude/skills/${name}`, 'missing copy for Claude Code');
   }
 }

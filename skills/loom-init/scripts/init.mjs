@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+// Set up loom in the git repository around the current directory. Safe to run again.
+//   node init.mjs --harnesses claude-code,codex,opencode [--ci on|off] [--hook on|off]
+//                 [--profiles on|off] [--model <name>|none] [--source <skills source>]
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const CLI = 'skills@1.10.0';
+const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-research', 'loom-handoff', 'loom-equip'];
+const HARNESSES = ['claude-code', 'codex', 'opencode'];
+const PROFILES = ['loom-implementer', 'loom-reviewer'];
+const HOOK_DIR = '.loom/hooks';
+const WORKFLOW = '.github/workflows/loom.yml';
+const BLOCK = /<!-- loom:start v:\d+ -->[\s\S]*?<!-- loom:end -->\n?/;
+
+const skillRoot = fileURLToPath(new URL('..', import.meta.url));
+const shipped = (path) => readFileSync(join(skillRoot, path), 'utf8').replace(/\r\n/g, '\n');
+const notes = [];
+let changed = 0;
+
+function fail(message) {
+  console.error(`loom-init: ${message}`);
+  process.exit(1);
+}
+
+function git(...args) {
+  const out = spawnSync('git', args, { encoding: 'utf8' });
+  return out.status === 0 ? out.stdout.trim() : '';
+}
+
+const root = git('rev-parse', '--show-toplevel') || fail('run this inside a git repository');
+process.chdir(root);
+const read = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
+
+/** Write a file only when its content differs, ignoring line endings. */
+function put(path, content) {
+  const before = read(path);
+  if (before !== null && before.replace(/\r\n/g, '\n') === content.replace(/\r\n/g, '\n')) return;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, content);
+  changed += 1;
+  console.log(`${before === null ? 'created' : 'updated'} ${path}`);
+}
+
+function drop(path) {
+  if (!existsSync(path)) return;
+  rmSync(path);
+  changed += 1;
+  console.log(`removed ${path}`);
+}
+
+function options(argv) {
+  const known = ['harnesses', 'ci', 'hook', 'profiles', 'model', 'source'];
+  const given = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    const key = argv[i].replace(/^--/, '');
+    if (!argv[i].startsWith('--') || !known.includes(key) || argv[i + 1] === undefined) fail(`unknown or incomplete option ${argv[i]}`);
+    given[key] = argv[i + 1];
+  }
+  const saved = JSON.parse(read('.loom/config.json') ?? '{}');
+  const flag = (key, fallback) => {
+    if (given[key] === undefined) return saved[key] ?? fallback;
+    if (!['on', 'off'].includes(given[key])) fail(`--${key} takes on or off`);
+    return given[key] === 'on';
+  };
+  const harnesses = given.harnesses?.split(',').map((h) => h.trim()).filter(Boolean) ?? saved.harnesses;
+  if (!harnesses?.length) fail(`--harnesses is required (${HARNESSES.join(', ')})`);
+  for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}"`);
+  const model = given.model ?? saved.model ?? 'none';
+  if (!/^[\w./:-]+$/.test(model)) fail('--model holds characters a model name cannot have');
+  // A trailing backslash would escape the closing quote on Windows.
+  const source = (given.source ?? 'nakorncode/loom').replace(/(?<=[^\\/:])[\\/]+$/, '');
+  if (/["\r\n%]/.test(source)) fail('--source holds characters a source cannot have');
+  return {
+    config: {
+      harnesses: HARNESSES.filter((h) => harnesses.includes(h)),
+      ci: flag('ci', true), hook: flag('hook', true), profiles: flag('profiles', false), model,
+    },
+    source,
+  };
+}
+
+function installSkills(config, source) {
+  const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
+  const bases = ['.agents/skills', ...(config.harnesses.includes('claude-code') ? ['.claude/skills'] : [])];
+  const missing = SKILLS.filter((s) => !lock[s] || bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
+  if (!missing.length) return;
+  // The codex target is the shared .agents/skills directory, which every setup keeps.
+  const agents = [...new Set(['codex', ...config.harnesses])];
+  const args = ['--yes', CLI, 'add', source, '--skill', ...missing, '-a', ...agents, '--copy', '-y'];
+  const windows = process.platform === 'win32';
+  const out = spawnSync('npx', windows ? args.map((a) => `"${a}"`) : args, {
+    shell: windows, encoding: 'utf8', env: { ...process.env, DO_NOT_TRACK: '1' },
+  });
+  const absent = missing.filter((s) => bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
+  if (out.status !== 0 || absent.length) fail(`installing skills failed\n${out.stdout ?? ''}${out.stderr ?? ''}`);
+  changed += missing.length;
+  console.log(`installed ${missing.join(', ')}`);
+}
+
+function writeInstructions(config) {
+  let block = shipped('templates/agents-block.md');
+  if (config.hook) block = block.replace('<!-- loom:end -->', `- Once per clone, enable the commit check: \`git config core.hooksPath ${HOOK_DIR}\`\n<!-- loom:end -->`);
+  const before = read('AGENTS.md');
+  if (before === null) put('AGENTS.md', `# ${basename(root)}\n\n${block}`);
+  else {
+    const eol = before.includes('\r\n') ? '\r\n' : '\n';
+    const text = block.replace(/\n/g, eol);
+    const gap = before.endsWith(eol) ? eol : eol + eol;
+    put('AGENTS.md', BLOCK.test(before.replace(/\r\n/g, '\n'))
+      ? before.replace(/\r\n/g, '\n').replace(BLOCK, () => block).replace(/\n/g, eol)
+      : before + gap + text);
+  }
+  const claude = read('CLAUDE.md');
+  if (claude === null) {
+    if (config.harnesses.includes('claude-code')) put('CLAUDE.md', '@AGENTS.md\n');
+  } else if (!lstatSync('CLAUDE.md').isSymbolicLink() && !/^@(\.\/)?AGENTS\.md[ \t\r]*$/m.test(claude)) {
+    const eol = claude.includes('\r\n') ? '\r\n' : '\n';
+    put('CLAUDE.md', `${claude}${claude === '' || claude.endsWith('\n') ? '' : eol}@AGENTS.md${eol}`);
+  }
+}
+
+function writeHook(config) {
+  const path = `${HOOK_DIR}/pre-commit`;
+  const current = git('config', '--get', 'core.hooksPath');
+  if (!config.hook) {
+    drop(path);
+    if (current === HOOK_DIR) git('config', '--unset', 'core.hooksPath');
+    return;
+  }
+  put(path, '#!/bin/sh\nexec node .loom/validate.mjs check --staged\n');
+  // Record the executable bit in the index, which Windows cannot express on disk.
+  if (!git('ls-files', '--stage', path).startsWith('100755')) {
+    git('add', '--chmod=+x', '--', path);
+  }
+  if (process.platform !== 'win32') execFileSync('chmod', ['+x', path]);
+  if (current === HOOK_DIR) return;
+  const existing = join(git('rev-parse', '--git-common-dir'), 'hooks/pre-commit');
+  if (current || existsSync(existing)) {
+    notes.push(`This clone already has commit hooks (${current || existing}), left unchanged. Add this line to its pre-commit: node .loom/validate.mjs check --staged`);
+  } else {
+    git('config', 'core.hooksPath', HOOK_DIR);
+    changed += 1;
+    console.log(`set core.hooksPath to ${HOOK_DIR}`);
+  }
+}
+
+function writeProfiles(config) {
+  const folders = { 'claude-code': '.claude/agents', opencode: '.opencode/agents' };
+  for (const [harness, folder] of Object.entries(folders)) {
+    for (const name of PROFILES) {
+      const path = `${folder}/${name}.md`;
+      if (!config.profiles || !config.harnesses.includes(harness)) continue;
+      let text = shipped(`templates/profiles/${harness}/${name}.md`);
+      if (config.model !== 'none') text = text.replace(/\n---\n/, `\nmodel: ${config.model}\n---\n`);
+      // An existing profile belongs to the repository owner.
+      if (!existsSync(path)) put(path, text);
+    }
+  }
+  if (config.profiles && config.harnesses.includes('codex'))
+    notes.push('No Codex agent profile is written in this release; the skills work without one.');
+}
+
+/** List every pre-existing file the validator objects to, once, when the allowlist is first made. */
+function seedAllowlist(existing) {
+  if (existsSync('.loom/allow')) return;
+  const header = shipped('templates/allow');
+  const listed = new Set();
+  const write = () => writeFileSync('.loom/allow', header + [...listed].sort().map((l) => `${l}\n`).join(''));
+  write();
+  for (let round = 0; round < 3; round += 1) {
+    const out = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
+    if (out.status === 0) break;
+    const before = listed.size;
+    for (const line of out.stderr.split('\n')) {
+      const path = line.slice(0, line.indexOf(': '));
+      if (!path || line.startsWith('loom: ')) continue;
+      const own = existing.filter((f) => f === path || f.startsWith(`${path}/`));
+      if (own.length) listed.add(own[0] === path ? path : `${path}/**`);
+    }
+    if (listed.size === before) break;
+    write();
+  }
+  changed += 1;
+  console.log(`created .loom/allow with ${listed.size} existing path(s)`);
+}
+
+function reportShadows() {
+  const homes = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills', '.claude/agents'];
+  const mine = new Set([...SKILLS, ...PROFILES.map((p) => `${p}.md`)]);
+  for (const home of homes) {
+    const dir = join(homedir(), home);
+    if (!existsSync(dir)) continue;
+    for (const name of readdirSync(dir))
+      if (mine.has(name)) notes.push(`Personal copy may shadow this repository's: ${join(dir, name)} (remove it yourself if unwanted)`);
+  }
+}
+
+const { config, source } = options(process.argv.slice(2));
+const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0').filter(Boolean);
+
+installSkills(config, source);
+put('.loom/validate.mjs', shipped('assets/validate.mjs'));
+put('.loom/config.json', `${JSON.stringify(config, null, 2)}\n`);
+writeInstructions(config);
+if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
+if (config.ci) put(WORKFLOW, shipped('templates/loom.yml'));
+else if (read(WORKFLOW)?.replace(/\r\n/g, '\n') === shipped('templates/loom.yml')) drop(WORKFLOW);
+writeHook(config);
+writeProfiles(config);
+seedAllowlist(existing);
+reportShadows();
+
+const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
+for (const note of notes) console.log(`note: ${note}`);
+console.log(changed ? `loom-init: ${changed} change(s)` : 'loom-init: nothing to change');
+if (check.status !== 0) {
+  console.error(check.stderr);
+  process.exitCode = 1;
+}
