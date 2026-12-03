@@ -1,6 +1,6 @@
 ---
 id: 20261203-0801-build-loom
-status: open
+status: active
 created: 2026-12-03T08:01:03+07:00
 kind: feature
 ---

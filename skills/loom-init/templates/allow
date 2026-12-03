@@ -1,0 +1,2 @@
+# loom allowlist: Markdown files and scratch folders this repository keeps outside the loom layout.
+# One pattern per line. `*` matches within one folder, `**` matches across folders.
