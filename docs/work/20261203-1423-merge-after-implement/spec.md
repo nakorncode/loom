@@ -1,6 +1,6 @@
 ---
 id: 20261203-1423-merge-after-implement
-status: active
+status: done
 created: 2026-12-03T14:23:40+07:00
 kind: feature
 ---
@@ -33,16 +33,16 @@ source branch; pushing after a merge.
 
 ## Acceptance
 
-- [ ] Setup accepts the finish option with `branch` or `merge`, saves it, keeps it on a rerun, treats
+- [x] Setup accepts the finish option with `branch` or `merge`, saves it, keeps it on a rerun, treats
       a missing value as `branch` and refuses any other value.
-- [ ] The setup skill asks how finished work is handled and recommends `branch`.
-- [ ] The implement skill describes both modes, the per-run override, the checks before merging, the
+- [x] The setup skill asks how finished work is handled and recommends `branch`.
+- [x] The implement skill describes both modes, the per-run override, the checks before merging, the
       safe delete and that nothing is pushed after a merge.
-- [ ] The combined skill lists an unsafe merge among its stops.
-- [ ] This repository's installed skills match their sources and its setting is `merge`.
-- [ ] The README states the two modes.
-- [ ] The decision index lists the new records in place of the two they replace.
-- [ ] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
+- [x] The combined skill lists an unsafe merge among its stops.
+- [x] This repository's installed skills match their sources and its setting is `merge`.
+- [x] The README states the two modes.
+- [x] The decision index lists the new records in place of the two they replace.
+- [x] `node --test tests/*.test.mjs` and `node .loom/validate.mjs check` pass.
 
 ## Out of scope
 
