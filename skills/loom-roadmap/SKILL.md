@@ -42,9 +42,23 @@ propose phases and an order, mark your proposal as such, and ask before writing 
 
 Answer what is done, in progress and not started from the table, after refreshing it.
 
+## Next
+
+Run with no item named. Recommend and change nothing: no folder, no row and no status is written.
+
+1. Take the first row from the top whose Work is a work item that is open or active. A work item counts
+   as open or active when its folder has no `spec.md` (interviewing), or its spec has `status: open` or
+   `status: active`. Rows whose work item is done or dropped, and deferred or dropped rows, are skipped.
+2. If one is found, name the row and the command for its stage: interviewing recommends
+   `loom-interview <id>`; specified or in progress recommends `loom-implement <id>`.
+3. Otherwise take the first row whose Work is `none`. Recommend starting it with `loom-roadmap <Rn>`,
+   and say the user runs it.
+4. Otherwise say that nothing is ready, list the rows whose Work is `deferred`, and offer to add a row.
+   Ask before writing anything.
+
 ## Start one
 
-1. Take the item the user named, or the first row from the top whose `Work` is `none`.
+1. Take the item only when the user names it. Without a name, the Next section applies instead.
 2. Say which item it is. When it is too large for one work item, propose splitting it into rows first.
 3. Create `docs/work/<id>/interview.md` as `loom-interview` does, put the id in the row's `Work`, and
    run the roadmap command.

@@ -138,6 +138,14 @@ test('the roadmap is optional, records rejected plans and keeps ids from being r
   assert.match(template, /^## Not doing$/m);
 });
 
+test('the roadmap next mode recommends without starting or changing anything', () => {
+  const text = read(join(skills, 'loom-roadmap/SKILL.md'));
+  const escape = (phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const phrase of ['## Next', 'open or active', 'interviewing', 'loom-interview <id>', 'loom-implement <id>',
+    'nothing is ready', 'Ask before writing anything', 'loom-roadmap <Rn>'])
+    assert.match(text, new RegExp(escape(phrase)), phrase);
+});
+
 test('this repository carries the managed block and workflow that setup writes', () => {
   // Setup appends the hook line just before the end marker.
   const [block] = read(join(skills, 'loom-init/templates/agents-block.md')).split('<!-- loom:end -->');

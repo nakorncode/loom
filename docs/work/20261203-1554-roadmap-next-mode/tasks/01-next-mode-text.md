@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [skills/loom-roadmap/SKILL.md, tests/skills.test.mjs]
 verify: node --test --test-name-pattern=next.mode tests/skills.test.mjs
@@ -15,9 +15,9 @@ verify: node --test --test-name-pattern=next.mode tests/skills.test.mjs
 
 ## Acceptance
 
-- [ ] The skill has a section "## Next" that states the order of N2 and N3 and the stage commands of N4 from the spec.
-- [ ] "Start one" step 1 says an item is taken when it is named, and that without a name the Next section applies.
-- [ ] One test whose name contains "next mode" checks the phrases the section must contain, and passes.
+- [x] The skill has a section "## Next" that states the order of N2 and N3 and the stage commands of N4 from the spec.
+- [x] "Start one" step 1 says an item is taken when it is named, and that without a name the Next section applies.
+- [x] One test whose name contains "next mode" checks the phrases the section must contain, and passes.
 
 ## Notes
 
@@ -50,5 +50,11 @@ plans and keeps ids from being reused". Its name must contain "next mode". It re
 
 ## Evidence
 
-<Empty until the task closes. Then one fenced block: the line `$ <verify command>`, its real output,
-and the line `exit 0`.>
+```
+$ node --test --test-name-pattern=next.mode tests/skills.test.mjs
+✔ the roadmap next mode recommends without starting or changing anything (1.2675ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+exit 0
+```
