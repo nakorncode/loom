@@ -1,6 +1,6 @@
 ---
 id: 06
-status: blocked
+status: dropped
 blocked_by: [05, 08]
 owns: [.loom, .agents, .claude, .github, AGENTS.md, GLOSSARY.md, skills-lock.json]
 verify: node .loom/validate.mjs check
@@ -38,5 +38,9 @@ harness, so the task stays blocked.
 Update, 2026-12-03: the user chose to skip the second-harness run for now and to try other
 harnesses personally. The check is not met and this task stays open to it, but it no longer blocks
 publishing.
+
+Dropped on 2026-12-03 (work item `20261203-0916-rename-sync-roadmap`): trials in other harnesses
+are closed for now, because there is no access to them. The acceptance item above was never met. The
+spec lists it as withdrawn and the roadmap keeps it as a deferred item.
 
 ## Evidence

@@ -37,10 +37,11 @@ git config core.hooksPath .loom/hooks
 | Skill | Job |
 |---|---|
 | `loom-init` | Sets up a repository; the only skill listed when installing the pack |
-| `loom-shape` | Interviews you until the open decisions are settled |
+| `loom-roadmap` | Keeps the roadmap of plans and starts one item at a time |
+| `loom-interview` | Interviews you until the open decisions are settled |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
-| `loom-do` | Works one task at a time, with one commit per task |
-| `loom-spec-and-do` | Writes the spec and does the work in one run |
+| `loom-implement` | Works one task at a time, with one commit per task |
+| `loom-spec-and-implement` | Writes the spec and does the work in one run |
 | `loom-research` | Investigates one question against primary sources |
 | `loom-handoff` | Records a session so another one can continue it |
 | `loom-equip` | Manages the skills a repository shares with its contributors |
@@ -49,9 +50,28 @@ loom targets Claude Code, Codex and OpenCode.
 
 ## The flow
 
-Plan with `loom-shape`, then either run `loom-spec-and-do`, or `loom-spec` followed by `loom-do`. A
-run stops only for an undecided question, a blocked task, work outside a task's paths, and before
-anything is pushed.
+Lay out plans with `loom-roadmap`, settle one with `loom-interview`, then either run
+`loom-spec-and-implement`, or `loom-spec` followed by `loom-implement`. Each skill ends by
+recommending the next command to type. A run stops only for an undecided question, a blocked task,
+work outside a task's paths, and before anything is pushed.
+
+The roadmap is [docs/ROADMAP.md](docs/ROADMAP.md) in the repository that uses loom. Its status column
+follows the work items; refresh it with `node .loom/validate.mjs roadmap`.
+
+## Developing loom
+
+The skill sources are in `skills/`. This repository also uses them, through copies in `.agents/skills`
+and `.claude/skills`. After editing a source, refresh the copies, the lock file and the validator:
+
+```bash
+node scripts/sync-skills.mjs
+```
+
+Then run the tests:
+
+```bash
+node --test tests/*.test.mjs
+```
 
 ## Design
 
