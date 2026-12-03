@@ -1,6 +1,6 @@
 ---
 id: 20261203-1023-lighter-validation
-status: active
+status: done
 created: 2026-12-03T10:36:39+07:00
 kind: feature
 ---
@@ -36,29 +36,30 @@ pushed pull request, and adds little for a team whose agents already run the che
 | L14 | The GitHub job names the default branch found at setup: the remote's head, else the branch already written, else a local main or master, else the current branch. | The workflow filter cannot ask the host for it, and a rerun on another branch must not change it. | proposed |
 | L15 | The change warning also covers the GitLab files, though only the GitHub job prints it. | The list of controls stays complete. | proposed |
 | L16 | The first build work item is annotated where this work changes what it promised. | An active spec must not ask for behaviour that was withdrawn. | proposed |
+| L17 | Switching away never removes a GitLab job file that a pipeline still includes, setup names every CI file it keeps, and off is saved as false. | Removing an included file breaks the whole pipeline, and an earlier setup reads the word off as on. | proposed |
 
 Withdrawn: allowlist packs for project shapes; checking all of `docs/`; setup presets; CI on by
 default; a warning-only scratch check.
 
 ## Acceptance
 
-- [ ] After setup, new community files, package readmes, other documentation pages and scratch folders
+- [x] After setup, new community files, package readmes, other documentation pages and scratch folders
       pass the check.
-- [ ] A misnamed Markdown file inside loom's folders is refused unless allowlisted, and a non-Markdown
+- [x] A misnamed Markdown file inside loom's folders is refused unless allowlisted, and a non-Markdown
       file there is accepted.
-- [ ] A task done without evidence, a work item done without a passing review, a wrong status, a
+- [x] A task done without evidence, a work item done without a passing review, a wrong status, a
       broken superseded link, a stale index and a stale roadmap are still refused.
-- [ ] Missing sections, an unsourced decision, a code block in a spec, a blocker cycle and overlapping
+- [x] Missing sections, an unsourced decision, a code block in a spec, a blocker cycle and overlapping
       ownership are accepted.
-- [ ] Skill copy drift is still reported.
-- [ ] Setup with no CI option writes the commit hook and no CI file.
-- [ ] Choosing GitHub writes a workflow limited to pull requests and the default branch; choosing
+- [x] Skill copy drift is still reported.
+- [x] Setup with no CI option writes the commit hook and no CI file.
+- [x] Choosing GitHub writes a workflow limited to pull requests and the default branch; choosing
       GitLab writes the job file and creates the pipeline file only when absent; switching off removes
       what setup wrote and the owner did not edit.
-- [ ] Branch protection advice is printed only with CI on, and without CI the command to add elsewhere
+- [x] Branch protection advice is printed only with CI on, and without CI the command to add elsewhere
       is printed.
-- [ ] A rerun over a setup saved with CI on keeps the GitHub job.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] A rerun over a setup saved with CI on keeps the GitHub job.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
