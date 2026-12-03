@@ -204,8 +204,11 @@ function writeInstructions(config) {
 /** The branch pushes are checked on: the remote's head, else what is already written, else a likely local one. */
 function defaultBranch(written) {
   const remote = git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD').replace(/^origin\//, '');
+  if (remote) return remote;
   const local = ['main', 'master'].find((name) => git('rev-parse', '--verify', '--quiet', `refs/heads/${name}`));
-  return remote || written || local || git('symbolic-ref', '--short', 'HEAD') || 'main';
+  const guess = written || local || git('symbolic-ref', '--short', 'HEAD') || 'main';
+  notes.push(`No remote default branch is known, so ${WORKFLOW} checks pushes to "${guess}"; edit its branches list if that is wrong.`);
+  return guess;
 }
 
 function writeGithub(config) {
@@ -217,6 +220,7 @@ function writeGithub(config) {
   // Remove only a workflow the owner left as setup wrote it, in this or the earlier shape.
   const earlier = template.replace(/^on:\n(?: .*\n)+/m, 'on: [push, pull_request]\n');
   if (current === earlier || (written && current === render(written))) drop(WORKFLOW);
+  else if (current !== undefined) notes.push(`${WORKFLOW} was kept because it differs from what setup writes; it runs until you remove it.`);
 }
 
 function writeGitlab(config) {
@@ -224,18 +228,28 @@ function writeGitlab(config) {
   const include = shipped('templates/gitlab-ci.yml');
   const same = (path, content) => read(path)?.replace(/\r\n/g, '\n') === content;
   const pipeline = read(GITLAB_CI);
+  // A commented-out entry includes nothing.
+  const included = pipeline?.split('\n').some((line) => !line.trim().startsWith('#') && line.includes(GITLAB_JOB));
   if (config.ci === 'gitlab') {
     put(GITLAB_JOB, job);
     // An existing pipeline belongs to the repository owner.
     if (pipeline === null) put(GITLAB_CI, include);
-    else if (!pipeline.includes(GITLAB_JOB))
-      notes.push(`${GITLAB_CI} was left unchanged. To run the check, add this entry under its include key: - local: ${GITLAB_JOB}`);
+    else if (!included)
+      notes.push(`${GITLAB_CI} was left unchanged. To run the check, add this entry under its include key: - local: ${GITLAB_JOB} `
+        + '(the job uses the test stage, so list that stage if the file declares stages; if its other jobs have no rules, '
+        + 'merge request pipelines may then hold only this job).');
     return;
   }
-  if (!same(GITLAB_JOB, job)) return;
-  drop(GITLAB_JOB);
-  if (same(GITLAB_CI, include)) drop(GITLAB_CI);
-  else if (pipeline?.includes(GITLAB_JOB)) notes.push(`${GITLAB_CI} still includes ${GITLAB_JOB}, which was removed; remove that entry.`);
+  const present = existsSync(GITLAB_JOB);
+  const untouched = !present || same(GITLAB_JOB, job);
+  // Removing a file that a pipeline includes would break that whole pipeline.
+  if (same(GITLAB_CI, include) && untouched) {
+    drop(GITLAB_CI);
+    drop(GITLAB_JOB);
+  } else if (!present) return;
+  else if (included) notes.push(`${GITLAB_JOB} was kept because ${GITLAB_CI} includes it; remove that entry, then run setup again.`);
+  else if (untouched) drop(GITLAB_JOB);
+  else notes.push(`${GITLAB_JOB} was kept because it differs from what setup writes.`);
 }
 
 function writeHook(config) {
@@ -323,7 +337,8 @@ const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standa
 checkMarkers();
 installSkills(config, source);
 writeValidator();
-put('.loom/config.json', `${JSON.stringify(config, null, 2)}\n`);
+// Off is saved as false, which earlier setups also read as off.
+put('.loom/config.json', `${JSON.stringify({ ...config, ci: config.ci === 'off' ? false : config.ci }, null, 2)}\n`);
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
 writeGithub(config);

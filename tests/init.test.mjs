@@ -161,6 +161,7 @@ test('GitHub CI is opt-in, limited to pull requests and the default branch, and 
   const out = run(dir, ...ALL, '--ci', 'github');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /protect\.md/);
+  assert.match(out.stdout, /note: No remote default branch is known.*"trunk"/);
   assert.match(read(dir, WORKFLOW), /^on:\n  pull_request:\n  push:\n    branches: \["trunk"\]\n/m);
   commit(dir, 'init');
   git(dir, 'checkout', '-qb', 'feature');
@@ -188,8 +189,9 @@ test('an edited workflow is kept when CI is switched off', (t) => {
   assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
   const edited = `${read(dir, WORKFLOW)}# mine\n`;
   write(dir, WORKFLOW, edited);
-  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.match(run(dir, '--ci', 'off').stdout, /note: \.github\/workflows\/loom\.yml was kept/);
   assert.equal(read(dir, WORKFLOW), edited);
+  assert.equal(config(dir).ci, false);
 });
 
 test('GitLab CI writes a job file and a pipeline file that includes it, and removes both', (t) => {
@@ -213,8 +215,30 @@ test('an existing GitLab pipeline is never edited', (t) => {
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /note: \.gitlab-ci\.yml was left unchanged.*- local: \.gitlab\/loom\.yml/);
   assert.equal(read(dir, '.gitlab-ci.yml'), own);
+  write(dir, '.gitlab-ci.yml', `# - local: .gitlab/loom.yml\n${own}`);
+  assert.match(run(dir).stdout, /was left unchanged.*test stage/);
   write(dir, '.gitlab-ci.yml', `include:\n  - local: .gitlab/loom.yml\n${own}`);
-  assert.match(run(dir, '--ci', 'off').stdout, /still includes \.gitlab\/loom\.yml/);
+  assert.match(run(dir, '--ci', 'off').stdout, /\.gitlab\/loom\.yml was kept because \.gitlab-ci\.yml includes it/);
+  assert.ok(existsSync(join(dir, '.gitlab/loom.yml')));
+  write(dir, '.gitlab-ci.yml', own);
+  assert.equal(run(dir).status, 0);
+  assert.ok(!existsSync(join(dir, '.gitlab/loom.yml')));
+});
+
+test('switching off removes the pipeline file setup wrote although the job file is already gone', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL, '--ci', 'gitlab').status, 0);
+  rmSync(join(dir, '.gitlab/loom.yml'));
+  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.ok(!existsSync(join(dir, '.gitlab-ci.yml')));
+});
+
+test('an edited GitLab job is kept and named', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL, '--ci', 'gitlab').status, 0);
+  write(dir, '.gitlab/loom.yml', `${read(dir, '.gitlab/loom.yml')}# mine\n`);
+  assert.match(run(dir, '--ci', 'off').stdout, /note: \.gitlab\/loom\.yml was kept/);
+  assert.ok(existsSync(join(dir, '.gitlab/loom.yml')));
   assert.ok(existsSync(join(dir, '.gitlab-ci.yml')));
 });
 

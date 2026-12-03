@@ -28,4 +28,16 @@ Limits to state with the advice:
 ## GitLab
 
 Protect the default branch and, under the merge request settings, turn on **Pipelines must succeed**.
-The GitLab job has not been run on GitLab by this pack, and it adds no warning for changed controls.
+
+When the repository already had its own `.gitlab-ci.yml`, check two things before relying on it:
+
+- The loom job uses the `test` stage. A file that declares `stages` must list `test`, or GitLab
+  rejects the whole configuration.
+- The loom job runs in merge request pipelines. When the other jobs have no `rules`, such a pipeline
+  can hold the loom job alone and pass while branch pipelines fail. Set `workflow:rules` so every job
+  runs in the same kind of pipeline: https://docs.gitlab.com/ci/jobs/job_rules/
+
+Review changes to `.loom/`, `.gitlab/loom.yml` and `.gitlab-ci.yml` with care: this job adds no
+warning for them. Code owners can require that review, on GitLab Premium and Ultimate only.
+
+The GitLab job has not been run on GitLab by this pack.
