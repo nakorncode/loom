@@ -2,7 +2,7 @@
 
 Optional notes on what may come next. Status is written by `node .loom/validate.mjs roadmap`.
 
-Highest id used: R8
+Highest id used: R9
 
 ## First release
 
@@ -13,6 +13,7 @@ Highest id used: R8
 | R6 | README content and credits for adapted work | 20261203-1412-readme-and-credits | done |
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | done |
 | R5 | A roadmap "next" mode that recommends which item to interview and the command to run | 20261203-1554-roadmap-next-mode | done |
+| R9 | Publish loom to npm as @nakorncode/loom 1.0.0 | 20261203-1619-npm-publish | in progress |
 
 ## Later
 
@@ -26,8 +27,8 @@ Highest id used: R8
 
 ### R2
 
-Installation goes through `npx skills add nakorncode/loom`, which reads from GitHub, so no npm
-package is planned. The unscoped name `loom` is already taken on npm.
+Installation goes through `npx skills add nakorncode/loom`, which reads from GitHub. The unscoped name
+`loom` is already taken on npm.
 
 ### R3
 
@@ -36,6 +37,11 @@ Closed for now because there is no access to those harnesses. Their support foll
 ### R5
 
 Proposed as a mode of `loom-roadmap`, not a tenth skill.
+
+### R9
+
+Publish as `@nakorncode/loom` at version 1.0.0, because the unscoped name is taken. This supersedes the
+earlier R2 statement that no npm package is planned.
 
 ### R6
 

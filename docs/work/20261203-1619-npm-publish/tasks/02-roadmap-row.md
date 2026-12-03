@@ -1,6 +1,6 @@
 ---
 id: 02
-status: open
+status: done
 blocked_by: []
 owns: [docs/ROADMAP.md]
 verify: grep -q "^| R9 |" docs/ROADMAP.md
@@ -15,10 +15,10 @@ no longer says that no npm package is planned.
 
 ## Acceptance
 
-- [ ] The table under `## First release` has the row `| R9 | Publish loom to npm as @nakorncode/loom 1.0.0 | 20261203-1619-npm-publish | not started |`, placed after R5.
-- [ ] The `Highest id used` line reads `Highest id used: R9`.
-- [ ] The `### R2` note keeps its install text and drops the sentence "so no npm package is planned"; the new `### R9` note says the publish supersedes that R2 statement.
-- [ ] `node .loom/validate.mjs roadmap` and `node .loom/validate.mjs check` both pass.
+- [x] The table under `## First release` has the row `| R9 | Publish loom to npm as @nakorncode/loom 1.0.0 | 20261203-1619-npm-publish | not started |`, placed after R5.
+- [x] The `Highest id used` line reads `Highest id used: R9`.
+- [x] The `### R2` note keeps its install text and drops the sentence "so no npm package is planned"; the new `### R9` note says the publish supersedes that R2 statement.
+- [x] `node .loom/validate.mjs roadmap` and `node .loom/validate.mjs check` both pass.
 
 ## Notes
 
@@ -28,5 +28,7 @@ other rows unchanged.
 
 ## Evidence
 
-<Empty until the task closes. Then one fenced block: the line `$ <verify command>`, its real output,
-and the line `exit 0`.>
+```
+$ grep -q "^| R9 |" docs/ROADMAP.md
+exit 0
+```
