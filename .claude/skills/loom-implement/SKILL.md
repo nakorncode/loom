@@ -1,12 +1,12 @@
 ---
-name: loom-do
+name: loom-implement
 description: Work a work item one task at a time, with evidence and one commit per task, then review and close it. Use when the user asks to implement, continue, review or finish a work item.
 license: MIT
 metadata:
   internal: true
 ---
 
-# loom-do
+# loom-implement
 
 One task at a time, in this checkout. Chat in the user's language; documents are English.
 
@@ -18,16 +18,18 @@ Pick the work item the user named, or the single one that is `active` or `open`;
 qualify. Being asked to work it is the approval: set an `open` spec to `status: active`, unless a
 question in it is still undecided, which you ask first. A line in the spec starting with
 `undecided:` is an undecided question. A work item with no task files goes back to `loom-spec`.
-Run `node .loom/validate.mjs check`.
+When `docs/ROADMAP.md` exists, run `node .loom/validate.mjs roadmap` first. Run
+`node .loom/validate.mjs check`.
 
 Work on the branch `loom/<id>`, creating it from the current branch if it does not exist. Commit
-first, on that branch, the uncommitted documents this work item created or changed: its folder, its
-decision records, `docs/decisions/INDEX.md`, its research records and `GLOSSARY.md`; this commit and
+first, on that branch, the uncommitted documents this work item created or changed: its folder,
+`docs/ROADMAP.md`, its decision records, `docs/decisions/INDEX.md`, its research records and `GLOSSARY.md`; this commit and
 the closing one come on top of the one commit per task. Leave other uncommitted changes out of your
 commits.
 
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
-it one), a blocked task, a change outside a task's `owns` (including another uncommitted change a
+it one), a blocked task, a claimed task that may be your own,
+a change outside a task's `owns` (including another uncommitted change a
 task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, and
 before pushing or opening a pull request. Otherwise keep going until step 5.
 
@@ -35,11 +37,14 @@ before pushing or opening a pull request. Otherwise keep going until step 5.
 
 Take the lowest-numbered `open` task whose blockers are all `done` or `dropped`. A task `claimed` by
 someone else is theirs, and a claim is visible to you only once their branch is pushed, so fetch
-before choosing when there is a remote. A `blocked` task needs its blocker resolved first.
+before choosing when there is a remote.
+A `claimed` task that nobody else is shown to hold, claimed in this checkout or by a commit of this
+user, may be your own interrupted run: show what it changed and ask whether to resume it. On yes,
+continue at step 3 with that task. A `blocked` task needs its blocker resolved first.
 
 - Open tasks remain: go to step 3.
 - Every task is `done` or `dropped` and `review.md` is missing or not `pass`: go to step 4.
-- Nothing can start: report what blocks what, name one next step, and stop.
+- Nothing can start: report what blocks what, recommend a next step, and stop.
 
 ## 3. Work it
 
@@ -53,8 +58,8 @@ before choosing when there is a remote. A `blocked` task needs its blocker resol
    `$ <verify command>`, the output as printed (trim long output to the lines that show the result),
    and the line `exit 0`. Record only what a command actually printed. Set `status: done`.
 5. Run `node .loom/validate.mjs check`, then commit the change and the task file as one commit.
-6. After two failed attempts, set `status: blocked`, write what failed under `## Notes`, name one
-   next step, and stop.
+6. After two failed attempts, set `status: blocked`, write what failed under `## Notes`,
+   recommend a next step, and stop.
 
 Return to step 2.
 
@@ -67,7 +72,8 @@ beside this file.
 
 A blocking finding becomes a new task file in the same shape as the others, with the next number;
 set `verdict: changes-required` and return to step 2. With no blocking finding, set `verdict: pass`
-and the spec `status: done`, run the validator, and commit.
+and the spec `status: done`. When `docs/ROADMAP.md` exists, run `node .loom/validate.mjs roadmap` first. Run the
+validator and commit.
 
 ## 5. Hand over
 
@@ -77,10 +83,20 @@ check those choices before merging.
 With a git remote, ask before pushing the branch and opening a pull request. A person merges it. The
 GitHub CLI is optional: when `gh` is missing or not signed in, print the push command and tell the
 user to open the pull request on the hosting site. Without a remote, stop at the commit and report the
-branch. End by naming one next step.
+branch.
 
 ## Agents
 
 When `loom-implementer` or `loom-reviewer` profiles exist you may delegate step 3 or step 4 to them.
 Status changes, evidence and commits stay with you, and you check their result by running the
 commands.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+After closing, recommend what remains: `loom-roadmap` when `docs/ROADMAP.md` has items left, otherwise
+`loom-interview` for the next piece of work. After a stop, recommend the command that continues, such
+as `loom-implement <id>`.

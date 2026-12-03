@@ -21,4 +21,11 @@ Adapted from mattpocock/skills (MIT).
    the answer claims no more than the verified findings support.
 4. When it replaces an older record, set that one's `status: superseded` and `superseded_by`.
 5. Run `node .loom/validate.mjs check`, and report the answer in a few lines with the file path.
-   End by naming one next step.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Recommend the skill whose decision was waiting, usually `loom-interview <id>` or `loom-spec <id>`.

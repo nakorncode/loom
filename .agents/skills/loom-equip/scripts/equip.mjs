@@ -21,6 +21,16 @@ function fail(message) {
 const list = (dir, prefix = '') => readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
   entry.isDirectory() ? list(join(dir, entry.name), `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`]);
 
+const unix = (text) => text.replace(/^﻿/, '').replace(/\r\n/g, '\n');
+const frontmatter = (text) => unix(text).match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(\n|$)/)?.[1];
+
+/** Repository commands act on the repository root, wherever they are called from. */
+function atRoot() {
+  const out = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  if (out.status !== 0) fail('run this inside a git repository');
+  process.chdir(out.stdout.trim());
+}
+
 function inspect(source, skill) {
   if (!source || !NAME.test(skill ?? '')) fail('usage: inspect <source> <skill>');
   if (/["\r\n%]/.test(source)) fail('the source holds characters a source cannot have');
@@ -37,8 +47,10 @@ function inspect(source, skill) {
   const folder = join(scratch, '.agents/skills', skill);
   if (out.status !== 0 || !existsSync(join(folder, 'SKILL.md'))) fail(`download failed\n${out.stdout}${out.stderr}`);
   const files = list(folder).sort();
-  const main = readFileSync(join(folder, 'SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
-  const front = main.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '(none)';
+  const main = unix(readFileSync(join(folder, 'SKILL.md'), 'utf8'));
+  const front = frontmatter(main);
+  // Without it the requested permissions cannot be shown, so there is nothing safe to approve.
+  if (front === undefined) fail(`no frontmatter could be read; read the file yourself: ${join(folder, 'SKILL.md')}`);
   const scripts = files.filter((f) => SCRIPT.test(f) || f.startsWith('scripts/')
     || readFileSync(join(folder, f)).subarray(0, 2).toString() === '#!');
   const onLoad = main.split('\n').filter((line) => /(^|\s)!`[^`]+`/.test(line) || /^```!/.test(line));
@@ -62,6 +74,7 @@ const claude = () => existsSync('.loom/config.json')
   && JSON.parse(readFileSync('.loom/config.json', 'utf8')).harnesses.includes('claude-code');
 
 function sync(name) {
+  atRoot();
   const from = join('.agents/skills', name ?? '');
   if (!NAME.test(name ?? '') || !existsSync(from)) fail('usage: sync <name of a skill in .agents/skills>');
   if (!claude()) return console.log('Claude Code is not configured; nothing to copy');
@@ -72,12 +85,12 @@ function sync(name) {
 }
 
 function check() {
+  atRoot();
   const base = '.agents/skills';
   const problems = [];
   for (const name of existsSync(base) ? readdirSync(base).sort() : []) {
     const path = join(base, name, 'SKILL.md');
-    const front = existsSync(path)
-      ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1] : undefined;
+    const front = existsSync(path) ? frontmatter(readFileSync(path, 'utf8')) : undefined;
     if (!front) { problems.push(`${name}: SKILL.md with frontmatter is missing`); continue; }
     const value = (key) => front.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'))?.[1].replace(/^(["'])(.*)\1$/, '$2');
     if (value('name') !== name || !NAME.test(name) || name.length > 64) problems.push(`${name}: name must equal the folder, lowercase with hyphens`);

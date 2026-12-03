@@ -1,12 +1,12 @@
 ---
-name: loom-spec-and-do
+name: loom-spec-and-implement
 description: Write the spec and tasks from a settled plan, then work every task through review in one run. Use when the user wants to plan and then just have it done, or to spec and implement in one go.
 license: MIT
 metadata:
   internal: true
 ---
 
-# loom-spec-and-do
+# loom-spec-and-implement
 
 Two skills in one run. Their instructions live beside this folder; read each file when you reach its
 step and follow it. Chat in the user's language; documents are English.
@@ -16,9 +16,9 @@ step and follow it. Chat in the user's language; documents are English.
 Read `../loom-spec/SKILL.md` and follow its sections 1 to 5 for the plan in the interview or the
 conversation. Its templates sit beside that file. When it tells you to return, go straight to step 2.
 
-## 2. Do
+## 2. Implement
 
-Read `../loom-do/SKILL.md` and follow it for the work item you just wrote, through review and hand
+Read `../loom-implement/SKILL.md` and follow it for the work item you just wrote, through review and hand
 over. Invoking this skill is the approval.
 
 ## Stops
@@ -26,7 +26,7 @@ over. Invoking this skill is the approval.
 Stop to ask the user only for:
 
 - an undecided question, including new evidence against a settled decision,
-- a blocked task,
+- a blocked task, or a claimed task that may be your own,
 - a change outside a task's owned paths,
 - a path a task owns that already holds uncommitted changes you did not make,
 - pushing or opening a pull request.
@@ -36,4 +36,14 @@ A choice you made yourself is marked `proposed` in the spec and does not stop th
 ## Report
 
 Finish with the work item, its commits, the review verdict, and every `proposed` decision so the user
-can check them before merging. End by naming one next step.
+can check them before merging.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Running both steps is what invoking this skill asks for; it is the only chaining. At the end recommend
+`loom-roadmap` when `docs/ROADMAP.md` has items left, otherwise `loom-interview` for the next piece
+of work.

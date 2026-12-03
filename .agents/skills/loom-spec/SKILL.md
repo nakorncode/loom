@@ -17,7 +17,7 @@ Adapted from mattpocock/skills (MIT).
 
 Use the work item's `interview.md` and the conversation. When `docs/decisions/INDEX.md` exists, read
 the decisions in force for the area you touch. List anything still undecided and ask it, or
-send the user to `loom-shape` when there is a tree of questions.
+send the user to `loom-interview` when there is a tree of questions.
 
 ## 2. Spec
 
@@ -47,11 +47,20 @@ decision, keep the old file, set its `status: superseded` and `superseded_by`, t
 
 ## 5. Activate
 
-Run `node .loom/validate.mjs check` and fix every problem. When nothing is left undecided, set the
-work item `status: active`; no separate approval is needed. An undecided question keeps it `open`:
+When nothing is left undecided, set the work item `status: active`; no separate approval is needed.
+When `docs/ROADMAP.md` exists, run `node .loom/validate.mjs roadmap` first. Then run
+`node .loom/validate.mjs check` and fix every problem. An undecided question keeps it `open`:
 write it under the spec's "Risks and unverified facts" section as a line starting with `undecided:`,
 then ask it; remove the line once answered.
 
-Called from `loom-spec-and-do`: return to that skill now. Otherwise summarize the spec and tasks, list
-the `proposed` decisions, and end by naming one next step with its exact command, for example
-`/loom-do <id>` (`$loom-do` in Codex, `@loom-do` in OpenCode).
+Called from `loom-spec-and-implement`: return to that skill now. Otherwise summarize the spec and
+tasks and list the `proposed` decisions.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Unless called from `loom-spec-and-implement`, recommend `loom-implement <id>`. An alternative is
+`loom-interview <id>` when a decision should be reopened.

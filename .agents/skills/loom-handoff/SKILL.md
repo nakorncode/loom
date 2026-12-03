@@ -20,4 +20,12 @@ Adapted from mattpocock/skills (MIT).
 4. Mark earlier `active` records for the same work `superseded`, with `superseded_by` naming this one.
 5. Run `node .loom/validate.mjs check`, ask whether to commit, and give the user the file path to
    pass to the next session.
-   End by naming one next step: what to type there.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Recommend what to type in the next session, with the record's path, for example
+`loom-implement <id>`.

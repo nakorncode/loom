@@ -10,8 +10,8 @@ metadata:
 
 Repository skills live in `.agents/skills/<name>/`, with an identical copy in `.claude/skills/<name>/`
 when `.loom/config.json` lists `claude-code`. A repository skill runs on every contributor's machine,
-so the user approves its content first. Chat in the user's language. Every run ends by naming one
-next step, including when the user declines or nothing changes.
+so the user approves its content first. Chat in the user's language. Every run ends with the
+next step below, including when the user declines or nothing changes.
 
 Commands use the `skills` CLI as `npx --yes skills@1.10.0`. `equip.mjs` is `scripts/equip.mjs` beside
 this file. Agent flags: `-a codex` always, plus `-a claude-code` and `-a opencode` as configured.
@@ -67,4 +67,12 @@ For each skill to update, **inspect** the new version and get approval as in **a
 
 ## After any change
 
-Run **check**, show `git status`, ask whether to commit, and end by naming one next step.
+Run **check**, show `git status`, and ask whether to commit.
+
+## Next step
+
+End with one recommended command and at most two alternatives, each on its own line in a code block
+and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
+Add the work item id when there is one. Start none of them yourself.
+
+Recommend the next skill command that fits, for example `loom-equip check` or the new skill's name.
