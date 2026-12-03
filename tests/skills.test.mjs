@@ -82,11 +82,17 @@ test('skills need no search tool and hard-code no Thai text', () => {
   }
 });
 
+// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
+// so this file gets a cache of its own.
+const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
+process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
+
 function npx(args, cwd) {
   const windows = process.platform === 'win32';
+  const env = { ...process.env, npm_config_cache: npmCache };
   return windows
-    ? execSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd, encoding: 'utf8' })
-    : execFileSync('npx', args, { cwd, encoding: 'utf8' });
+    ? execSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd, encoding: 'utf8', env })
+    : execFileSync('npx', args, { cwd, encoding: 'utf8', env });
 }
 
 test('listing the pack shows loom-init only', () => {

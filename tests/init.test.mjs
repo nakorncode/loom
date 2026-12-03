@@ -267,8 +267,8 @@ test('setup works after loom-init was installed into the repository itself', (t)
   const windows = process.platform === 'win32';
   const args = ['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--skill', 'loom-init', '-a', 'claude-code', '--copy', '-y'];
   const added = windows
-    ? spawnSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true })
-    : spawnSync('npx', args, { cwd: dir, encoding: 'utf8' });
+    ? spawnSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true, env: npxEnv })
+    : spawnSync('npx', args, { cwd: dir, encoding: 'utf8', env: npxEnv });
   assert.equal(added.status, 0, added.stdout + added.stderr);
   const out = run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
@@ -288,11 +288,17 @@ test('adding skills to an existing setup says the earlier ones were not updated'
   assert.match(out.stdout, /were not updated\. Update them with loom-equip\./);
 });
 
+// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
+// so this file gets a cache of its own.
+const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
+process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
+const npxEnv = { ...process.env, npm_config_cache: npmCache };
+
 function addSkills(dir, from, ...args) {
   const all = ['--yes', 'skills@1.10.0', 'add', from, ...args, '--copy', '-y'];
   const out = process.platform === 'win32'
-    ? spawnSync(['npx', ...all.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true })
-    : spawnSync('npx', all, { cwd: dir, encoding: 'utf8' });
+    ? spawnSync(['npx', ...all.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true, env: npxEnv })
+    : spawnSync('npx', all, { cwd: dir, encoding: 'utf8', env: npxEnv });
   assert.equal(out.status, 0, out.stdout + out.stderr);
 }
 
