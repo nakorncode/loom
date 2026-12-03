@@ -3,18 +3,24 @@
 //   node init.mjs --harnesses claude-code,codex,opencode [--ci on|off] [--hook on|off]
 //                 [--profiles on|off] [--model <name>|none] [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CLI = 'skills@1.10.0';
-const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-spec-and-do', 'loom-research', 'loom-handoff', 'loom-equip'];
+const SKILLS = [
+  'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
+  'loom-research', 'loom-handoff', 'loom-equip',
+];
 const HARNESSES = ['claude-code', 'codex', 'opencode'];
 const PROFILES = ['loom-implementer', 'loom-reviewer'];
 const HOOK_DIR = '.loom/hooks';
 const WORKFLOW = '.github/workflows/loom.yml';
 const BLOCK = /<!-- loom:start v:\d+ -->[\s\S]*?<!-- loom:end -->\n?/;
+
+// Setup runs inside a repository it does not trust: Windows must not take a program from its folder.
+process.env.NoDefaultCurrentDirectoryInExePath = '1';
 
 const skillRoot = fileURLToPath(new URL('..', import.meta.url));
 const shipped = (path) => readFileSync(join(skillRoot, path), 'utf8').replace(/\r\n/g, '\n');
@@ -113,10 +119,22 @@ function describeHarnesses(config) {
 function installSkills(config, source) {
   const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
   const earlier = SKILLS.filter((name) => lock[name]);
-  const bases = ['.agents/skills', ...(config.harnesses.includes('claude-code') ? ['.claude/skills'] : [])];
+  const shared = ['.agents/skills', '.claude/skills'];
+  const bases = shared.slice(0, config.harnesses.includes('claude-code') ? 2 : 1);
+  const has = (base, name) => existsSync(`${base}/${name}/SKILL.md`);
+  // A copy already here may hold local edits: fill a missing folder from it, never from the source.
+  for (const name of Object.keys(lock).sort()) {
+    const from = /^\w[\w.-]*$/.test(name) && shared.find((base) => has(base, name));
+    if (!from) continue;
+    for (const base of bases.filter((b) => !has(b, name))) {
+      cpSync(`${from}/${name}`, `${base}/${name}`, { recursive: true });
+      changed += 1;
+      console.log(`copied ${from}/${name} to ${base}/${name}`);
+    }
+  }
   // A project-level install of loom-init is locked too, so every shared folder needs its copy.
   const managed = lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS;
-  const missing = managed.filter((s) => !lock[s] || bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
+  const missing = managed.filter((s) => !lock[s] || bases.some((b) => !has(b, s)));
   if (!missing.length) return;
   // The codex target is the shared .agents/skills directory, which every setup keeps.
   const agents = [...new Set(['codex', ...config.harnesses])];
@@ -127,7 +145,7 @@ function installSkills(config, source) {
   const out = windows
     ? spawnSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { ...options, shell: true })
     : spawnSync('npx', args, options);
-  const absent = missing.filter((s) => bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
+  const absent = missing.filter((s) => bases.some((b) => !has(b, s)));
   if (out.status !== 0 || absent.length) fail(`installing skills failed\n${out.stdout ?? ''}${out.stderr ?? ''}`);
   changed += missing.length;
   console.log(`installed ${missing.join(', ')}`);
@@ -137,9 +155,19 @@ function installSkills(config, source) {
   }
 }
 
+/** Replacing the managed block is safe only when its markers pair up; check before writing anything. */
+function checkMarkers() {
+  const text = read('AGENTS.md') ?? '';
+  const starts = [...text.matchAll(/<!-- loom:start v:\d+ -->/g)];
+  const ends = [...text.matchAll(/<!-- loom:end -->/g)];
+  const paired = starts.length === ends.length && starts.length <= 1
+    && (!starts.length || starts[0].index < ends[0].index);
+  if (!paired) fail('AGENTS.md has unpaired or repeated loom markers; repair them, then run setup again');
+}
+
 function writeInstructions(config) {
   let block = shipped('templates/agents-block.md');
-  if (config.hook) block = block.replace('<!-- loom:end -->', `- Once per clone, enable the commit check: \`git config core.hooksPath ${HOOK_DIR}\`\n<!-- loom:end -->`);
+  if (config.hook) block = block.replace('<!-- loom:end -->', `- Once per clone, enable the commit check: \`git config core.hooksPath ${HOOK_DIR}\`. This replaces the\n  hooks in the clone's own hooks folder; when it has some, add \`node .loom/validate.mjs check --staged\`\n  to its pre-commit hook instead.\n<!-- loom:end -->`);
   const before = read('AGENTS.md');
   if (before === null) put('AGENTS.md', `# ${basename(root)}\n\n${block}`);
   else {
@@ -174,9 +202,12 @@ function writeHook(config) {
   }
   if (process.platform !== 'win32') execFileSync('chmod', ['+x', path]);
   if (current === HOOK_DIR) return;
-  const existing = join(git('rev-parse', '--git-common-dir'), 'hooks/pre-commit');
-  if (current || existsSync(existing)) {
-    notes.push(`This clone already has commit hooks (${current || existing}), left unchanged. Add this line to its pre-commit: node .loom/validate.mjs check --staged`);
+  // Pointing Git at another folder disables every hook in this one, not only pre-commit.
+  const own = join(git('rev-parse', '--git-common-dir'), 'hooks');
+  const active = existsSync(own) ? readdirSync(own).filter((name) => !name.endsWith('.sample')) : [];
+  if (current || active.length) {
+    const found = current || active.map((name) => join(own, name)).join(', ');
+    notes.push(`This clone already has Git hooks (${found}), left unchanged. Add this line to its pre-commit hook: node .loom/validate.mjs check --staged`);
   } else {
     git('config', 'core.hooksPath', HOOK_DIR);
     changed += 1;
@@ -238,6 +269,7 @@ function reportShadows() {
 const { config, source } = options(process.argv.slice(2));
 const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0').filter(Boolean);
 
+checkMarkers();
 installSkills(config, source);
 writeValidator();
 put('.loom/config.json', `${JSON.stringify(config, null, 2)}\n`);

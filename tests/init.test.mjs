@@ -1,14 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const init = join(root, 'skills/loom-init/scripts/init.mjs');
-const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-spec-and-do', 'loom-research', 'loom-handoff', 'loom-equip'];
+const SKILLS = [
+  'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
+  'loom-research', 'loom-handoff', 'loom-equip',
+];
 
 function folder(t, prefix) {
   const dir = mkdtempSync(join(tmpdir(), prefix));
@@ -169,3 +172,70 @@ test('adding skills to an existing setup says the earlier ones were not updated'
     /note: Added loom-spec to an existing setup; the skills installed earlier/);
   assert.match(out.stdout, /were not updated\. Update them with loom-equip\./);
 });
+
+function addSkills(dir, from, ...args) {
+  const all = ['--yes', 'skills@1.10.0', 'add', from, ...args, '--copy', '-y'];
+  const out = process.platform === 'win32'
+    ? spawnSync(['npx', ...all.map((a) => `"${a}"`)].join(' '), { cwd: dir, encoding: 'utf8', shell: true })
+    : spawnSync('npx', all, { cwd: dir, encoding: 'utf8' });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+}
+
+test('adding a harness keeps a locally edited skill', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, '--harnesses', 'codex').status, 0);
+  const path = '.agents/skills/loom-spec/SKILL.md';
+  const edited = `${read(dir, path)}\nLocal rule.\n`;
+  write(dir, path, edited);
+  const out = run(dir, '--harnesses', 'claude-code,codex');
+  assert.equal(read(dir, path), edited);
+  assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), edited);
+  assert.doesNotMatch(out.stdout, /^installed /m);
+});
+
+test('an edited third-party skill gains its missing copy and setup succeeds', (t) => {
+  const source = folder(t, 'loom-source-');
+  write(source, 'skills/mine/SKILL.md', '---\nname: mine\ndescription: Mine. Use when testing.\n---\nbody\n');
+  const dir = setup(t);
+  addSkills(dir, source, '--skill', 'mine', '-a', 'codex');
+  write(dir, '.agents/skills/mine/SKILL.md', `${read(dir, '.agents/skills/mine/SKILL.md')}edit\n`);
+  const out = run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.equal(read(dir, '.claude/skills/mine/SKILL.md'), read(dir, '.agents/skills/mine/SKILL.md'));
+});
+
+for (const [label, text] of [
+  ['a start marker without an end', '# A\n\n<!-- loom:start v:1 -->\nmine\n'],
+  ['a second start marker', '<!-- loom:start v:1 -->\nmine\n<!-- loom:start v:2 -->\n<!-- loom:end -->\n'],
+  ['an end before its start', '<!-- loom:end -->\nmine\n<!-- loom:start v:2 -->\n'],
+]) {
+  test(`setup stops before writing when AGENTS.md has ${label}`, (t) => {
+    const dir = setup(t, { 'AGENTS.md': text });
+    const out = run(dir, ...ALL);
+    assert.equal(out.status, 1);
+    assert.match(out.stderr, /loom markers/);
+    assert.equal(read(dir, 'AGENTS.md'), text);
+    assert.ok(!existsSync(join(dir, '.loom')));
+    assert.ok(!existsSync(join(dir, '.agents')));
+  });
+}
+
+test('an active hook of any kind keeps the hook path unchanged', (t) => {
+  const dir = setup(t);
+  write(dir, '.git/hooks/pre-push', '#!/bin/sh\nexit 0\n');
+  const out = run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: This clone already has Git hooks \(.*pre-push/);
+  assert.equal(spawnSync('git', ['-C', dir, 'config', '--local', '--get', 'core.hooksPath']).status, 1);
+});
+
+test('setup runs no program planted in the repository', { skip: process.platform !== 'win32' }, (t) => {
+  const dir = setup(t, { 'npx.cmd': '@echo off\r\necho planted> planted.txt\r\nexit /b 1\r\n' });
+  copyFileSync(process.execPath, join(dir, 'git.exe'));
+  const env = { ...process.env };
+  delete env.NoDefaultCurrentDirectoryInExePath;
+  const out = spawnSync(process.execPath, [init, '--source', root, '--harnesses', 'codex'], { cwd: dir, encoding: 'utf8', env });
+  assert.ok(!existsSync(join(dir, 'planted.txt')), 'the planted package runner ran');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+});
+
