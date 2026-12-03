@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [package.json, tests/package.test.mjs]
 verify: node --test tests/package.test.mjs
@@ -15,9 +15,9 @@ name, version, license, access and the files a dry-run tarball holds.
 
 ## Acceptance
 
-- [ ] `package.json` has `name` `@nakorncode/loom`, `version` `1.0.0`, `license` `MIT`, `files` `["skills", ".loom/validate.mjs"]`, and `publishConfig` `{"access": "public"}`.
-- [ ] `tests/package.test.mjs` reads `package.json` and asserts those fields.
-- [ ] The same test runs `npm pack --dry-run --json`, and asserts that the file list includes `skills/loom-roadmap/SKILL.md` and `.loom/validate.mjs`, and that no path starts with `docs/`, `tests/`, `.claude/` or `.agents/`.
+- [x] `package.json` has `name` `@nakorncode/loom`, `version` `1.0.0`, `license` `MIT`, `files` `["skills", ".loom/validate.mjs"]`, and `publishConfig` `{"access": "public"}`.
+- [x] `tests/package.test.mjs` reads `package.json` and asserts those fields.
+- [x] The same test runs `npm pack --dry-run --json`, and asserts that the file list includes `skills/loom-roadmap/SKILL.md` and `.loom/validate.mjs`, and that no path starts with `docs/`, `tests/`, `.claude/` or `.agents/`.
 
 ## Notes
 
@@ -28,5 +28,12 @@ login`, or any command that writes to the registry.
 
 ## Evidence
 
-<Empty until the task closes. Then one fenced block: the line `$ <verify command>`, its real output,
-and the line `exit 0`.>
+```
+$ node --test tests/package.test.mjs
+✔ package.json names the public scoped package at version 1.0.0 under MIT (2.5928ms)
+✔ npm pack --dry-run ships the skills and the validator, and no docs, tests or installed copies (1384.9008ms)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+exit 0
+```
