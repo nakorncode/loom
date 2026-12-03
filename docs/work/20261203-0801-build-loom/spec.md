@@ -1,0 +1,157 @@
+---
+id: 20261203-0801-build-loom
+status: open
+created: 2026-12-03T08:01:03+07:00
+kind: feature
+---
+
+# Build loom: one workflow and fixed-format documents for every contributor
+
+## Problem
+
+Seven people work on one repository, each driving a different agent. Agents create and edit files
+nobody asked for, planning notes scatter across folders, and the reason for a change disappears with
+the chat that produced it.
+
+A repository needs one place for evidence, one shape for each document, a history of every decision,
+and the same skills for every contributor without per-person setup.
+
+## Decisions
+
+Source `D<n>` is the numbered decision of the design interview of 2026-12-03. Source `brief` is the
+rebuild brief written after that interview. Source `proposed` was not discussed in the interview:
+approving this spec decides it.
+
+### Settled
+
+| # | Decision | Why | Source |
+|---|---|---|---|
+| S1 | The skills are `loom-init`, `loom-shape`, `loom-spec`, `loom-do`, `loom-research`, `loom-handoff` and `loom-equip`. There is no router skill and no combined spec-and-do skill. | A short, prefixed set avoids name collisions and overlapping entry points. | D1 |
+| S2 | Installing the pack lists only `loom-init`. It installs the other six into the target repository, where they are committed. | A contributor who clones needs no setup. | D2 |
+| S3 | Distribution uses the `skills` CLI in copy mode with a committed lock file. loom ships no installer. | An own installer is code to maintain. | D3 |
+| S4 | The first release supports Claude Code, Codex and OpenCode. | These are the harnesses to be served first. | D4 |
+| S5 | `loom-init` is a short text interview in chat with lettered options, a recommendation and loose answers. It asks which harnesses and which extras: CI check (default on), local commit hook (default on), agent profiles (default off). Running it again changes nothing that is already right. | Setup stays readable in any harness and is safe to repeat. | D5 |
+| S6 | Agent profiles are optional, prefixed `loom-`, and name no model unless the repository owner picks one. Every skill works without them. | Contributors are not locked to a vendor or a plan. | D6 |
+| S7 | Repository documents are English only. Chat follows the user's language. No skill hard-codes headings in another language. | One readable history for a mixed team. | D7, brief |
+| S8 | The validator is one Node file with no dependencies, run by both the local hook and CI. | One rule set, nothing to install. | D8 |
+| S9 | The validator blocks Markdown files and agent scratch folders outside an allowlist, and malformed loom documents. It does not judge code. `loom-init` seeds the allowlist with the documents that already exist. | Stray files are the original complaint; existing documents must keep working. | D9 |
+| S10 | `loom-shape` embeds the maintainer's customised grilling round format, with attribution to mattpocock/skills (MIT). | The format is proven and the pack must not depend on a personal skill. | D10 |
+| S11 | Every decision record is kept. A replaced one is marked superseded and links its successor. The validator maintains a short index of the records in force. | Full history without making an agent read dead decisions. | D11 |
+| S12 | `loom-do` works one task at a time, one commit per task, with no parallel mode and no worktrees. | The first release favours predictability. | D12 |
+| S13 | `loom-do` works on one branch per work item and asks before pushing or opening a pull request. A person merges. A repository without a remote stops at the commit. | Outward actions stay with people. | D13 |
+| S14 | Specs and tasks exist only as files in the repository. Issue trackers are a possible later mode. | One source of truth. | D14 |
+| S15 | The repository is published as `nakorncode/loom`, public from the first push. | Others install from it and read it as the example. | D15 |
+| S16 | Commits use the account's GitHub noreply address, configured for this repository only. | A public history carries no personal address. | D16 |
+
+### Document model
+
+| # | Decision | Why | Source |
+|---|---|---|---|
+| M1 | A work item is a folder named `YYYYMMDD-HHmm-<slug>` holding one spec, one file per task and a review record. | Sorts by time and keeps one effort together. | brief |
+| M2 | `status` in frontmatter is the only record of progress. Nothing is moved or archived. | Two trackers drift apart. | brief |
+| M3 | A task names what blocks it, which paths it owns and the command that verifies it. It closes only with that command's real output as evidence. | No claim without proof. | brief |
+| M4 | A spec contains no source paths and no code, and every decision names its source. | Paths go stale; an unsourced decision was made by nobody. | brief |
+| M5 | The interview record separates verified facts from unverified ones. | A guess must not harden into a decision. | brief |
+| M6 | Work item status is `open` (awaiting approval), `active` (approved), `done` or `dropped`. Task status is `open`, `claimed`, `blocked`, `done` or `dropped`. | Approval becomes visible in the file; `claimed` keeps two contributors off one task. | proposed |
+| M7 | A work item whose tasks are all `done` or `dropped` still needs its review record before it can be `done`. | The previous pack routed finished tasks past the review. | brief, proposed |
+| M8 | A decision that binds later work gets its own record outside the work item; the spec points to it. Decisions local to one work item stay in its spec. | Written once, and the index stays short. | proposed |
+| M9 | Beside work items the repository holds only decision records, research records, handoff records and a glossary. Research and handoff records name their work item and can be superseded. | A fixed set is what makes the validator possible. | brief, proposed |
+| M10 | `loom-init` writes one managed block in `AGENTS.md`. It makes `CLAUDE.md` import `AGENTS.md`; an existing `CLAUDE.md` gains only that line. | Claude Code skips `AGENTS.md` when a `CLAUDE.md` exists. | brief |
+
+### Behaviour
+
+| # | Decision | Why | Source |
+|---|---|---|---|
+| B1 | Each template has one owning skill, and each skill refers to its own files in a way that still resolves after installation. | Copied templates drifted and some references broke. | brief |
+| B2 | The skills and validator need only Git, Node and the `skills` CLI. | The previous pack needed a search tool without saying so. | brief, proposed |
+| B3 | `loom-init` copies the validator into the target repository and commits it. | The hook and CI must work on a fresh clone. | proposed |
+| B4 | A commit check judges the content being committed, not the working tree. | A fixed working copy must not let a broken commit through. | brief |
+| B5 | `loom-equip` offers find, add, create, check, remove and update. Before the user approves a third-party skill it shows that skill's scripts and requested permissions. | A repository skill runs on every contributor's machine. | brief |
+| B6 | Before creating a skill, `loom-equip` applies a creation gate that includes a name-collision check. | A personal skill of the same name silently wins in Claude Code. | brief, proposed |
+| B7 | `loom-init` and `loom-equip` report personal skills that would shadow a repository skill, and remove them only on request. | Leftover global copies confuse results. | brief, proposed |
+
+Withdrawn: a router skill, a combined spec-and-do skill (D1); an own installer, APM (D3); a graphical
+setup (D5); parallel tasks and worktrees (D12); an issue tracker as the store (D14).
+
+## Acceptance
+
+Install and setup
+
+- [ ] Listing the pack from GitHub shows `loom-init` only, and each of the other six installs by name.
+- [ ] `loom-init` initializes an empty scratch repository, and a second run leaves no change.
+- [ ] In a repository that already has a `CLAUDE.md`, the only change to that file is the import line.
+- [ ] Right after setup, a repository with existing documents passes the validator.
+- [ ] After a fresh clone, a contributor can use the six repository skills with no skill setup, tried
+      on at least two of the supported harnesses.
+
+Validator, each with a passing and a failing test, all passing on Windows
+
+- [ ] An ordinary documentation file recorded in the allowlist is accepted.
+- [ ] A root to-do file, a versioned plan file, a stray plans folder and a scratch folder are refused.
+- [ ] A cycle of blocking tasks is refused.
+- [ ] A task owning a folder and another owning a file inside it are refused while both are open.
+- [ ] A staged malformed document is refused even when the working copy is correct.
+- [ ] A work item cannot be `done` without a review record.
+- [ ] A repository skill whose copies differ from each other or from the lock file is reported,
+      including a change made to one harness copy only.
+- [ ] A superseded decision record without a successor link is refused, and the index lists exactly
+      the records in force.
+
+Workflow
+
+- [ ] One shape, spec and do cycle completes in a scratch project: one commit per task, real evidence
+      in each closed task, a review record, and a question before any push.
+- [ ] In a repository without a remote, the cycle ends at the commit.
+- [ ] Every skill works with no agent profile installed.
+
+Release
+
+- [ ] The tree and the whole history are scanned for personal data and the user sees the result before
+      the repository is created.
+- [ ] No published file or commit names a machine-local location or a personal email address.
+
+## Out of scope
+
+- Harnesses other than Claude Code, Codex and OpenCode.
+- Parallel task execution and worktrees.
+- Specs or tasks stored in an issue tracker.
+- Judging or formatting source code.
+- Moving history, work items or decision records from the previous pack.
+- Removing a user's global skills without being asked.
+
+## Technical shape
+
+The pack is seven skill folders, each carrying the templates it owns, plus one validator with its
+tests. The validator is the main test seam: a repository state goes in, and refusals with reasons
+come out.
+
+Delivery order, each step ending on its check:
+
+| Step | Work | Done when |
+|---|---|---|
+| 1 | Repository, licence, entry documents and this spec | the user approves the spec |
+| 2 | Templates for work item, task, review, decision, research, handoff, glossary and allowlist | one example of each exists |
+| 3 | Validator and tests | the validator acceptance list passes |
+| 4 | `loom-init` | the install and setup checks that need no publishing pass |
+| 5 | The other six skills | the workflow checks pass |
+| 6 | Run `loom-init` on this repository, then use a fresh clone | the fresh-clone check passes |
+| 7 | Scan, ask, publish, install from GitHub | the release and listing checks pass |
+
+## Unverified, and risks
+
+- Hiding internal skills and running a skill without installing it were tried with version 1.10.0 of
+  the `skills` CLI from a local source only. A GitHub source is unproven until step 7.
+- The lock file's restore command needs each extra harness named, and it misses an edit made only to
+  the Claude Code copy. The validator's drift check covers this.
+- Codex and OpenCode behaviour comes from their documentation until step 6.
+- Whether a project agent profile overrides a personal one of the same name is unknown.
+- The minimum Node version required by the `skills` CLI has not been re-checked for this build.
+
+## Provenance
+
+- Interview: design interview of 2026-12-03, decisions D1 to D16, reproduced above as S1 to S16.
+- Claude Code skill precedence: https://code.claude.com/docs/en/skills
+- Claude Code instruction files: https://code.claude.com/docs/en/memory
+- Alternatives surveyed: https://github.com/mattpocock/skills,
+  https://github.com/Fission-AI/OpenSpec, https://github.com/microsoft/apm,
+  https://github.com/vercel-labs/skills
