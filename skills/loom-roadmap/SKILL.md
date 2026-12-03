@@ -17,7 +17,7 @@ when the user wants one. Chat in the user's language; the roadmap is English.
 - Each `## <phase>` heading has one table: `ID | Item | Work | Status`. Phase names are free, and row
   order is plan order.
 - An id is `R<number>`, one higher than the number in the `Highest id used` line under the title;
-  update that line with every new row. Ids are never reused or renumbered, so an inserted row keeps
+  update that line with every new row, and add it when it is missing. Ids are never reused or renumbered, so an inserted row keeps
   its new number wherever it sits.
 - `Work` is the work item id, or `none` (not started), `deferred` or `dropped`.
 - `Status` is written by `node .loom/validate.mjs roadmap`; never edit it by hand. In a new row write
@@ -30,7 +30,8 @@ when the user wants one. Chat in the user's language; the roadmap is English.
 Add, insert, reorder, move between phases or edit rows as asked. When the user pours out many ideas,
 propose phases and an order, mark your proposal as such, and ask before writing it.
 
-- **Not doing:** move the row to the table under `## Not doing`, set `Work` to `dropped`, and ask why;
+- **Not doing:** move the row to the table under `## Not doing`, adding that phase before Notes when
+  it is missing, set `Work` to `dropped`, and ask why;
   write the reason in its note. To take it up again, move it back and set `Work` to `none`.
 - **Delete:** only when the user asks, and only a row with no work item, such as a duplicate or a
   mistake. Remove its note too and leave the `Highest id used` line as it is.

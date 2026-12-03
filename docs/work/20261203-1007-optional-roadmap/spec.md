@@ -1,6 +1,6 @@
 ---
 id: 20261203-1007-optional-roadmap
-status: active
+status: done
 created: 2026-12-03T10:07:40+07:00
 kind: feature
 ---
@@ -27,12 +27,12 @@ deleting rows that have a work item.
 
 ## Acceptance
 
-- [ ] The roadmap skill and the README say the roadmap is optional.
-- [ ] The skill says how to move a plan to Not doing with its reason and back, when a row may be
+- [x] The roadmap skill and the README say the roadmap is optional.
+- [x] The skill says how to move a plan to Not doing with its reason and back, when a row may be
       deleted, and how the highest id is kept.
-- [ ] The roadmap template has the highest-id line and a Not doing phase, and a roadmap of that shape
+- [x] The roadmap template has the highest-id line and a Not doing phase, and a roadmap of that shape
       passes the check.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
