@@ -12,7 +12,7 @@ Highest id used: R8
 | R4 | Make the roadmap an optional notebook that can reject and remove plans | 20261203-1007-optional-roadmap | done |
 | R6 | README content and credits for adapted work | 20261203-1412-readme-and-credits | done |
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | done |
-| R5 | A roadmap "next" mode that recommends which item to interview and the command to run | none | not started |
+| R5 | A roadmap "next" mode that recommends which item to interview and the command to run | 20261203-1554-roadmap-next-mode | in progress |
 
 ## Later
 
