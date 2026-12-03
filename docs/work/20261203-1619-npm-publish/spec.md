@@ -21,10 +21,10 @@ publish creates the package. There is no old package to replace.
 |---|---|---|---|
 | P1 | The package is named `@nakorncode/loom`. | The unscoped name `loom` is taken on npm, and the owner chose the scope. | the user's words, 2026-12-03 |
 | P2 | The first published version is `1.0.0`. | The owner chose it for real use. | the user's words, 2026-12-03 |
-| P3 | The tarball holds `skills/` and `.loom/validate.mjs`, plus npm's own defaults `package.json`, `README.md` and `LICENSE`. | Those are what the skills and the validator need; tests, docs and the installed copies stay out. | proposed |
-| P4 | The package is public: `publishConfig.access` is `public`. | A scoped package is private by default. | proposed |
-| P5 | Roadmap R9 records the publish and replaces the R2 note that no npm package is planned. | Later work must not read the old note as current. | proposed |
-| P6 | `npm publish` is run by the user after reading the dry run. This work item does not publish. | A published version cannot be changed or reused, so the owner confirms it. | proposed |
+| P3 | The tarball holds `skills/` and `.loom/validate.mjs`, plus npm's own defaults `package.json`, `README.md` and `LICENSE`. | Those are what the skills and the validator need; tests, docs and the installed copies stay out. | the user's answer, 2026-12-03 |
+| P4 | The package is public: `publishConfig.access` is `public`. | A scoped package is private by default. | the user's answer, 2026-12-03 |
+| P5 | Roadmap R9 records the publish and replaces the R2 note that no npm package is planned. | Later work must not read the old note as current. | the user's answer, 2026-12-03 |
+| P6 | `npm publish` is run by the user after reading the dry run. This work item does not publish. | A published version cannot be changed or reused, so the owner confirms it. | the user's answer, 2026-12-03 |
 
 Withdrawn: replacing a package that already exists under `@nakorncode/loom` (none exists); an unscoped
 name; a version other than 1.0.0.
