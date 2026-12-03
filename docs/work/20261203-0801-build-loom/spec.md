@@ -163,14 +163,17 @@ Delivery order, each step ending on its check:
 - The lock file's restore command needs each extra harness named, and it misses an edit made only to
   the Claude Code copy. The validator's drift check covers this.
 - Codex and OpenCode behaviour comes from their documentation until step 6.
-- Whether a project agent profile overrides a personal one of the same name is unknown.
+- A project agent profile outranks a personal one in Claude Code by its documentation; for Codex and
+  OpenCode this is not fully documented.
 - The minimum Node version required by the `skills` CLI has not been re-checked for this build.
 
 ## Provenance
 
-- Interview: design interview of 2026-12-03, decisions D1 to D16, reproduced above as S1 to S16.
+- Interview: `interview.md` in this work item, decisions D1 to D16, reproduced above as S1 to S16.
+- Decision records for the choices that bind later work: see the index of decisions in force.
 - Claude Code skill precedence: https://code.claude.com/docs/en/skills
 - Claude Code instruction files: https://code.claude.com/docs/en/memory
+- Harness setup research: record `20261203-0930-harness-setup`
 - Alternatives surveyed: https://github.com/mattpocock/skills,
   https://github.com/Fission-AI/OpenSpec, https://github.com/microsoft/apm,
   https://github.com/vercel-labs/skills

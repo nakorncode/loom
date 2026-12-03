@@ -83,6 +83,33 @@ function options(argv) {
   };
 }
 
+const versionOf = (text) => text?.match(/^const VERSION = '(\d+\.\d+\.\d+)';/m)?.[1];
+const newer = (a, b) => a.localeCompare(b, undefined, { numeric: true }) > 0;
+
+/** Install or upgrade the validator, and never replace a newer one with an older one. */
+function writeValidator() {
+  const path = '.loom/validate.mjs';
+  const ours = shipped('assets/validate.mjs');
+  const theirs = versionOf(read(path));
+  if (theirs && newer(theirs, versionOf(ours))) {
+    notes.push(`${path} is version ${theirs}, newer than this loom-init (${versionOf(ours)}); kept. Update loom-init.`);
+    return;
+  }
+  put(path, ours);
+}
+
+function describeHarnesses(config) {
+  const profiles = (folder) => (config.profiles ? `, ${folder}/loom-*.md` : '');
+  const received = {
+    'claude-code': `.claude/skills/, CLAUDE.md, AGENTS.md${profiles('.claude/agents')}`,
+    codex: '.agents/skills/, AGENTS.md',
+    opencode: `.agents/skills/, AGENTS.md${profiles('.opencode/agents')}`,
+  };
+  for (const harness of config.harnesses)
+    console.log(`harness ${harness}: ${received[harness]}; advice in ${join(skillRoot, 'references', `harness-${harness}.md`)}`);
+  console.log(`to make the check binding, read ${join(skillRoot, 'references', 'protect.md')}`);
+}
+
 function installSkills(config, source) {
   const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
   const bases = ['.agents/skills', ...(config.harnesses.includes('claude-code') ? ['.claude/skills'] : [])];
@@ -205,7 +232,7 @@ const { config, source } = options(process.argv.slice(2));
 const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0').filter(Boolean);
 
 installSkills(config, source);
-put('.loom/validate.mjs', shipped('assets/validate.mjs'));
+writeValidator();
 put('.loom/config.json', `${JSON.stringify(config, null, 2)}\n`);
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
@@ -215,6 +242,7 @@ writeHook(config);
 writeProfiles(config);
 seedAllowlist(existing);
 reportShadows();
+describeHarnesses(config);
 
 const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
 for (const note of notes) console.log(`note: ${note}`);

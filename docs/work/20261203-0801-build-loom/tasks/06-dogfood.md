@@ -1,7 +1,7 @@
 ---
 id: 06
 status: open
-blocked_by: [05]
+blocked_by: [05, 08]
 owns: [.loom, .agents, .claude, skills-lock.json]
 verify: node .loom/validate.mjs check
 ---

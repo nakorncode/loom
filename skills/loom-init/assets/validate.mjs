@@ -2,11 +2,15 @@
 // loom document validator. One file, no dependencies.
 //   node .loom/validate.mjs check [--staged]   refuse stray files and malformed loom documents
 //   node .loom/validate.mjs index              rewrite the index of decisions in force
+//   node .loom/validate.mjs controls <base>    in CI, flag changes to the allowlist, validator or workflow
+//   node .loom/validate.mjs version            print the version
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const VERSION = '0.1.0';
+const CONTROLS = ['.loom', '.github/workflows/loom.yml', '.github/CODEOWNERS'];
 const ALLOW_FILE = '.loom/allow';
 const CONFIG_FILE = '.loom/config.json';
 const LOCK_FILE = 'skills-lock.json';
@@ -431,14 +435,39 @@ function checkSkillCopies(files, text, report, listed) {
   }
 }
 
+/** Warn about a pull request that changes what the check itself relies on. Never fails the build. */
+function flagControls(root, base) {
+  const out = git(root, ['diff', '--name-only', '-z', '--no-renames', `${base}...HEAD`, '--', ...CONTROLS]);
+  const changed = out.toString('utf8').split('\0').filter(Boolean);
+  if (!changed.length) {
+    console.log('loom: no change to the allowlist, validator or workflow');
+    return 0;
+  }
+  const message = 'This pull request changes what the loom check relies on; review it with care';
+  for (const path of changed) console.log(`::warning file=${path}::${message}`);
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### loom: ${message}\n\n${changed.map((p) => `- \`${p}\``).join('\n')}\n`);
+  return 0;
+}
+
 function main(argv) {
   const [command, ...flags] = argv;
-  const known = command === 'check' ? flags.every((f) => f === '--staged') : command === 'index' && !flags.length;
-  if (!known) {
-    console.error('usage: validate.mjs check [--staged] | index');
+  const known = {
+    check: flags.every((f) => f === '--staged'),
+    index: !flags.length,
+    version: !flags.length,
+    controls: flags.length === 1 && !flags[0].startsWith('-'),
+  };
+  if (!known[command]) {
+    console.error('usage: validate.mjs check [--staged] | index | controls <base> | version');
     return 2;
   }
+  if (command === 'version') {
+    console.log(VERSION);
+    return 0;
+  }
   const root = execFileSync('git', ['rev-parse', '--show-toplevel']).toString('utf8').trim();
+  if (command === 'controls') return flagControls(root, flags[0]);
   const result = inspect(snapshot(root, flags.includes('--staged')));
   if (command === 'index') {
     if (result.decisions || result.hasIndex || existsSync(join(root, INDEX_FILE))) {

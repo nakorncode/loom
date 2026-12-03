@@ -229,3 +229,18 @@ test('an unlocked skill whose copies differ is reported', (t) => {
   r.write('.claude/skills/mine/SKILL.md', 'b\n');
   r.refuses(/differs from \.agents\/skills\/mine/);
 });
+
+test('a change to the allowlist is flagged for review, other changes are not', (t) => {
+  const r = repo(t);
+  const git = (...args) => execFileSync('git', ['-C', r.dir, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const commit = () => { r.stage(); git('commit', '-qm', 'x'); return git('rev-parse', 'HEAD').trim(); };
+  const base = commit();
+  r.write('src/a.js', '1\n');
+  commit();
+  assert.doesNotMatch(r.run('controls', base).text, /::warning/);
+  r.write('.loom/allow', '**\n');
+  commit();
+  const out = r.run('controls', base);
+  assert.equal(out.status, 0, out.text);
+  assert.match(out.text, /::warning file=\.loom\/allow::/);
+});

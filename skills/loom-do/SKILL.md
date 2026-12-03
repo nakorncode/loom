@@ -24,7 +24,8 @@ commit per task. Ask before touching any other uncommitted change.
 ## 2. Next task
 
 Take the lowest-numbered `open` task whose blockers are all `done` or `dropped`. A task `claimed` by
-someone else is theirs. A `blocked` task needs its blocker resolved first.
+someone else is theirs, and a claim is visible to you only once their branch is pushed, so fetch
+before choosing when there is a remote. A `blocked` task needs its blocker resolved first.
 
 - Open tasks remain: go to step 3.
 - Every task is `done` or `dropped` and `review.md` is missing or not `pass`: go to step 4.
@@ -46,7 +47,8 @@ Return to step 2.
 
 ## 4. Review
 
-Review the diff from the branch point against two things: the spec (every acceptance item, checked by
+You run the review, or the `loom-reviewer` profile when present; the person who merges is the
+independent review. Review the diff from the branch point against two things: the spec (every acceptance item, checked by
 running or reading, and ticked when it holds) and the repository's written rules. Write `review.md` from `templates/review.md`
 beside this file.
 
@@ -56,8 +58,10 @@ and the spec `status: done`, run the validator, and commit.
 
 ## 5. Hand over
 
-With a git remote, ask before pushing the branch and opening a pull request. A person merges it.
-Without a remote, stop at the commit and report the branch.
+With a git remote, ask before pushing the branch and opening a pull request. A person merges it. The
+GitHub CLI is optional: when `gh` is missing or not signed in, print the push command and tell the
+user to open the pull request on the hosting site. Without a remote, stop at the commit and report the
+branch.
 
 ## Agents
 

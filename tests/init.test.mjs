@@ -109,3 +109,37 @@ test('refuses to run without a harness choice', (t) => {
   assert.equal(out.status, 1);
   assert.match(out.stderr, /--harnesses is required/);
 });
+
+test('a clone without the hook still gets a stray file refused by the CI command', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL).status, 0);
+  commit(dir, 'init');
+  const clone = folder(t, 'loom-clone-');
+  execFileSync('git', ['clone', '-q', dir, clone]);
+  write(clone, 'TODO.md', '# todo\n');
+  git(clone, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'add', '-A');
+  git(clone, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t', 'commit', '-qm', 'stray');
+  const command = read(clone, '.github/workflows/loom.yml').match(/- run: node (\S+) (\S+)\s*$/);
+  const out = spawnSync(process.execPath, command.slice(1), { cwd: clone, encoding: 'utf8' });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /TODO\.md/);
+});
+
+test('a rerun upgrades an older validator and keeps a newer one', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL).status, 0);
+  const current = read(dir, '.loom/validate.mjs');
+  const withVersion = (v) => current.replace(/const VERSION = '[\d.]+';/, `const VERSION = '${v}';`);
+  write(dir, '.loom/validate.mjs', withVersion('0.0.1'));
+  assert.match(run(dir).stdout, /updated \.loom\/validate\.mjs/);
+  assert.equal(read(dir, '.loom/validate.mjs'), current);
+  write(dir, '.loom/validate.mjs', withVersion('0.10.0'));
+  assert.match(run(dir).stdout, /newer than this loom-init/);
+  assert.equal(read(dir, '.loom/validate.mjs'), withVersion('0.10.0'));
+});
+
+test('setup names what each harness received and where its advice is', (t) => {
+  const out = run(setup(t), ...ALL).stdout;
+  for (const harness of ALL[1].split(',')) assert.match(out, new RegExp(`harness ${harness}: .*harness-${harness}\\.md`));
+  assert.match(out, /protect\.md/);
+});

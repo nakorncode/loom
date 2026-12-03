@@ -39,9 +39,14 @@ node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci 
 
 Harness values are `claude-code`, `codex`, `opencode`. Add `--model <name>` only when the user chose
 one. The script installs the six other loom skills with the `skills` CLI, so it needs Node 22.20 or
-later and network access. It is safe to run again.
+later and network access. It is safe to run again, and a rerun upgrades an older `.loom/validate.mjs`.
 
 ## 4. Report
+
+For each `harness` line the script prints, tell the user which files that harness received, then read
+its advice file (`references/harness-claude-code.md`, `references/harness-codex.md`,
+`references/harness-opencode.md`) and give its setup and orchestration advice. Then read
+`references/protect.md` and recommend branch protection and code owners.
 
 Relay the script's `note:` lines as they are: they name hooks left untouched and personal copies that
 shadow repository skills, and acting on them is the user's choice. List the paths added to
