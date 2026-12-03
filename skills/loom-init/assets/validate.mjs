@@ -279,6 +279,7 @@ function roadmapRows(lines, statuses) {
 
 function inspect(files) {
   const problems = [];
+  const notices = [];
   const report = (path, reason) => problems.push(`${path}: ${reason}`);
   const text = (path) => files.get(path)().toString('utf8');
   const allowed = allowlist(files);
@@ -393,6 +394,8 @@ function inspect(files) {
         verdict = review.meta.verdict;
       }
     }
+    if (status === 'active' && all.length && all.every((task) => FINISHED.includes(task.status)) && verdict !== 'pass')
+      notices.push(`${folder}: every task is finished and there is no passing review yet; run the review`);
     if (status === 'done') {
       for (const task of all)
         if (!FINISHED.includes(task.status)) report(specPath, `done while ${task.path} is ${task.status}`);
@@ -445,7 +448,7 @@ function inspect(files) {
   const forSkills = files.has(ALLOW_FILE)
     ? patterns(text(ALLOW_FILE)).filter((p) => /^\.(agents|claude)\/skills\//.test(p)).map(globToRegExp) : [];
   checkSkillCopies(files, text, report, (path) => forSkills.some((re) => re.test(path)));
-  return { problems, index, decisions: records.decisions.length, hasIndex };
+  return { problems, notices, index, decisions: records.decisions.length, hasIndex };
 }
 
 function checkSkillCopies(files, text, report, skillListed) {
@@ -561,6 +564,7 @@ function main(argv) {
     } else console.log('no decision records');
     return 0;
   }
+  for (const notice of result.notices) console.log(`loom: notice: ${notice}`);
   if (!result.problems.length) {
     console.log('loom: documents ok');
     return 0;

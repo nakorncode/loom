@@ -151,6 +151,18 @@ test('a work item cannot be done without a passing review record', (t) => {
   r.refuses(/review\.md with verdict pass/);
 });
 
+test('an active work item whose tasks are all finished gets a notice and still passes', (t) => {
+  const r = repo(t);
+  r.edit(SPEC, 'status: done', 'status: active');
+  r.edit(ROADMAP, '| done |', '| in progress |');
+  r.edit(TASK2, 'status: dropped', 'status: done');
+  r.edit(TASK2, '## Evidence', '## Evidence\n\n```\n$ node src/greet.js --help\nUsage: greet\nexit 0\n```\n');
+  r.remove(`${WORK}/review.md`);
+  const out = r.run('check');
+  assert.equal(out.status, 0, out.text);
+  assert.match(out.text, /every task is finished and there is no passing review yet/);
+});
+
 test('a work item folder with only an interview is accepted, with only tasks refused', (t) => {
   const r = repo(t);
   const id = '20260106-0900-next';
