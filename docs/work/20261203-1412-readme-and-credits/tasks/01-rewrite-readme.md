@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [README.md]
 verify: node -e "const s=require('fs').readFileSync('README.md','utf8');for(const t of ['## Why','## Before and after','## Install','## First run','## Skills','## Contributing','## Credits','## Licence','actions/workflows/test.yml/badge.svg','Matt Pocock'])if(!s.includes(t))throw new Error('missing '+t);console.log('readme ok')"
@@ -14,17 +14,17 @@ A newcomer can see what loom changes, install it, do a first run and see whom it
 
 ## Acceptance
 
-- [ ] Sections appear in this order: Why, Before and after, Install, First run, Skills, Contributing,
+- [x] Sections appear in this order: Why, Before and after, Install, First run, Skills, Contributing,
       Credits, Licence. The title and the status note stay at the top.
-- [ ] The skill table lists all nine skills.
-- [ ] Before and after is two short text folder trees in code blocks.
-- [ ] Credits name Matt Pocock, link mattpocock/skills, state MIT, list `loom-interview`,
+- [x] The skill table lists all nine skills.
+- [x] Before and after is two short text folder trees in code blocks.
+- [x] Credits name Matt Pocock, link mattpocock/skills, state MIT, list `loom-interview`,
       `loom-spec`, `loom-implement`, `loom-research` and `loom-handoff` as adapted, and name surveyed
       tools on a separate line.
-- [ ] One badge for the test workflow sits under the title.
-- [ ] The install command, Node 22.20 or later and the note that Codex and OpenCode are untried with a
+- [x] One badge for the test workflow sits under the title.
+- [x] The install command, Node 22.20 or later and the note that Codex and OpenCode are untried with a
       model are kept.
-- [ ] Every relative link resolves.
+- [x] Every relative link resolves.
 
 ## Notes
 
@@ -60,3 +60,9 @@ A newcomer can see what loom changes, install it, do a first run and see whom it
 - Licence: keep the link to `LICENSE`.
 
 ## Evidence
+
+```
+$ node -e "const s=require('fs').readFileSync('README.md','utf8');for(const t of ['## Why','## Before and after','## Install','## First run','## Skills','## Contributing','## Credits','## Licence','actions/workflows/test.yml/badge.svg','Matt Pocock'])if(!s.includes(t))throw new Error('missing '+t);console.log('readme ok')"
+readme ok
+exit 0
+```

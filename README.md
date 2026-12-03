@@ -1,5 +1,7 @@
 # loom
 
+[![test](https://github.com/nakorncode/loom/actions/workflows/test.yml/badge.svg)](https://github.com/nakorncode/loom/actions/workflows/test.yml)
+
 A small spec-driven workflow skill pack for coding agents. It gives a repository fixed-format
 documents, a full decision history, and the same skills for every contributor, whichever agent
 harness they use.
@@ -13,6 +15,46 @@ When several people work on one repository, each driving a different agent, file
 that nobody asked for, and the reasons behind a change are lost with the chat that produced it. loom
 fixes where evidence lives, what shape it has, and what proves a task is done.
 
+## Before and after
+
+Before loom, a repository often collects loose files. The tree below is an illustrative example, not
+a real repository:
+
+```text
+repo/
+├── TODO.md
+├── PLAN-v2.md
+├── notes/
+│   └── ideas.md
+└── spec-scratch.md
+```
+
+With loom, the same repository gets a fixed set of entry points and documents:
+
+```text
+repo/
+├── AGENTS.md
+├── CLAUDE.md
+├── GLOSSARY.md
+├── .loom/
+├── .agents/skills/
+├── .claude/skills/
+└── docs/
+    ├── ROADMAP.md
+    ├── work/
+    │   └── <id>/
+    │       ├── interview.md
+    │       ├── spec.md
+    │       ├── tasks/
+    │       │   └── NN-slug.md
+    │       └── review.md
+    ├── decisions/
+    ├── research/
+    └── handoff/
+```
+
+Documents appear only when a piece of work needs them. Other files in the repository are left alone.
+
 ## Install
 
 You need Git, Node 22.20 or later and network access.
@@ -24,8 +66,8 @@ npx skills@1.10.0 add nakorncode/loom -g
 ```
 
 2. Open a git repository with your agent and run `loom-init`. It asks two questions, then installs
-   the other skills, a document validator and the shared instructions into that repository. The commit
-   check is on by default; a CI job for GitHub or GitLab is opt-in.
+   the other skills, a document validator and the shared instructions into that repository. The
+   commit check is on by default; a CI job for GitHub or GitLab is opt-in.
 3. Commit the result. Contributors who clone the repository get the skills with no setup. Each clone
    enables the commit check once:
 
@@ -33,17 +75,27 @@ npx skills@1.10.0 add nakorncode/loom -g
 git config core.hooksPath .loom/hooks
 ```
 
-## What is checked
+## First run
 
-The validator judges only loom's own documents: `docs/work/`, `docs/decisions/`, `docs/research/`,
-`docs/handoff/` and `docs/ROADMAP.md`. It checks file names, frontmatter, status values, superseded
-links, the decision index, the roadmap, evidence on finished tasks and a passing review on finished
-work, and that copies of repository skills have not drifted. Every other file in your repository is
-left alone. A file inside those folders that predates loom is listed in `.loom/allow` at setup.
+Settle one change, then build it. In Claude Code, the shortest path through the flow is:
 
-CI is off unless you ask for it. The same check runs in any CI with Git and Node:
-`node .loom/validate.mjs check`. The GitHub and GitLab jobs setup can write have not been tried on
-those services in their current shape.
+```text
+/loom-init
+/loom-interview
+/loom-spec-and-implement <id>
+```
+
+Run `/loom-init` once per repository. `/loom-interview` settles the open decisions for one change.
+`/loom-spec-and-implement <id>` writes the spec and does the work in one run. The alternative is
+`/loom-spec` followed by `/loom-implement <id>`.
+
+Each skill ends by recommending the next command to type. A run stops to ask you only for an
+undecided question, a blocked task, work outside a task's paths, and before anything is pushed.
+Codex writes skill names as `$name` and OpenCode writes them as `@name`.
+
+The roadmap is optional. It is a notebook of what may come next, including what will not be done and
+why, kept in `docs/ROADMAP.md`. This repository's own is [docs/ROADMAP.md](docs/ROADMAP.md). Refresh
+its status column with `node .loom/validate.mjs roadmap`.
 
 ## Skills
 
@@ -61,21 +113,22 @@ those services in their current shape.
 
 loom targets Claude Code, Codex and OpenCode.
 
-## The flow
+### What is checked
 
-Settle a piece of work with `loom-interview`, then either run
-`loom-spec-and-implement`, or `loom-spec` followed by `loom-implement`. Each skill ends by
-recommending the next command to type. A run stops only for an undecided question, a blocked task,
-work outside a task's paths, and before anything is pushed.
+The validator judges only loom's own documents: `docs/work/`, `docs/decisions/`, `docs/research/`,
+`docs/handoff/` and `docs/ROADMAP.md`. It checks file names, frontmatter, status values, superseded
+links, the decision index, the roadmap, evidence on finished tasks, a passing review on finished
+work, and that copies of repository skills have not drifted. Every other file is left alone.
 
-The roadmap is optional: a notebook of what may come next, including what will not be done and why,
-kept in `docs/ROADMAP.md`. Its status column follows the work items; refresh it with
-`node .loom/validate.mjs roadmap`. This repository's own is [docs/ROADMAP.md](docs/ROADMAP.md).
+CI is off unless you ask for it. The same check runs in any CI with Git and Node:
+`node .loom/validate.mjs check`. The GitHub and GitLab jobs that setup can write have not been tried
+on those services in their current shape.
 
-## Developing loom
+## Contributing
 
-The skill sources are in `skills/`. This repository also uses them, through copies in `.agents/skills`
-and `.claude/skills`. After editing a source, refresh the copies, the lock file and the validator:
+Changes are welcome through issues and pull requests. The skill sources are in `skills/`. The copies
+in `.agents/skills` and `.claude/skills` are never edited by hand. After changing a source, refresh
+the copies, the lock file and the validator:
 
 ```bash
 node scripts/sync-skills.mjs
@@ -87,14 +140,22 @@ Then run the tests:
 node --test tests/*.test.mjs
 ```
 
-## Design
-
-The spec for loom is the first work item of this repository:
+The design spec for loom is the first work item of this repository:
 [docs/work/20261203-0801-build-loom/spec.md](docs/work/20261203-0801-build-loom/spec.md).
 
 ## Credits
 
-Parts are adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
+Parts of loom are adapted from the
+[mattpocock/skills](https://github.com/mattpocock/skills) repository by Matt Pocock, under the
+MIT licence. The adapted skills are `loom-interview`, `loom-spec`, `loom-implement`,
+`loom-research` and `loom-handoff`. Each adapted file keeps the line
+"Adapted from mattpocock/skills (MIT)."
+
+Also looked at while designing loom, with no material taken as adapted:
+[OpenSpec](https://github.com/Fission-AI/OpenSpec), [spec-kit](https://github.com/github/spec-kit)
+and [microsoft/apm](https://github.com/microsoft/apm).
+
+loom is installed with [vercel-labs/skills](https://github.com/vercel-labs/skills).
 
 ## Licence
 
