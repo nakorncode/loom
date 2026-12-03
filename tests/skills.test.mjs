@@ -44,8 +44,11 @@ test('every skill ends by naming a next step, and none waits for an exact word',
     const text = read(join(skills, name, 'SKILL.md'));
     assert.match(text, name === 'loom-shape' ? /End the summary with this choice/ : /one next step/, name);
     // loom-equip still asks before installing third-party code.
-    if (name !== 'loom-equip') assert.doesNotMatch(text, /exactly `go`|ask the user to approve/i, name);
+    if (name !== 'loom-equip') {
+      assert.doesNotMatch(text, /exactly `go`|ask the user to approve|needs the user's approval|until they (do|approve)|type \*\*go\*\*/i, name);
+    }
   }
+  assert.match(read(join(skills, 'loom-do/SKILL.md')), /Being asked to work it is the approval/);
 });
 
 test('references to sibling skills resolve, and the block and setup name every repository skill', () => {
@@ -53,6 +56,9 @@ test('references to sibling skills resolve, and the block and setup name every r
     for (const [, path] of read(join(skills, name, 'SKILL.md')).matchAll(/`(\.\.\/[\w./-]+)`/g))
       assert.ok(existsSync(join(skills, name, path)), `${name} names ${path}`);
   }
+  const siblings = [...read(join(skills, 'loom-spec-and-do/SKILL.md'))
+    .matchAll(/`(\.\.\/[\w./-]+)`/g)].map(([, path]) => path).sort();
+  assert.deepEqual(siblings, ['../loom-do/SKILL.md', '../loom-spec/SKILL.md']);
   const block = read(join(skills, 'loom-init/templates/agents-block.md'));
   const setup = read(join(skills, 'loom-init/scripts/init.mjs'));
   for (const name of NAMES.filter((n) => n !== 'loom-init')) {

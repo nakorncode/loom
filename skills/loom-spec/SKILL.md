@@ -49,7 +49,8 @@ decision, keep the old file, set its `status: superseded` and `superseded_by`, t
 
 Run `node .loom/validate.mjs check` and fix every problem. When nothing is left undecided, set the
 work item `status: active`; no separate approval is needed. An undecided question keeps it `open`:
-ask it.
+write it under the spec's "Risks and unverified facts" section as a line starting with `undecided:`,
+then ask it; remove the line once answered.
 
 Called from `loom-spec-and-do`: return to that skill now. Otherwise summarize the spec and tasks, list
 the `proposed` decisions, and end by naming one next step with its exact command, for example

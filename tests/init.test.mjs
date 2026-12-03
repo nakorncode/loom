@@ -143,3 +143,15 @@ test('setup names what each harness received and where its advice is', (t) => {
   for (const harness of ALL[1].split(',')) assert.match(out, new RegExp(`harness ${harness}: .*harness-${harness}\\.md`));
   assert.match(out, /protect\.md/);
 });
+
+test('adding skills to an existing setup says the earlier ones were not updated', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, '--harnesses', 'codex').status, 0);
+  commit(dir, 'init');
+  rmSync(join(dir, '.agents/skills/loom-spec'), { recursive: true });
+  const out = run(dir, '--harnesses', 'codex');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout,
+    /note: Added loom-spec to an existing setup; the skills installed earlier/);
+  assert.match(out.stdout, /were not updated\. Update them with loom-equip\./);
+});

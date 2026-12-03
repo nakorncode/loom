@@ -20,10 +20,12 @@ and the same skills for every contributor without per-person setup.
 
 Source `D<n>` is the numbered decision of the design interview of 2026-12-03. Source `brief` is the
 rebuild brief written after that interview. Source `proposed` was not discussed in the interview:
-approving this spec decides it. Source `review` is the spec review of 2026-12-03. A row citing
-`review, approved` was added or changed after the first approval and approved by the user on
-2026-12-03 (reply "approved, send it", translated from Thai, given in the reviewing session and
-relayed to the building session). Source `shorter-flow` is the work item
+approving this spec decides it. In later work items, a `proposed` choice does not block and is
+checked by the person who merges (decision record
+20261203-0845-asking-for-the-next-step-is-the-approval). Source `review` is the spec review of
+2026-12-03. A row citing `review, approved` was added or changed after the first approval and
+approved by the user on 2026-12-03 (reply "approved, send it", translated from Thai, given in the
+reviewing session and relayed to the building session). Source `shorter-flow` is the work item
 `20261203-0843-shorter-flow`, whose decisions the user approved the same day.
 
 ### Settled

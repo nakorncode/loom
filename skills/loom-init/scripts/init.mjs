@@ -112,6 +112,7 @@ function describeHarnesses(config) {
 
 function installSkills(config, source) {
   const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
+  const earlier = Object.keys(lock).filter((name) => name.startsWith('loom-'));
   const bases = ['.agents/skills', ...(config.harnesses.includes('claude-code') ? ['.claude/skills'] : [])];
   const missing = SKILLS.filter((s) => !lock[s] || bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
   if (!missing.length) return;
@@ -128,6 +129,10 @@ function installSkills(config, source) {
   if (out.status !== 0 || absent.length) fail(`installing skills failed\n${out.stdout ?? ''}${out.stderr ?? ''}`);
   changed += missing.length;
   console.log(`installed ${missing.join(', ')}`);
+  if (earlier.length) {
+    notes.push(`Added ${missing.join(', ')} to an existing setup; the skills installed earlier `
+      + 'were not updated. Update them with loom-equip.');
+  }
 }
 
 function writeInstructions(config) {

@@ -35,4 +35,8 @@ reported by the reviewing session from the session transcript. That clone had no
 so its branch must stay out of this repository. There is no evidence yet of a run in a second
 harness, so the task stays blocked.
 
+Update, 2026-12-03: the user chose to skip the second-harness run for now and to try other
+harnesses personally. The check is not met and this task stays open to it, but it no longer blocks
+publishing.
+
 ## Evidence

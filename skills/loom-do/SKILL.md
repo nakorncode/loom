@@ -16,16 +16,20 @@ Adapted from mattpocock/skills (MIT).
 
 Pick the work item the user named, or the single one that is `active` or `open`; ask when several
 qualify. Being asked to work it is the approval: set an `open` spec to `status: active`, unless a
-question in it is still undecided, which you ask first. Run `node .loom/validate.mjs check`.
+question in it is still undecided, which you ask first. A line in the spec starting with
+`undecided:` is an undecided question. A work item with no task files goes back to `loom-spec`.
+Run `node .loom/validate.mjs check`.
 
 Work on the branch `loom/<id>`, creating it from the current branch if it does not exist. Commit
-uncommitted work item documents there first; this commit and the closing one come on top of the one
-commit per task. Leave other uncommitted changes out of your commits.
+first, on that branch, the uncommitted documents this work item created or changed: its folder, its
+decision records, `docs/decisions/INDEX.md`, its research records and `GLOSSARY.md`; this commit and
+the closing one come on top of the one commit per task. Leave other uncommitted changes out of your
+commits.
 
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
-it one), a blocked task, a change outside a task's `owns`
-(including another uncommitted change a task needs), and before pushing or opening a pull request.
-Otherwise keep going until step 5.
+it one), a blocked task, a change outside a task's `owns` (including another uncommitted change a
+task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, and
+before pushing or opening a pull request. Otherwise keep going until step 5.
 
 ## 2. Next task
 
@@ -35,19 +39,22 @@ before choosing when there is a remote. A `blocked` task needs its blocker resol
 
 - Open tasks remain: go to step 3.
 - Every task is `done` or `dropped` and `review.md` is missing or not `pass`: go to step 4.
-- Nothing can start: report what blocks what, and stop.
+- Nothing can start: report what blocks what, name one next step, and stop.
 
 ## 3. Work it
 
-1. Set `status: claimed`.
+1. Run `git status` first; when a path in `owns` already holds uncommitted changes you did not make,
+   ask; then set `status: claimed`.
 2. Implement the task, changing only the paths in `owns` and the task file. When the work needs more,
-   say so and ask before widening `owns`.
+   say so and ask before widening `owns`. Record a choice you make yourself as a row with source
+   `proposed` in the spec's decision table; editing that table is always allowed.
 3. Run the `verify` command.
 4. On success, tick the acceptance items, and under `## Evidence` add one fenced block: the line
    `$ <verify command>`, the output as printed (trim long output to the lines that show the result),
    and the line `exit 0`. Record only what a command actually printed. Set `status: done`.
 5. Run `node .loom/validate.mjs check`, then commit the change and the task file as one commit.
-6. After two failed attempts, set `status: blocked`, write what failed under `## Notes`, and stop.
+6. After two failed attempts, set `status: blocked`, write what failed under `## Notes`, name one
+   next step, and stop.
 
 Return to step 2.
 

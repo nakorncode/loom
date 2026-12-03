@@ -80,5 +80,6 @@ End the summary with this choice:
 
 When the work should happen in a fresh session, add **C:** save a handoff (`loom-handoff`).
 
-A letter, or words that clearly pick one such as `go` or `do it`, starts that skill for this work item
-at once. A correction or a new answer updates the summary and offers the choice again.
+`go` or `do it` means A. A reply that contains a correction or a new answer updates the summary and
+offers the choice again, even if it also names a letter. Otherwise a letter starts that skill for
+this work item at once.

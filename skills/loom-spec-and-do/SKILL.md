@@ -28,6 +28,7 @@ Stop to ask the user only for:
 - an undecided question, including new evidence against a settled decision,
 - a blocked task,
 - a change outside a task's owned paths,
+- a path a task owns that already holds uncommitted changes you did not make,
 - pushing or opening a pull request.
 
 A choice you made yourself is marked `proposed` in the spec and does not stop the run.

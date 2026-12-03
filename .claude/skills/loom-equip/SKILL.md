@@ -10,7 +10,8 @@ metadata:
 
 Repository skills live in `.agents/skills/<name>/`, with an identical copy in `.claude/skills/<name>/`
 when `.loom/config.json` lists `claude-code`. A repository skill runs on every contributor's machine,
-so the user approves its content first. Chat in the user's language.
+so the user approves its content first. Chat in the user's language. Every run ends by naming one
+next step, including when the user declines or nothing changes.
 
 Commands use the `skills` CLI as `npx --yes skills@1.10.0`. `equip.mjs` is `scripts/equip.mjs` beside
 this file. Agent flags: `-a codex` always, plus `-a claude-code` and `-a opencode` as configured.

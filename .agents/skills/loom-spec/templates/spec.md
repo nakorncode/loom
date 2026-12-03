@@ -33,7 +33,8 @@ Withdrawn: <rejected options, one line each, or "none">.
 
 ## Risks and unverified facts
 
-- <fact not yet checked, and what would settle it, or "none">
+- <fact not yet checked, and what would settle it, or "none"; an unanswered question is a line
+  starting with `undecided:`>
 
 ## Provenance
 
