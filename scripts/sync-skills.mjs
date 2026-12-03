@@ -32,6 +32,9 @@ const drop = (name) => BASES.forEach((base) => rmSync(`${base}/${name}`, { recur
 const gone = Object.entries(lock.skills)
   .filter(([name, entry]) => name.startsWith('loom-') && entry.source === '.' && !pack.includes(name))
   .map(([name]) => name);
+// A name becomes a path to delete, so anything but a plain skill name stops the run first.
+const odd = gone.filter((name) => !/^loom(-[a-z0-9]+)+$/.test(name));
+if (odd.length) fail(`${LOCK} holds names that are not skill names: ${odd.join(', ')}`);
 for (const name of gone) {
   drop(name);
   delete lock.skills[name];

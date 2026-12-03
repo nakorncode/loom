@@ -239,3 +239,12 @@ test('setup runs no program planted in the repository', { skip: process.platform
   assert.equal(out.status, 0, out.stdout + out.stderr);
 });
 
+test('setup keeps an existing pack skill that is not in the lock file', (t) => {
+  const mine = '---\nname: loom-spec\ndescription: Mine. Use when testing.\n---\nmine\n';
+  const dir = setup(t, { '.agents/skills/loom-spec/SKILL.md': mine });
+  const out = run(dir, '--harnesses', 'claude-code,codex');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.equal(read(dir, '.agents/skills/loom-spec/SKILL.md'), mine);
+  assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), mine);
+  assert.match(out.stdout, /loom-spec is present but not in skills-lock\.json; kept/);
+});

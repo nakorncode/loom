@@ -10,6 +10,9 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// The check runs inside a repository: Windows must not take a program from its folder.
+process.env.NoDefaultCurrentDirectoryInExePath = '1';
+
 const VERSION = '0.2.0';
 const CONTROLS = ['.loom', '.github/workflows/loom.yml', '.github/CODEOWNERS'];
 const ALLOW_FILE = '.loom/allow';
@@ -164,17 +167,28 @@ function literal(pattern) {
   return (at < 0 ? parts : parts.slice(0, at)).join('/');
 }
 
-/** Whether two owns entries can name the same file. Conservative when wildcards are involved. */
+/** Whether a glob can name the plain path, something inside it, or a folder holding it. */
+function reaches(glob, path) {
+  const pattern = glob.split('/');
+  const parts = path.split('/');
+  for (let i = 0; i < Math.min(pattern.length, parts.length); i += 1) {
+    if (pattern[i].includes('**')) return true;
+    if (!globToRegExp(pattern[i]).test(parts[i])) return false;
+  }
+  return parts.length <= pattern.length || pattern.at(-1) === '*';
+}
+
+/** Whether two owns entries can name the same file. Conservative when both hold wildcards. */
 function overlaps(a, b) {
-  const clean = (p) => p.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+  const clean = (p) => p.replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '').replace(/\/\*\*$/, '');
   const x = clean(a);
   const y = clean(b);
-  if (x === '' || y === '' || x === '.' || y === '.') return true;
+  if (['', '.', '**'].includes(x) || ['', '.', '**'].includes(y)) return true;
   const nested = (p, q) => p === '' || p === q || q.startsWith(`${p}/`);
-  if (nested(literal(x), literal(y)) || nested(literal(y), literal(x))) return true;
-  if (x.includes('*') && !y.includes('*')) return globToRegExp(x).test(y);
-  if (y.includes('*') && !x.includes('*')) return globToRegExp(y).test(x);
-  return false;
+  if (x.includes('*') && y.includes('*')) return nested(literal(x), literal(y)) || nested(literal(y), literal(x));
+  if (x.includes('*')) return reaches(x, y);
+  if (y.includes('*')) return reaches(y, x);
+  return nested(x, y) || nested(y, x);
 }
 
 function findCycle(graph) {
@@ -237,8 +251,15 @@ function roadmapTables(lines) {
     if (block.length >= 2 && section !== 'Notes') found.push(block);
     block = [];
   };
+  let fence = null;
   lines.forEach((line, at) => {
-    if (line.trim().startsWith('|')) block.push({ at, line });
+    const mark = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (mark && mark[1].startsWith(fence)) fence = null;
+    } else if (mark) {
+      close();
+      fence = mark[1];
+    } else if (line.trim().startsWith('|')) block.push({ at, line });
     else {
       close();
       if (line.startsWith('## ')) section = line.slice(3).trim();
@@ -272,8 +293,10 @@ function roadmapRows(lines, statuses) {
   const uses = new Map();
   if (lines.find((line) => line.startsWith('# '))?.trim() !== '# Roadmap') problems.push('needs a "# Roadmap" title');
   for (const block of roadmapTables(lines)) {
-    if (cellsOf(block[0].line).join('|') !== ROADMAP_HEADER.join('|'))
+    if (cellsOf(block[0].line).join('|') !== ROADMAP_HEADER.join('|')) {
       problems.push(`line ${block[0].at + 1}: a table needs the header ${ROADMAP_HEADER.join(' | ')}`);
+      continue;
+    }
     for (const { at, line } of block.slice(2)) {
       const where = `line ${at + 1}`;
       if (!wellFormed(line)) { problems.push(`${where}: a row needs one cell per column between pipes`); continue; }
@@ -508,11 +531,14 @@ function inspect(files) {
     for (const problem of roadmapRows(roadmapLines(text(ROADMAP_FILE)), workStatuses(files)).problems)
       report(ROADMAP_FILE, problem);
 
-  checkSkillCopies(files, text, report, (path) => allowed.some((re) => re.test(path)));
+  // Only a pattern written for a skill folder exempts a skill; a broad one such as **/*.md does not.
+  const forSkills = files.has(ALLOW_FILE)
+    ? patterns(text(ALLOW_FILE)).filter((p) => /^\.(agents|claude)\/skills\//.test(p)).map(globToRegExp) : [];
+  checkSkillCopies(files, text, report, (path) => forSkills.some((re) => re.test(path)));
   return { problems, index, decisions: records.decisions.length, hasIndex };
 }
 
-function checkSkillCopies(files, text, report, listed) {
+function checkSkillCopies(files, text, report, skillListed) {
   const json = (path) => {
     if (!files.has(path)) return null;
     try { return JSON.parse(text(path)); } catch { report(path, 'is not valid JSON'); return null; }
@@ -534,7 +560,7 @@ function checkSkillCopies(files, text, report, listed) {
     const found = Object.entries(copies).filter(([, map]) => map.has(name))
       .map(([base, map]) => ({ path: `${base}/${name}`, hash: skillHash(map.get(name)) }));
     // An allowlisted skill folder is exempt from the drift check, locked or not.
-    const exempt = ['.agents/skills', '.claude/skills'].some((base) => listed(`${base}/${name}/SKILL.md`));
+    const exempt = ['.agents/skills', '.claude/skills'].some((base) => skillListed(`${base}/${name}/SKILL.md`));
     const expected = locked[name]?.computedHash;
     if (locked[name]) {
       if (!expected || lock.version !== 2) report(LOCK_FILE, `cannot check "${name}": unsupported lock format`);

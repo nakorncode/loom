@@ -10,7 +10,7 @@ work_item: 20261203-0916-rename-sync-roadmap
 
 ## Decision
 
-Every skill ends with one recommended command and at most two alternatives, written for the harness in use. No skill offers a lettered choice or starts the next skill from a bare reply; the combined skill chains only its own two steps. No skill waits for a separate approval of a spec. A run stops only for an undecided question, a blocked task, a change outside a task's owned paths, and before pushing or opening a pull request. Choices the agent made itself are listed in the final report.
+Every skill ends with one recommended command and at most two alternatives, written for the harness in use. No skill offers a lettered choice or starts the next skill from a bare reply; the only chaining is the combined skill running its own two steps and the roadmap skill running the interview of the item it was asked to start. No skill waits for a separate approval of a spec. A run stops only for an undecided question, a blocked task, a change outside a task's owned paths, and before pushing or opening a pull request. Choices the agent made itself are listed in the final report.
 
 ## Why
 

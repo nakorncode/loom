@@ -1,7 +1,7 @@
 {
   "skills": {
     "loom-equip": {
-      "computedHash": "636f2ed6c9f540a106ddd8ccbe263c0074f115c8dbed0415735fc9dd9a3c9ea2",
+      "computedHash": "a214d61678427c5b5524703d051762e7930c6913c5d171a1db5f2fb6149d323a",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -43,7 +43,7 @@
       "sourceType": "local"
     },
     "loom-spec-and-implement": {
-      "computedHash": "b3b3d15a7db0a52eff6e492bbc1fba358bda8bc8918bb084c8777f2d618a4ebb",
+      "computedHash": "5c2f92643fedf5af432ede2d877dda155956ae72c49e320bf5dc7e64284a6ea5",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

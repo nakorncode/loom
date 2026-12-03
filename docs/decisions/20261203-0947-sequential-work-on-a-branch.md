@@ -1,7 +1,7 @@
 ---
 id: 20261203-0947-sequential-work-on-a-branch
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-1031-sequential-work-on-a-branch
 created: 2026-12-03T09:47:00+07:00
 work_item: 20261203-0801-build-loom
 ---

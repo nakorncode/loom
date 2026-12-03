@@ -11,4 +11,4 @@
 - [Refuse stray documents with one dependency-free Node validator](20261203-0944-one-node-validator-with-an-allowlist.md)
 - [Keep specs and tasks as repository files only](20261203-0945-files-are-the-only-tracker.md)
 - [Keep every decision record](20261203-0946-keep-every-decision-record.md)
-- [Work one task at a time on a branch, and let a person merge](20261203-0947-sequential-work-on-a-branch.md)
+- [Work one task at a time on a branch, and let a person merge](20261203-1031-sequential-work-on-a-branch.md)

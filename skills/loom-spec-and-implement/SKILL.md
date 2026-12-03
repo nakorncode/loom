@@ -44,6 +44,6 @@ End with one recommended command and at most two alternatives, each on its own l
 and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
 Add the work item id when there is one. Start none of them yourself.
 
-Running both steps is what invoking this skill asks for; it is the only chaining. At the end recommend
+Running both steps is what invoking this skill asks for. At the end recommend
 `loom-roadmap` when `docs/ROADMAP.md` has items left, otherwise `loom-interview` for the next piece
 of work.

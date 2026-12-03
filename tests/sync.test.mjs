@@ -49,3 +49,22 @@ test('sync refreshes the copies, removes renamed skills and leaves other skills 
   assert.match(locked['loom-a'].computedHash, /^[0-9a-f]{64}$/);
   assert.equal(read('.loom/validate.mjs'), '// fresh\n');
 });
+
+test('sync refuses a lock entry name that is not a skill name', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'loom-sync-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const write = (path, content) => {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), content);
+  };
+  write('skills/loom-a/SKILL.md', 'a\n');
+  write('.loom/config.json', '{"harnesses":["codex"]}\n');
+  write('keep/file.txt', 'keep\n');
+  write('skills-lock.json', JSON.stringify({ skills: { 'loom-/../../../keep': { source: '.' } }, version: 2 }));
+  mkdirSync(join(dir, 'scripts'));
+  copyFileSync(script, join(dir, 'scripts/sync-skills.mjs'));
+  const out = spawnSync(process.execPath, ['scripts/sync-skills.mjs'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stderr, /not skill names/);
+  assert.ok(existsSync(join(dir, 'keep/file.txt')));
+});

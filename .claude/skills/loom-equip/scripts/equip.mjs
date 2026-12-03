@@ -9,6 +9,9 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } fr
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+// Commands run inside repositories: Windows must not take a program from the current folder.
+process.env.NoDefaultCurrentDirectoryInExePath = '1';
+
 const PERSONAL = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills'];
 const SCRIPT = /\.(sh|bash|zsh|fish|ps1|psm1|bat|cmd|js|mjs|cjs|ts|py|rb|pl|php|exe|dll|so|wasm)$/i;
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;

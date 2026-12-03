@@ -123,7 +123,7 @@ function installSkills(config, source) {
   const bases = shared.slice(0, config.harnesses.includes('claude-code') ? 2 : 1);
   const has = (base, name) => existsSync(`${base}/${name}/SKILL.md`);
   // A copy already here may hold local edits: fill a missing folder from it, never from the source.
-  for (const name of Object.keys(lock).sort()) {
+  for (const name of [...new Set([...Object.keys(lock), ...SKILLS])].sort()) {
     const from = /^\w[\w.-]*$/.test(name) && shared.find((base) => has(base, name));
     if (!from) continue;
     for (const base of bases.filter((b) => !has(b, name))) {
@@ -134,7 +134,9 @@ function installSkills(config, source) {
   }
   // A project-level install of loom-init is locked too, so every shared folder needs its copy.
   const managed = lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS;
-  const missing = managed.filter((s) => !lock[s] || bases.some((b) => !has(b, s)));
+  const missing = managed.filter((s) => !shared.some((b) => has(b, s)));
+  for (const name of managed.filter((s) => !lock[s] && !missing.includes(s)))
+    notes.push(`${name} is present but not in skills-lock.json; kept as it is. To install it again, remove its folders and rerun.`);
   if (!missing.length) return;
   // The codex target is the shared .agents/skills directory, which every setup keeps.
   const agents = [...new Set(['codex', ...config.harnesses])];

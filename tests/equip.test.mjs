@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -73,4 +73,13 @@ test('inspect never reports a skill without readable frontmatter as safe', (t) =
   const out = run(source, 'inspect', source, 'bare');
   assert.equal(out.status, 1, out.stdout);
   assert.doesNotMatch(out.stdout, /requested permissions/);
+});
+
+test('check runs no Git program planted in the repository', { skip: process.platform !== 'win32' }, (t) => {
+  const dir = repo(t);
+  copyFileSync(process.execPath, join(dir, 'git.exe'));
+  const env = { ...process.env };
+  delete env.NoDefaultCurrentDirectoryInExePath;
+  const out = spawnSync(process.execPath, [equip, 'check'], { cwd: dir, encoding: 'utf8', env });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
 });

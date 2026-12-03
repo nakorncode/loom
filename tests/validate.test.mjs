@@ -371,3 +371,32 @@ test('an allowlisted locked skill folder is exempt from the drift check', (t) =>
   r.write('.loom/allow', 'docs/guides/**\n.claude/skills/loom-a/**\n');
   r.passes();
 });
+
+test('roadmap leaves a table with a wrong header and a fenced example alone', (t) => {
+  const r = repo(t);
+  const extra = [
+    '', '## Risks', '', '| ID | Risk | Owner | Note |', '|---|---|---|---|', '| R7 | disk | none | keep |', '',
+    '## Example', '', '```', '| ID | Item | Work | Status |', '|---|---|---|---|', '| R8 | x | none | EXAMPLE |', '```', '',
+  ].join('\n');
+  r.write('docs/ROADMAP.md', r.read('docs/ROADMAP.md') + extra);
+  const before = r.read('docs/ROADMAP.md');
+  r.run('roadmap');
+  assert.equal(r.read('docs/ROADMAP.md'), before);
+  r.refuses(/a table needs the header/);
+});
+
+for (const [a, b] of [['src/*.js', 'src/b.ts'], ['*.md', 'src/b.ts'], ['src/**/*.ts', 'docs/x']]) {
+  test(`ownership that cannot overlap is accepted, ${a} and ${b}`, (t) => {
+    const r = repo(t);
+    reopen(r, a, b);
+    r.passes();
+  });
+}
+
+test('a broad allowlist pattern does not switch off the skill drift check', (t) => {
+  const r = repo(t);
+  installed(r);
+  r.write('.loom/allow', `${r.read('.loom/allow')}**/*.md\n**\n`);
+  r.write('.claude/skills/loom-a/B.txt', 'changed\n');
+  r.refuses(/differs from skills-lock/);
+});
