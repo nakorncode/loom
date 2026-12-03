@@ -155,6 +155,20 @@ test('setup names what each harness received and where its advice is', (t) => {
 const WORKFLOW = '.github/workflows/loom.yml';
 const config = (dir) => JSON.parse(read(dir, '.loom/config.json'));
 
+test('finish is saved, kept on a rerun, branch by default and refused when unknown', (t) => {
+  const dir = setup(t);
+  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal(config(dir).finish, 'branch');
+  assert.equal(run(dir, '--finish', 'merge').status, 0);
+  assert.equal(config(dir).finish, 'merge');
+  assert.equal(run(dir).status, 0);
+  assert.equal(config(dir).finish, 'merge');
+  const refused = run(dir, '--finish', 'push');
+  assert.equal(refused.status, 1);
+  assert.match(refused.stderr, /--finish takes branch or merge/);
+  assert.equal(config(dir).finish, 'merge');
+});
+
 test('GitHub CI is opt-in, limited to pull requests and the default branch, and removable', (t) => {
   const dir = setup(t);
   git(dir, 'symbolic-ref', 'HEAD', 'refs/heads/trunk');

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Set up loom in the git repository around the current directory. Safe to run again.
 //   node init.mjs --harnesses claude-code,codex,opencode [--ci off|github|gitlab] [--hook on|off]
-//                 [--profiles on|off] [--model <name>|none] [--source <skills source>]
+//                 [--profiles on|off] [--model <name>|none] [--finish branch|merge]
+//                 [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -20,6 +21,7 @@ const WORKFLOW = '.github/workflows/loom.yml';
 const GITLAB_JOB = '.gitlab/loom.yml';
 const GITLAB_CI = '.gitlab-ci.yml';
 const PROVIDERS = ['off', 'github', 'gitlab'];
+const FINISHES = ['branch', 'merge'];
 const BLOCK = /<!-- loom:start v:\d+ -->[\s\S]*?<!-- loom:end -->\n?/;
 
 // Setup runs inside a repository it does not trust: Windows must not take a program from its folder.
@@ -63,7 +65,7 @@ function drop(path) {
 }
 
 function options(argv) {
-  const known = ['harnesses', 'ci', 'hook', 'profiles', 'model', 'source'];
+  const known = ['harnesses', 'ci', 'hook', 'profiles', 'model', 'finish', 'source'];
   const given = {};
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i].replace(/^--/, '');
@@ -88,13 +90,16 @@ function options(argv) {
   for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}"`);
   const model = given.model ?? saved.model ?? 'none';
   if (!/^[\w./:-]+$/.test(model)) fail('--model holds characters a model name cannot have');
+  // Setups saved before this option had no finish; they keep the default, branch.
+  const finish = given.finish ?? saved.finish ?? 'branch';
+  if (!FINISHES.includes(finish)) fail(`--finish takes ${FINISHES.join(' or ')}`);
   // A trailing backslash would escape the closing quote on Windows.
   const source = (given.source ?? 'nakorncode/loom').replace(/(?<=[^\\/:])[\\/]+$/, '');
   if (/["\r\n%]/.test(source)) fail('--source holds characters a source cannot have');
   return {
     config: {
       harnesses: HARNESSES.filter((h) => harnesses.includes(h)),
-      ci: provider(), hook: flag('hook', true), profiles: flag('profiles', false), model,
+      ci: provider(), hook: flag('hook', true), profiles: flag('profiles', false), model, finish,
     },
     source,
   };

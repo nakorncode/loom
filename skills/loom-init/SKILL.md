@@ -17,7 +17,7 @@ the repository already has, or all three when there is no sign.
 
 ## 2. Ask
 
-Post both questions in one plain-text message, then wait.
+Post all three questions in one plain-text message, then wait.
 
 **Q1. Which harnesses do contributors use?** A: Claude Code. B: Codex. C: OpenCode. Several letters
 are fine. State your recommendation and why.
@@ -28,6 +28,11 @@ are fine. State your recommendation and why.
 outside contributors. For another CI provider leave B off: setup prints the command to add. If the
 user picks C, ask in the same reply thread whether to name a model; without an answer, name none.
 
+**Q3. How is finished work handled?** A: `branch` (default) leaves the work branch and asks before
+pushing or opening a pull request. B: `merge` fast-forwards the default branch after a passing review,
+deletes the work branch and never pushes; suited to someone working alone, since no person checks
+before the merge. Recommend A, `branch`; add B only for a single maintainer.
+
 Accept loose answers such as `A C`, `all`, `recommended` or a sentence. Ask again only for a
 question left unanswered.
 
@@ -36,12 +41,14 @@ question left unanswered.
 From inside the target repository:
 
 ```bash
-node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci off --hook on --profiles off
+node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci off --hook on --profiles off --finish branch
 ```
 
-Harness values are `claude-code`, `codex`, `opencode`. `--ci` takes `off`, `github` or `gitlab`. Add `--model <name>` only when the user chose
-one. The script installs the other loom skills with the `skills` CLI, so it needs Node 22.20 or
-later and network access. It is safe to run again, and a rerun upgrades an older `.loom/validate.mjs`.
+Harness values are `claude-code`, `codex`, `opencode`. `--ci` takes `off`, `github` or `gitlab`.
+`--finish` takes `branch` or `merge` and is saved for the repository. Add `--model <name>` only when
+the user chose one. The script installs the other loom skills with the `skills` CLI, so it needs Node
+22.20 or later and network access. It is safe to run again, and a rerun upgrades an older
+`.loom/validate.mjs`.
 
 ## 4. Report
 
