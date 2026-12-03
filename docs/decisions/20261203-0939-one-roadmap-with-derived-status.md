@@ -1,7 +1,7 @@
 ---
 id: 20261203-0939-one-roadmap-with-derived-status
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-1008-roadmap-as-optional-notebook
 created: 2026-12-03T09:39:00+07:00
 work_item: 20261203-0916-rename-sync-roadmap
 ---

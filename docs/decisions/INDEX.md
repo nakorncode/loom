@@ -4,11 +4,11 @@
 
 - [Nine prefixed skills live in the target repository](20261203-0937-nine-prefixed-skills.md)
 - [A skill ends by recommending explicit commands, and invoking one is the approval](20261203-0938-end-with-explicit-commands.md)
-- [Plans live in one roadmap file whose status is derived from work items](20261203-0939-one-roadmap-with-derived-status.md)
 - [Distribute with the skills CLI in copy mode](20261203-0941-distribute-with-the-skills-cli.md)
 - [Support Claude Code, Codex and OpenCode with optional agent profiles](20261203-0942-three-harnesses-and-optional-profiles.md)
 - [Write repository documents in English](20261203-0943-english-repository-documents.md)
 - [Refuse stray documents with one dependency-free Node validator](20261203-0944-one-node-validator-with-an-allowlist.md)
 - [Keep specs and tasks as repository files only](20261203-0945-files-are-the-only-tracker.md)
 - [Keep every decision record](20261203-0946-keep-every-decision-record.md)
+- [The roadmap is an optional notebook whose status is derived from work items](20261203-1008-roadmap-as-optional-notebook.md)
 - [Work one task at a time on a branch, and let a person merge](20261203-1031-sequential-work-on-a-branch.md)
