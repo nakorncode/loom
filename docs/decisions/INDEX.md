@@ -2,7 +2,8 @@
 
 # Decisions in force
 
-- [Seven prefixed skills live in the target repository](20261203-0940-prefixed-skills-installed-into-the-repository.md)
+- [Eight prefixed skills live in the target repository](20261203-0844-eight-prefixed-skills.md)
+- [Asking for the next step is the approval](20261203-0845-asking-for-the-next-step-is-the-approval.md)
 - [Distribute with the skills CLI in copy mode](20261203-0941-distribute-with-the-skills-cli.md)
 - [Support Claude Code, Codex and OpenCode with optional agent profiles](20261203-0942-three-harnesses-and-optional-profiles.md)
 - [Write repository documents in English](20261203-0943-english-repository-documents.md)

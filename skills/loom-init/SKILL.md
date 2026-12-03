@@ -38,7 +38,7 @@ node <this folder>/scripts/init.mjs --harnesses claude-code,codex,opencode --ci 
 ```
 
 Harness values are `claude-code`, `codex`, `opencode`. Add `--model <name>` only when the user chose
-one. The script installs the six other loom skills with the `skills` CLI, so it needs Node 22.20 or
+one. The script installs the other loom skills with the `skills` CLI, so it needs Node 22.20 or
 later and network access. It is safe to run again, and a rerun upgrades an older `.loom/validate.mjs`.
 
 ## 4. Report
@@ -53,4 +53,5 @@ shadow repository skills, and acting on them is the user's choice. List the path
 `.loom/allow` so the user can prune it.
 
 Show `git status`, then ask whether to commit. Contributors get the setup only once it is committed.
+End by naming one next step: `loom-shape` for the first piece of work.
 When it fails, quote the error and stop.

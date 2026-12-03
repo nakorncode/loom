@@ -23,14 +23,15 @@ rebuild brief written after that interview. Source `proposed` was not discussed 
 approving this spec decides it. Source `review` is the spec review of 2026-12-03. A row citing
 `review, approved` was added or changed after the first approval and approved by the user on
 2026-12-03 (reply "approved, send it", translated from Thai, given in the reviewing session and
-relayed to the building session).
+relayed to the building session). Source `shorter-flow` is the work item
+`20261203-0843-shorter-flow`, whose decisions the user approved the same day.
 
 ### Settled
 
 | # | Decision | Why | Source |
 |---|---|---|---|
-| S1 | The skills are `loom-init`, `loom-shape`, `loom-spec`, `loom-do`, `loom-research`, `loom-handoff` and `loom-equip`. There is no router skill and no combined spec-and-do skill. | A short, prefixed set avoids name collisions and overlapping entry points. | D1 |
-| S2 | Installing the pack lists only `loom-init`. It installs the other six into the target repository, where they are committed. | A contributor who clones needs no setup. | D2 |
+| S1 | The skills are `loom-init`, `loom-shape`, `loom-spec`, `loom-do`, `loom-spec-and-do`, `loom-research`, `loom-handoff` and `loom-equip`. There is no router skill. | A short, prefixed set avoids name collisions; one combined run was asked for after the first real use. | D1; shorter-flow, approved |
+| S2 | Installing the pack lists only `loom-init`. It installs the other seven into the target repository, where they are committed. | A contributor who clones needs no setup. | D2; shorter-flow, approved |
 | S3 | Distribution uses the `skills` CLI in copy mode with a committed lock file. loom ships no installer. | An own installer is code to maintain. | D3 |
 | S4 | The first release supports Claude Code, Codex and OpenCode. | These are the harnesses to be served first. | D4 |
 | S5 | `loom-init` is a short text interview in chat with lettered options, a recommendation and loose answers. It asks which harnesses and which extras: CI check (default on), local commit hook (default on), agent profiles (default off). Running it again changes nothing that is already right. | Setup stays readable in any harness and is safe to repeat. | D5 |
@@ -55,7 +56,7 @@ relayed to the building session).
 | M3 | A task names what blocks it, which paths it owns and the command that verifies it. It closes only with that command's real output as evidence. | No claim without proof. | brief |
 | M4 | A spec contains no source paths and no code, and every decision names its source. | Paths go stale; an unsourced decision was made by nobody. | brief |
 | M5 | The interview record separates verified facts from unverified ones. | A guess must not harden into a decision. | brief |
-| M6 | Work item status is `open` (awaiting approval), `active` (approved), `done` or `dropped`. Task status is `open`, `claimed`, `blocked`, `done` or `dropped`. | Approval becomes visible in the file. `claimed` marks work in progress; others see it only once the branch is pushed. | proposed; review, approved |
+| M6 | Work item status is `open` (written, not yet ready or started), `active` (set by `loom-spec`, or by invoking `loom-do`), `done` or `dropped`. Task status is `open`, `claimed`, `blocked`, `done` or `dropped`. | Progress is visible in the file, and asking for the work is the approval. `claimed` marks work in progress; others see it only once the branch is pushed. | proposed; review, approved; shorter-flow, approved |
 | M7 | A work item whose tasks are all `done` or `dropped` still needs its review record before it can be `done`. | The previous pack routed finished tasks past the review. | brief, proposed |
 | M8 | A decision that binds later work gets its own record outside the work item; the spec points to it. Decisions local to one work item stay in its spec. | Written once, and the index stays short. | proposed |
 | M9 | Beside work items the repository holds only decision records, research records, handoff records and a glossary. Research and handoff records name their work item and can be superseded. | A fixed set is what makes the validator possible. | brief, proposed |
@@ -78,14 +79,14 @@ relayed to the building session).
 | B10 | The allowlist is `.loom/allow`: one pattern per line, `*` within a folder, `**` across folders, `#` comments, read from the content being checked. CI flags every pull request that changes the allowlist, the validator or the loom workflow, and `loom-init` recommends code owners for them. The flag informs; required review is the control, because a pull request can also change the workflow. | An agent can edit the allowlist to pass. | proposed; review, approved |
 | B11 | After setup `loom-init` tells the user, for each chosen harness, which files it received, how to prepare it and how to use its orchestration features. Every harness gets the shared skills and `AGENTS.md`. Claude Code also gets its skill copies and the import line. Claude Code and OpenCode get agent profiles only when chosen; Codex gets no profile file in this release. | Contributors need to know how to run the workflow in their own harness. | review, approved |
 
-Withdrawn: a router skill, a combined spec-and-do skill (D1); an own installer, APM (D3); a graphical
+Withdrawn: a router skill, a combined spec-and-do skill (D1, reinstated by shorter-flow); an own installer, APM (D3); a graphical
 setup (D5); parallel tasks and worktrees (D12); an issue tracker as the store (D14).
 
 ## Acceptance
 
 Install and setup
 
-- [ ] Listing the pack from GitHub shows `loom-init` only, and each of the other six installs by name.
+- [ ] Listing the pack from GitHub shows `loom-init` only, and each of the other seven installs by name.
 - [ ] `loom-init` initializes an empty scratch repository, and a second run leaves no change.
 - [ ] In a repository that already has a `CLAUDE.md`, the only change to that file is the import line.
 - [ ] Right after setup, a repository with existing documents passes the validator.
@@ -94,7 +95,7 @@ Install and setup
 - [ ] Setup recommends branch protection for the CI check and code owners for the allowlist, the
       validator and the workflow.
 - [ ] Running setup again over an older validator updates it, and a newer one is kept.
-- [ ] After a fresh clone, a contributor can use the six repository skills with no skill setup, tried
+- [ ] After a fresh clone, a contributor can use the seven repository skills with no skill setup, tried
       on at least two of the supported harnesses.
 
 Validator, each with a passing and a failing test, all passing on Windows
@@ -140,7 +141,7 @@ Release
 
 ## Technical shape
 
-The pack is seven skill folders, each carrying the templates it owns, plus one validator with its
+The pack is eight skill folders, each carrying the templates it owns, plus one validator with its
 tests. The validator is the main test seam: a repository state goes in, and refusals with reasons
 come out.
 
@@ -152,7 +153,7 @@ Delivery order, each step ending on its check:
 | 2 | Templates for work item, task, review, decision, research, handoff, glossary and allowlist | one example of each exists |
 | 3 | Validator and tests | the validator acceptance list passes |
 | 4 | `loom-init` | the install and setup checks that need no publishing pass |
-| 5 | The other six skills | the workflow checks pass |
+| 5 | The other repository skills | the workflow checks pass |
 | 6 | Run `loom-init` on this repository, then use a fresh clone | the fresh-clone check passes |
 | 7 | Scan, ask, publish, install from GitHub | the release and listing checks pass |
 

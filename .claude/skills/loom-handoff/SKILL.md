@@ -20,3 +20,4 @@ Adapted from mattpocock/skills (MIT).
 4. Mark earlier `active` records for the same work `superseded`, with `superseded_by` naming this one.
 5. Run `node .loom/validate.mjs check`, ask whether to commit, and give the user the file path to
    pass to the next session.
+   End by naming one next step: what to type there.

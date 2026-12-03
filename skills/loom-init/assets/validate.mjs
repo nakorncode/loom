@@ -318,7 +318,7 @@ function inspect(files) {
       for (const blocker of task.blockers)
         if (!tasks.has(blocker)) report(task.path, `blocked_by names task ${blocker}, which does not exist`);
       if (status === 'open' && ['claimed', 'done'].includes(task.status))
-        report(task.path, 'the spec is still open (not approved), so no task can be claimed or done');
+        report(task.path, 'the spec is still open (not started), so no task can be claimed or done');
       if (task.status !== 'done') continue;
       for (const blocker of task.blockers)
         if (tasks.has(blocker) && !FINISHED.includes(tasks.get(blocker).status))

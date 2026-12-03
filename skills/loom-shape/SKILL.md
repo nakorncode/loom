@@ -73,7 +73,12 @@ The interview is done when the frontier is empty. Post one summary in the chat l
 - **Out of scope / open items.**
 - **Risk and undo:** what can be reverted and what cannot.
 
-Ask the user to review it and type **go**. Only a reply that is exactly `go` (any case, trailing
-punctuation ignored) starts the next step: invoke `loom-spec` for this work item. Any other reply
-updates the summary and waits again. Offer `loom-handoff` instead when the spec should be written in a
-fresh session.
+End the summary with this choice:
+
+- **A:** write the spec and do the work now (`loom-spec-and-do`). Recommend this.
+- **B:** write the spec only (`loom-spec`).
+
+When the work should happen in a fresh session, add **C:** save a handoff (`loom-handoff`).
+
+A letter, or words that clearly pick one such as `go` or `do it`, starts that skill for this work item
+at once. A correction or a new answer updates the summary and offers the choice again.

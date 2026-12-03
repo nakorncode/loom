@@ -45,8 +45,12 @@ A choice that another work item would have to respect or reopen gets `docs/decis
 decision, keep the old file, set its `status: superseded` and `superseded_by`, then run
 `node .loom/validate.mjs index`.
 
-## 5. Approve
+## 5. Activate
 
-Run `node .loom/validate.mjs check` and fix every problem. Summarize the spec and tasks, name the
-`proposed` decisions, and ask the user to approve. The work item stays `status: open` until they do;
-then set `status: active` and offer `loom-do`.
+Run `node .loom/validate.mjs check` and fix every problem. When nothing is left undecided, set the
+work item `status: active`; no separate approval is needed. An undecided question keeps it `open`:
+ask it.
+
+Called from `loom-spec-and-do`: return to that skill now. Otherwise summarize the spec and tasks, list
+the `proposed` decisions, and end by naming one next step with its exact command, for example
+`/loom-do <id>` (`$loom-do` in Codex, `@loom-do` in OpenCode).

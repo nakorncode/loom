@@ -20,11 +20,18 @@ fixes where evidence lives, what shape it has, and what proves a task is done.
 | `loom-shape` | Interviews you until the open decisions are settled |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
 | `loom-do` | Works one task at a time, with one commit per task |
+| `loom-spec-and-do` | Writes the spec and does the work in one run |
 | `loom-research` | Investigates one question against primary sources |
 | `loom-handoff` | Records a session so another one can continue it |
 | `loom-equip` | Manages the skills a repository shares with its contributors |
 
 The first release targets Claude Code, Codex and OpenCode.
+
+## The flow
+
+Plan with `loom-shape`, then either run `loom-spec-and-do`, or `loom-spec` followed by `loom-do`. A
+run stops only for an undecided question, a blocked task, work outside a task's paths, and before
+anything is pushed.
 
 ## Design
 

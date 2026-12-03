@@ -1,37 +1,43 @@
 {
   "skills": {
     "loom-do": {
-      "computedHash": "a915b8993547f4a38b77238bd7128ac669f431a6acc08bef5291d7d3e8b6de44",
+      "computedHash": "52d512f59ae1ba4db60b1550dd85251b463b1c41bb702dcc4070c89d5cde636a",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-equip": {
-      "computedHash": "ff7d784ba435449bff84378338451468e2da5327cb171622612c40ad5548f748",
+      "computedHash": "40101f898c9de758e7e5c8980abc0549512f33ac0732ed3d0f0fd6fa22ce684b",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-handoff": {
-      "computedHash": "4baca2bee060fb08d4de7d4f35948209b20b64e7aca97bb177c30cde05abc7c1",
+      "computedHash": "86f81aa8299f802858be6f80ea92d844c48b554f16212a0c891f5401476da315",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-research": {
-      "computedHash": "be2a378fa41944755ed99043ab171ae250ce20f922ac550ef204f88814563544",
+      "computedHash": "097e1d8a59cf47c0b550fc8c6c18928e1d3486a38b77f5765a02d507ede54fd6",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-shape": {
-      "computedHash": "ef77cb0eee57115ba90cf15c8e70b647c853b92fd7c0fa4bc47f3656597e2d7b",
+      "computedHash": "5518183b4ef6e23d8ffaf44e8f8b47267a4034463d3fba19fb129ba2398a42b4",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-spec": {
-      "computedHash": "e59efdd7447a5cca452c4390e3b458fbd010d77113b2aa16b7b12a60848cfe76",
+      "computedHash": "e253cf62cdfc641183d7805d1173d3a0071d03eb3b40343a4120cd11c257ccef",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "loom-spec-and-do": {
+      "computedHash": "91f02f540a3d0161e0557c4a6d752b5ed5f5d9bcbd7f0a2056a9cc16c2cbceb3",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

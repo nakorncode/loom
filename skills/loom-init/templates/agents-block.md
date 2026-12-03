@@ -9,6 +9,7 @@ English.
 | settle open questions | `loom-shape` |
 | write a spec and its tasks | `loom-spec` |
 | work the tasks | `loom-do` |
+| write the spec and do the work in one run | `loom-spec-and-do` |
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |

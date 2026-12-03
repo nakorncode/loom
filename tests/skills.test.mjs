@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const skills = join(root, 'skills');
-const NAMES = ['loom-do', 'loom-equip', 'loom-handoff', 'loom-init', 'loom-research', 'loom-shape', 'loom-spec'];
+const NAMES = ['loom-do', 'loom-equip', 'loom-handoff', 'loom-init', 'loom-research', 'loom-shape', 'loom-spec', 'loom-spec-and-do'];
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
 
-test('the pack holds exactly the seven skills', () => {
+test('the pack holds exactly the eight skills', () => {
   assert.deepEqual(readdirSync(skills).sort(), NAMES);
 });
 
@@ -39,11 +39,33 @@ for (const name of NAMES) {
   });
 }
 
+test('every skill ends by naming a next step, and none waits for an exact word', () => {
+  for (const name of NAMES) {
+    const text = read(join(skills, name, 'SKILL.md'));
+    assert.match(text, name === 'loom-shape' ? /End the summary with this choice/ : /one next step/, name);
+    // loom-equip still asks before installing third-party code.
+    if (name !== 'loom-equip') assert.doesNotMatch(text, /exactly `go`|ask the user to approve/i, name);
+  }
+});
+
+test('references to sibling skills resolve, and the block and setup name every repository skill', () => {
+  for (const name of NAMES) {
+    for (const [, path] of read(join(skills, name, 'SKILL.md')).matchAll(/`(\.\.\/[\w./-]+)`/g))
+      assert.ok(existsSync(join(skills, name, path)), `${name} names ${path}`);
+  }
+  const block = read(join(skills, 'loom-init/templates/agents-block.md'));
+  const setup = read(join(skills, 'loom-init/scripts/init.mjs'));
+  for (const name of NAMES.filter((n) => n !== 'loom-init')) {
+    assert.ok(block.includes(`\`${name}\``), `${name} is missing from the block`);
+    assert.ok(setup.includes(`'${name}'`), `${name} is not installed by setup`);
+  }
+});
+
 test('skills need no search tool and hard-code no Thai text', () => {
   for (const path of files(skills)) {
     const text = read(path);
     assert.doesNotMatch(text, /\brg\b|ripgrep/, path);
-    assert.doesNotMatch(text, /[฀-๿]/, path);
+    assert.doesNotMatch(text, /[\u0E00-\u0E7F]/, path);
   }
 });
 

@@ -21,3 +21,4 @@ Adapted from mattpocock/skills (MIT).
    the answer claims no more than the verified findings support.
 4. When it replaces an older record, set that one's `status: superseded` and `superseded_by`.
 5. Run `node .loom/validate.mjs check`, and report the answer in a few lines with the file path.
+   End by naming one next step.

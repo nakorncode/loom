@@ -66,4 +66,4 @@ For each skill to update, **inspect** the new version and get approval as in **a
 
 ## After any change
 
-Run **check**, show `git status`, and ask whether to commit.
+Run **check**, show `git status`, ask whether to commit, and end by naming one next step.

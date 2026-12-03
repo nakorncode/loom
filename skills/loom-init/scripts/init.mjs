@@ -9,7 +9,7 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CLI = 'skills@1.10.0';
-const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-research', 'loom-handoff', 'loom-equip'];
+const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-spec-and-do', 'loom-research', 'loom-handoff', 'loom-equip'];
 const HARNESSES = ['claude-code', 'codex', 'opencode'];
 const PROFILES = ['loom-implementer', 'loom-reviewer'];
 const HOOK_DIR = '.loom/hooks';

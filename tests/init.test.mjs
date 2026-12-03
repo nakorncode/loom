@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const init = join(root, 'skills/loom-init/scripts/init.mjs');
-const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-research', 'loom-handoff', 'loom-equip'];
+const SKILLS = ['loom-shape', 'loom-spec', 'loom-do', 'loom-spec-and-do', 'loom-research', 'loom-handoff', 'loom-equip'];
 
 function folder(t, prefix) {
   const dir = mkdtempSync(join(tmpdir(), prefix));

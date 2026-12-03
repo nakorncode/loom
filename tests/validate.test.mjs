@@ -121,10 +121,10 @@ test('a done task needs the verify command, output and exit line', (t) => {
   r.refuses(/done needs Evidence/);
 });
 
-test('an unapproved work item cannot hold finished tasks', (t) => {
+test('a work item that is still open cannot hold finished tasks', (t) => {
   const r = repo(t);
   r.edit(SPEC, 'status: done', 'status: open');
-  r.refuses(/not approved/);
+  r.refuses(/not started/);
 });
 
 test('a staged malformed document is refused although the working copy is correct', (t) => {

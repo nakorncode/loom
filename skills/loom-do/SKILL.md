@@ -1,6 +1,6 @@
 ---
 name: loom-do
-description: Work an approved work item one task at a time, with evidence and one commit per task, then review and close it. Use when the user asks to implement, continue, review or finish a work item.
+description: Work a work item one task at a time, with evidence and one commit per task, then review and close it. Use when the user asks to implement, continue, review or finish a work item.
 license: MIT
 metadata:
   internal: true
@@ -14,12 +14,18 @@ Adapted from mattpocock/skills (MIT).
 
 ## 1. Open
 
-Pick the work item the user named, or the single one with `status: active`; ask when several qualify.
-A spec still `open` needs the user's approval first. Run `node .loom/validate.mjs check`.
+Pick the work item the user named, or the single one that is `active` or `open`; ask when several
+qualify. Being asked to work it is the approval: set an `open` spec to `status: active`, unless a
+question in it is still undecided, which you ask first. Run `node .loom/validate.mjs check`.
 
 Work on the branch `loom/<id>`, creating it from the current branch if it does not exist. Commit
 uncommitted work item documents there first; this commit and the closing one come on top of the one
-commit per task. Ask before touching any other uncommitted change.
+commit per task. Leave other uncommitted changes out of your commits.
+
+Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
+it one), a blocked task, a change outside a task's `owns`
+(including another uncommitted change a task needs), and before pushing or opening a pull request.
+Otherwise keep going until step 5.
 
 ## 2. Next task
 
@@ -58,10 +64,13 @@ and the spec `status: done`, run the validator, and commit.
 
 ## 5. Hand over
 
+Report the tasks closed, the review verdict, and every decision marked `proposed` so the user can
+check those choices before merging.
+
 With a git remote, ask before pushing the branch and opening a pull request. A person merges it. The
 GitHub CLI is optional: when `gh` is missing or not signed in, print the push command and tell the
 user to open the pull request on the hosting site. Without a remote, stop at the commit and report the
-branch.
+branch. End by naming one next step.
 
 ## Agents
 
