@@ -45,6 +45,7 @@ continue at step 3 with that task. A `blocked` task needs its blocker resolved f
 
 - Open tasks remain: go to step 3.
 - Every task is `done` or `dropped` and `review.md` is missing or not `pass`: go to step 4.
+- Every task is `done` or `dropped` and the review passed: go to step 5.
 - Nothing can start: report what blocks what, recommend a next step, and stop.
 
 ## 3. Work it
@@ -69,7 +70,8 @@ Return to step 2.
 You run the review, or the `loom-reviewer` profile when present; the independent review is the person
 who merges, or who reads the report where the repository finishes by merging. Review the diff from the branch point against two things: the spec (every acceptance item, checked by
 running or reading, and ticked when it holds) and the repository's written rules. Write `review.md` from `templates/review.md`
-beside this file.
+beside this file. Its `base` is the commit the work branch started from, or the default branch tip it
+was last brought up to date with.
 
 A blocking finding becomes a new task file in the same shape as the others, with the next number;
 set `verdict: changes-required` and return to step 2. With no blocking finding, set `verdict: pass`
@@ -99,13 +101,20 @@ Merge without asking. The default branch is the one the remote's head names, oth
 so stop and ask, when any of these holds:
 
 - the fetch fails, or the local default branch is behind its remote branch;
-- the default branch is not an ancestor of `loom/<id>`, so a fast-forward is impossible;
+- the tip of the default branch is not the `base` in `review.md`: that branch has moved, the work
+  branch was rewritten, or it would bring along commits made before this work item;
+- `loom/<id>` holds a commit after the one that recorded the passing verdict;
 - `git log <default>..loom/<id>` lists a commit this work item did not make.
+
+After such a stop the only ways on are to leave the branch, or to bring it up to date as the user
+asks and review it again (step 4). Never merge unreviewed commits and never make a merge commit.
 
 Otherwise run `git switch <default>`, `git merge --ff-only loom/<id>`,
 `node .loom/validate.mjs check` and `git branch -d loom/<id>`, going on only while each succeeds. When
-one fails, quote it, say which branch holds the work and stop. Never push: with a remote, print the
-push command for the user to run and ask nothing. Report the commits now on the default branch.
+one fails, quote it, say which branch holds the work, including that the default branch already holds
+it once the merge has run, and stop. Never push: with a remote, print the push command for the user
+to run, list every commit it would publish and ask nothing. Report the commits now on the default
+branch.
 
 ## Agents
 

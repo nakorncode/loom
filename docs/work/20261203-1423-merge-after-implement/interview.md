@@ -68,6 +68,16 @@ finds merging straight into main convenient for now.
 - Recommendation: A.
 - Answer: A.
 
+### Round 2
+
+**Q7. How should `branch` and `pr` differ, given that `branch` already asks to push and open a pull
+request?** Asked while writing the spec.
+- A: Two modes only, `branch` and `merge`.
+- B: Three modes with `pr` as the default.
+- C: Three modes with `branch` as the default and asking nothing.
+- Recommendation: A.
+- Answer: A. This replaces the three modes chosen in Q2.
+
 ## Decisions
 
 | # | Question | Chosen | Round |
@@ -78,3 +88,4 @@ finds merging straight into main convenient for now.
 | D4 | Merge safety | A: fast-forward into the default branch only; stop and ask when it moved or unrelated earlier commits would come along | 1 |
 | D5 | Pushing | A: never push without asking; after a local merge the user pushes themselves | 1 |
 | D6 | Work branch after merge | A: delete it with the safe delete | 1 |
+| D7 | Whether to keep a pr mode (replaces the modes in D2) | A: two modes only, branch and merge | 2 |

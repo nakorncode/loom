@@ -31,7 +31,7 @@ user picks C, ask in the same reply thread whether to name a model; without an a
 **Q3. How is finished work handled?** A: `branch` (default) leaves the work branch and asks before
 pushing or opening a pull request. B: `merge` fast-forwards the default branch after a passing review,
 deletes the work branch and never pushes; suited to someone working alone, since no person checks
-before the merge. Recommend A, `branch`; add B only for a single maintainer.
+before the merge. Recommend the saved value, otherwise A; B suits a single maintainer.
 
 Accept loose answers such as `A C`, `all`, `recommended` or a sentence. Ask again only for a
 question left unanswered.
