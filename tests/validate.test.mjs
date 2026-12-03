@@ -437,3 +437,10 @@ test('check runs no Git program planted in the repository', { skip: process.plat
   const out = spawnSync(process.execPath, [validator, 'check'], { cwd: r.dir, encoding: 'utf8', env });
   assert.equal(out.status, 0, out.stdout + out.stderr);
 });
+
+test('a roadmap filled in from the template passes', (t) => {
+  const r = repo(t);
+  const template = readFileSync(join(root, 'skills/loom-roadmap/templates/roadmap.md'), 'utf8').replace(/\r\n/g, '\n');
+  r.write('docs/ROADMAP.md', template.replace(/<[^>]*>/g, 'Filled'));
+  r.passes();
+});

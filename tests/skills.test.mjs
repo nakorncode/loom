@@ -126,3 +126,14 @@ test('this repository runs the validator and skills it ships', () => {
     for (const name of NAMES.filter((n) => n !== 'loom-init'))
       for (const path of files(join(skills, name))) same(path, join(root, base, path.slice(skills.length)));
 });
+
+test('the roadmap is optional, records rejected plans and keeps ids from being reused', () => {
+  const text = read(join(skills, 'loom-roadmap/SKILL.md'));
+  assert.match(text, /The roadmap is optional/);
+  assert.match(text, /\*\*Not doing:\*\*[\s\S]*ask why/);
+  assert.match(text, /\*\*Delete:\*\* only when the user asks, and only a row with no work item/);
+  assert.match(text, /Highest id used/);
+  const template = read(join(skills, 'loom-roadmap/templates/roadmap.md'));
+  assert.match(template, /^Highest id used: R\d+$/m);
+  assert.match(template, /^## Not doing$/m);
+});

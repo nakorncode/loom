@@ -37,7 +37,7 @@ git config core.hooksPath .loom/hooks
 | Skill | Job |
 |---|---|
 | `loom-init` | Sets up a repository; the only skill listed when installing the pack |
-| `loom-roadmap` | Keeps the roadmap of plans and starts one item at a time |
+| `loom-roadmap` | Optional notebook of plans; starts one item at a time |
 | `loom-interview` | Interviews you until the open decisions are settled |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
 | `loom-implement` | Works one task at a time, with one commit per task |
@@ -50,13 +50,14 @@ loom targets Claude Code, Codex and OpenCode.
 
 ## The flow
 
-Lay out plans with `loom-roadmap`, settle one with `loom-interview`, then either run
+Settle a piece of work with `loom-interview`, then either run
 `loom-spec-and-implement`, or `loom-spec` followed by `loom-implement`. Each skill ends by
 recommending the next command to type. A run stops only for an undecided question, a blocked task,
 work outside a task's paths, and before anything is pushed.
 
-The roadmap is [docs/ROADMAP.md](docs/ROADMAP.md) in the repository that uses loom. Its status column
-follows the work items; refresh it with `node .loom/validate.mjs roadmap`.
+The roadmap is optional: a notebook of what may come next, including what will not be done and why,
+kept in `docs/ROADMAP.md`. Its status column follows the work items; refresh it with
+`node .loom/validate.mjs roadmap`. This repository's own is [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Developing loom
 

@@ -1,6 +1,8 @@
 # Roadmap
 
-Status is written by `node .loom/validate.mjs roadmap`.
+Optional notes on what may come next. Status is written by `node .loom/validate.mjs roadmap`.
+
+Highest id used: R2
 
 ## <Phase name>
 
@@ -8,8 +10,14 @@ Status is written by `node .loom/validate.mjs roadmap`.
 |---|---|---|---|
 | R1 | <what changes for the user, in one line> | none | not started |
 
+## Not doing
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R2 | <a plan decided against> | dropped | dropped |
+
 ## Notes
 
-### R1
+### R2
 
-<Optional: why it matters or a starting idea, in a few lines. Remove the section when empty.>
+<Why it will not be done, and what would change that. Other items may have a note too.>

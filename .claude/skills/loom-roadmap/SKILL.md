@@ -1,6 +1,6 @@
 ---
 name: loom-roadmap
-description: Keep the repository's roadmap of plans and start one item at a time. Use when the user wants to add, insert, reorder or drop plans, see what is done or not started, or pick the next one.
+description: Keep an optional roadmap, a notebook of what the repository may do next, and start one item at a time. Use when the user wants to note, order, reject or remove plans, see what is done or not started, or pick the next one.
 license: MIT
 metadata:
   internal: true
@@ -8,15 +8,17 @@ metadata:
 
 # loom-roadmap
 
-One file, `docs/ROADMAP.md`, holds every plan. Create it from `templates/roadmap.md` beside this
-file when it is missing. Chat in the user's language; the roadmap is English.
+The roadmap is optional: a notebook of what the repository may do, kept in `docs/ROADMAP.md`. No
+work needs it, and a plan in it is no promise. Create it from `templates/roadmap.md` beside this file
+when the user wants one. Chat in the user's language; the roadmap is English.
 
 ## Shape
 
 - Each `## <phase>` heading has one table: `ID | Item | Work | Status`. Phase names are free, and row
   order is plan order.
-- An id is `R<number>`, one higher than the highest ever used. Ids are never reused or renumbered, so
-  an inserted row keeps its new number wherever it sits.
+- An id is `R<number>`, one higher than the number in the `Highest id used` line under the title;
+  update that line with every new row. Ids are never reused or renumbered, so an inserted row keeps
+  its new number wherever it sits.
 - `Work` is the work item id, or `none` (not started), `deferred` or `dropped`.
 - `Status` is written by `node .loom/validate.mjs roadmap`; never edit it by hand. In a new row write
   `not started` and run the command.
@@ -26,9 +28,14 @@ file when it is missing. Chat in the user's language; the roadmap is English.
 ## Change
 
 Add, insert, reorder, move between phases or edit rows as asked. When the user pours out many ideas,
-propose phases and an order, mark your proposal as such, and ask before writing it. To cancel an item
-set `Work` to `dropped`, keeping its row. An item that already has a work item is dropped or finished
-through that work item's `status`.
+propose phases and an order, mark your proposal as such, and ask before writing it.
+
+- **Not doing:** move the row to the table under `## Not doing`, set `Work` to `dropped`, and ask why;
+  write the reason in its note. To take it up again, move it back and set `Work` to `none`.
+- **Delete:** only when the user asks, and only a row with no work item, such as a duplicate or a
+  mistake. Remove its note too and leave the `Highest id used` line as it is.
+- **With a work item:** the row stays. It is dropped or finished through that work item's `status`;
+  once dropped it may move to `## Not doing`, keeping its work item id.
 
 ## Show
 

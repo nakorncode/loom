@@ -6,7 +6,7 @@ English.
 
 | To | Use the skill |
 |---|---|
-| lay out and order plans | `loom-roadmap` |
+| note and order plans (optional) | `loom-roadmap` |
 | settle open questions | `loom-interview` |
 | write a spec and its tasks | `loom-spec` |
 | work the tasks | `loom-implement` |
