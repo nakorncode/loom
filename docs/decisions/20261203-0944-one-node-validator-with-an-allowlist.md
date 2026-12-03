@@ -1,7 +1,7 @@
 ---
 id: 20261203-0944-one-node-validator-with-an-allowlist
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-1036-check-only-looms-own-documents
 created: 2026-12-03T09:44:00+07:00
 work_item: 20261203-0801-build-loom
 ---
