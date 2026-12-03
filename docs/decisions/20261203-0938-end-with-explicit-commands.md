@@ -1,7 +1,7 @@
 ---
 id: 20261203-0938-end-with-explicit-commands
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-1431-end-with-commands-and-finish-stops
 created: 2026-12-03T09:38:00+07:00
 work_item: 20261203-0916-rename-sync-roadmap
 ---

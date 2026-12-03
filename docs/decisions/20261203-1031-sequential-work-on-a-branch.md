@@ -1,7 +1,7 @@
 ---
 id: 20261203-1031-sequential-work-on-a-branch
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-1430-finish-by-branch-or-merge
 created: 2026-12-03T10:31:00+07:00
 work_item: 20261203-0916-rename-sync-roadmap
 ---

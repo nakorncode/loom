@@ -3,13 +3,13 @@
 # Decisions in force
 
 - [Nine prefixed skills live in the target repository](20261203-0937-nine-prefixed-skills.md)
-- [A skill ends by recommending explicit commands, and invoking one is the approval](20261203-0938-end-with-explicit-commands.md)
 - [Distribute with the skills CLI in copy mode](20261203-0941-distribute-with-the-skills-cli.md)
 - [Support Claude Code, Codex and OpenCode with optional agent profiles](20261203-0942-three-harnesses-and-optional-profiles.md)
 - [Write repository documents in English](20261203-0943-english-repository-documents.md)
 - [Keep specs and tasks as repository files only](20261203-0945-files-are-the-only-tracker.md)
 - [Keep every decision record](20261203-0946-keep-every-decision-record.md)
 - [The roadmap is an optional notebook whose status is derived from work items](20261203-1008-roadmap-as-optional-notebook.md)
-- [Work one task at a time on a branch, and let a person merge](20261203-1031-sequential-work-on-a-branch.md)
 - [Check only the documents loom owns, with one dependency-free Node validator](20261203-1036-check-only-looms-own-documents.md)
 - [Check on commit by default and make CI opt-in](20261203-1037-ci-is-opt-in.md)
+- [Finish a work item by leaving its branch or merging it, as the repository chooses](20261203-1430-finish-by-branch-or-merge.md)
+- [A skill ends by recommending explicit commands, and invoking one is the approval](20261203-1431-end-with-commands-and-finish-stops.md)
