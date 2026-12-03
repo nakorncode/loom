@@ -92,9 +92,11 @@ function installSkills(config, source) {
   const agents = [...new Set(['codex', ...config.harnesses])];
   const args = ['--yes', CLI, 'add', source, '--skill', ...missing, '-a', ...agents, '--copy', '-y'];
   const windows = process.platform === 'win32';
-  const out = spawnSync('npx', windows ? args.map((a) => `"${a}"`) : args, {
-    shell: windows, encoding: 'utf8', env: { ...process.env, DO_NOT_TRACK: '1' },
-  });
+  const options = { encoding: 'utf8', env: { ...process.env, DO_NOT_TRACK: '1' } };
+  // npx is a batch file on Windows, so it needs a shell; every argument is validated above and quoted.
+  const out = windows
+    ? spawnSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { ...options, shell: true })
+    : spawnSync('npx', args, options);
   const absent = missing.filter((s) => bases.some((b) => !existsSync(`${b}/${s}/SKILL.md`)));
   if (out.status !== 0 || absent.length) fail(`installing skills failed\n${out.stdout ?? ''}${out.stderr ?? ''}`);
   changed += missing.length;
