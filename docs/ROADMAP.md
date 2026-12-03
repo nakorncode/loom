@@ -14,18 +14,13 @@ Highest id used: R8
 | R2 | Publish loom and install it from GitHub, then close the build work item | 20261203-0801-build-loom | in progress |
 | R5 | A roadmap "next" mode that recommends which item to interview and the command to run | none | not started |
 
-## Website
-
-| ID | Item | Work | Status |
-|---|---|---|---|
-| R7 | A single static page: design, before and after graphic, SEO and natural copy | none | not started |
-| R8 | Deploy the page to Cloudflare Pages at loom.nakorncode.com from GitHub Actions | none | not started |
-
 ## Later
 
 | ID | Item | Work | Status |
 |---|---|---|---|
 | R3 | Run the skills with a model in Codex and OpenCode | deferred | deferred |
+| R7 | A single static page: design, before and after graphic, SEO and natural copy | deferred | deferred |
+| R8 | Deploy the page to Cloudflare Pages at loom.nakorncode.com from GitHub Actions | deferred | deferred |
 
 ## Notes
 
