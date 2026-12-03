@@ -1,7 +1,7 @@
 ---
 id: 20261203-0844-eight-prefixed-skills
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-0937-nine-prefixed-skills
 created: 2026-12-03T08:44:00+07:00
 work_item: 20261203-0843-shorter-flow
 ---

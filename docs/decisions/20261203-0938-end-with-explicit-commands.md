@@ -1,0 +1,21 @@
+---
+id: 20261203-0938-end-with-explicit-commands
+status: in-force
+superseded_by: none
+created: 2026-12-03T09:38:00+07:00
+work_item: 20261203-0916-rename-sync-roadmap
+---
+
+# A skill ends by recommending explicit commands, and invoking one is the approval
+
+## Decision
+
+Every skill ends with one recommended command and at most two alternatives, written for the harness in use. No skill offers a lettered choice or starts the next skill from a bare reply; the combined skill chains only its own two steps. No skill waits for a separate approval of a spec. A run stops only for an undecided question, a blocked task, a change outside a task's owned paths, and before pushing or opening a pull request. Choices the agent made itself are listed in the final report.
+
+## Why
+
+An explicit command is reliably turned into a skill call, while a bare word may not be. Rejected: a lettered choice with a bare reply as default, and approving the spec before work.
+
+## Consequences
+
+A new skill ends the same way. The person who merges is the check on the agent's own choices.

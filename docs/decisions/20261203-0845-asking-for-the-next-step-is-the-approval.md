@@ -1,7 +1,7 @@
 ---
 id: 20261203-0845-asking-for-the-next-step-is-the-approval
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261203-0938-end-with-explicit-commands
 created: 2026-12-03T08:45:00+07:00
 work_item: 20261203-0843-shorter-flow
 ---

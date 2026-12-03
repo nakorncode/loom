@@ -2,8 +2,9 @@
 
 # Decisions in force
 
-- [Eight prefixed skills live in the target repository](20261203-0844-eight-prefixed-skills.md)
-- [Asking for the next step is the approval](20261203-0845-asking-for-the-next-step-is-the-approval.md)
+- [Nine prefixed skills live in the target repository](20261203-0937-nine-prefixed-skills.md)
+- [A skill ends by recommending explicit commands, and invoking one is the approval](20261203-0938-end-with-explicit-commands.md)
+- [Plans live in one roadmap file whose status is derived from work items](20261203-0939-one-roadmap-with-derived-status.md)
 - [Distribute with the skills CLI in copy mode](20261203-0941-distribute-with-the-skills-cli.md)
 - [Support Claude Code, Codex and OpenCode with optional agent profiles](20261203-0942-three-harnesses-and-optional-profiles.md)
 - [Write repository documents in English](20261203-0943-english-repository-documents.md)
