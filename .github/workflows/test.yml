@@ -1,0 +1,19 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Some tests install skills with the skills CLI, so the job needs network access.
+      - run: node --test tests/*.test.mjs
+        env:
+          DO_NOT_TRACK: "1"
