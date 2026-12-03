@@ -1,6 +1,7 @@
 # loom
 
 [![test](https://github.com/nakorncode/loom/actions/workflows/test.yml/badge.svg)](https://github.com/nakorncode/loom/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/@nakorncode/loom.svg)](https://www.npmjs.com/package/@nakorncode/loom)
 
 loom is a small spec-driven workflow for coding agents. It gives a repository fixed-format
 documents and a full decision history, and the same skills for every contributor, whichever agent
