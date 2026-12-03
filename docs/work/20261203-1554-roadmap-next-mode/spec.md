@@ -1,6 +1,6 @@
 ---
 id: 20261203-1554-roadmap-next-mode
-status: active
+status: done
 created: 2026-12-03T15:54:00+07:00
 kind: feature
 ---
@@ -29,11 +29,11 @@ Withdrawn: starting an item when no item is named; changing the Show section.
 
 ## Acceptance
 
-- [ ] `loom-roadmap` with no item named recommends one item and its command, and says it changed nothing; `node --test --test-name-pattern=next.mode tests/skills.test.mjs` runs one test and it passes.
-- [ ] The skill text states the order in N2 and N3, and the stage commands in N4, and the test checks each phrase.
-- [ ] `loom-roadmap <id>` still takes the "Start one" steps; the skill text keeps those steps.
-- [ ] The copies in `.agents/skills/loom-roadmap` and `.claude/skills/loom-roadmap` match `skills/loom-roadmap`, so `node --test tests/skills.test.mjs` passes.
-- [ ] `node .loom/validate.mjs check` reports documents ok.
+- [x] `loom-roadmap` with no item named recommends one item and its command, and says it changed nothing; `node --test --test-name-pattern=next.mode tests/skills.test.mjs` runs one test and it passes.
+- [x] The skill text states the order in N2 and N3, and the stage commands in N4, and the test checks each phrase.
+- [x] `loom-roadmap <id>` still takes the "Start one" steps; the skill text keeps those steps.
+- [x] The copies in `.agents/skills/loom-roadmap` and `.claude/skills/loom-roadmap` match `skills/loom-roadmap`, so `node --test tests/skills.test.mjs` passes.
+- [x] `node .loom/validate.mjs check` reports documents ok.
 
 ## Out of scope
 
