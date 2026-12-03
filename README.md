@@ -4,7 +4,8 @@ A small spec-driven workflow skill pack for coding agents. It gives a repository
 documents, a full decision history, and the same skills for every contributor, whichever agent
 harness they use.
 
-**Status: under construction. Not published yet, so nothing is installable from GitHub.**
+**Status: early release. Tried by running it in Claude Code; Codex and OpenCode support follows
+their documentation and has not been exercised with a model yet.**
 
 ## Why
 
@@ -12,7 +13,26 @@ When several people work on one repository, each driving a different agent, file
 that nobody asked for, and the reasons behind a change are lost with the chat that produced it. loom
 fixes where evidence lives, what shape it has, and what proves a task is done.
 
-## What it will contain
+## Install
+
+You need Git, Node 22.20 or later and network access.
+
+1. Install `loom-init`, the only skill the pack lists, for your own agent:
+
+```bash
+npx skills@1.10.0 add nakorncode/loom -g
+```
+
+2. Open a git repository with your agent and run `loom-init`. It asks two questions, then installs
+   the other skills, a document validator and the shared instructions into that repository.
+3. Commit the result. Contributors who clone the repository get the skills with no setup. Each clone
+   enables the commit check once:
+
+```bash
+git config core.hooksPath .loom/hooks
+```
+
+## Skills
 
 | Skill | Job |
 |---|---|
@@ -25,7 +45,7 @@ fixes where evidence lives, what shape it has, and what proves a task is done.
 | `loom-handoff` | Records a session so another one can continue it |
 | `loom-equip` | Manages the skills a repository shares with its contributors |
 
-The first release targets Claude Code, Codex and OpenCode.
+loom targets Claude Code, Codex and OpenCode.
 
 ## The flow
 
