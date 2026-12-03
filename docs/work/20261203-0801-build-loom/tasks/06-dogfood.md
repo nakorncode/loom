@@ -27,4 +27,12 @@ run was not logged in, and OpenCode's default model asked for an API key. Codex 
 
 The lock file records the local source `.`; install from GitHub again after publishing.
 
+Update, 2026-12-03: the user ran shape, spec and do in Claude Code with the model
+`claude-haiku-5-5` in a fresh clone of commit f751fe8, with no skill setup. This closed a work item
+with a passing review, one decision record and four commits; a read-only look at the clone
+reconfirmed the commits, the statuses and a passing check. The model and the typed replies are as
+reported by the reviewing session from the session transcript. That clone had no local Git identity,
+so its branch must stay out of this repository. There is no evidence yet of a run in a second
+harness, so the task stays blocked.
+
 ## Evidence
