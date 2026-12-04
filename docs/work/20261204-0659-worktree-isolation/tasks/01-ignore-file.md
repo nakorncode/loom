@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [.gitignore]
 verify: git check-ignore -q .loom/worktrees/x && git check-ignore -q .loom/merge.lock
@@ -14,8 +14,8 @@ The repository root ignores the worktree folder and the merge lock, so neither s
 
 ## Acceptance
 
-- [ ] The root ignore file exists and lists exactly the two lines below.
-- [ ] The verify command succeeds.
+- [x] The root ignore file exists and lists exactly the two lines below.
+- [x] The verify command succeeds.
 
 ## Notes
 
@@ -30,3 +30,7 @@ No other file changes in this task.
 
 ## Evidence
 
+```
+$ git check-ignore -q .loom/worktrees/x && git check-ignore -q .loom/merge.lock
+exit 0
+```
