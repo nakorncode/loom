@@ -472,6 +472,9 @@ writeValidator();
 put('.loom/config.json', `${JSON.stringify({ ...config, ci: config.ci === 'off' ? false : config.ci }, null, 2)}\n`);
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
+// Loom's records have a place from the first run. Git keeps an empty folder only with a file in it.
+for (const folder of ['docs/work', 'docs/decisions', 'docs/research', 'docs/handoff'])
+  if (!existsSync(folder)) put(`${folder}/.gitkeep`, '');
 writeIgnore();
 writeGithub(config);
 writeGitlab(config);

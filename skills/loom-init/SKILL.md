@@ -93,6 +93,10 @@ Harness values are `claude-code`, `codex`, `opencode` and `kiro`, comma-separate
 installs the loom skills with the `skills` CLI, so it needs Node 22.20 or later and network access. It
 is safe to run again, and a rerun upgrades an older `.loom/validate.mjs`.
 
+It also creates the places for loom's records, `docs/work/`, `docs/decisions/`, `docs/research/` and
+`docs/handoff/`, each kept in Git by an empty `.gitkeep`, and leaves a folder that already exists as it
+is. It creates no roadmap, because that notebook is optional.
+
 The script commits the paths it wrote, removed or installed, as `chore: set up loom`. When other changes
 were already staged, it commits nothing and says so. When nothing needed changing, it makes no commit.
 

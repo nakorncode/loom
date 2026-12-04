@@ -180,6 +180,21 @@ test('initializes an empty repository and commits it, and a second run changes n
   assert.equal(git(dir, 'status', '--porcelain'), '');
 });
 
+test('setup creates the document folders, and a rerun leaves existing ones alone', async (t) => {
+  const dir = setup(t, { 'docs/handoff/notes.txt': 'kept\n' });
+  const first = await run(dir, ...ALL);
+  assert.equal(first.status, 0, first.stdout + first.stderr);
+  const tracked = git(dir, 'ls-files', '--', 'docs').split('\n').filter(Boolean);
+  assert.deepEqual(tracked, ['docs/decisions/.gitkeep', 'docs/research/.gitkeep', 'docs/work/.gitkeep']);
+  assert.ok(!existsSync(join(dir, 'docs/handoff/.gitkeep')));
+  assert.ok(!existsSync(join(dir, 'docs/ROADMAP.md')));
+
+  const second = await run(dir);
+  assert.equal(second.status, 0, second.stdout + second.stderr);
+  assert.match(second.stdout, /nothing to change/);
+  assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '1');
+});
+
 test('existing documents keep passing, and CLAUDE.md gains only the import line', async (t) => {
   const files = {
     'CLAUDE.md': '# Rules\r\n\r\nKeep it small.\r\n',
