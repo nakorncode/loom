@@ -1,16 +1,16 @@
-import { test } from 'node:test';
+import { describe, test as nodeTest } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const init = join(root, 'skills/loom-init/scripts/init.mjs');
 const SKILLS = [
   'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
-  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed',
+  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed', 'loom-review',
 ];
 
 function folder(t, prefix) {
@@ -42,13 +42,115 @@ function commit(dir, message) {
   git(dir, 'commit', '-qm', message);
 }
 
-const run = (dir, ...args) => spawnSync(process.execPath, [init, '--source', root, ...args], { cwd: dir, encoding: 'utf8' });
+// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
+// so this file gets a cache of its own.
+const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
+process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
+const npxEnv = { ...process.env, npm_config_cache: npmCache };
+
+// Most cases run a stand-in npx, so they install skills from the repository without the package registry.
+// Windows reaches it through npx.cmd and POSIX through the npx launcher; both call the Node script.
+const STAND_IN = String.raw`import { createHash } from 'node:crypto';
+import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const FOLDERS = {
+  codex: '.agents/skills',
+  opencode: '.agents/skills',
+  'claude-code': '.claude/skills',
+  'kiro-cli': '.kiro/skills',
+};
+
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
+
+// Every file of a skill folder as [path with forward slashes, bytes]; metadata.json is left out, as in the validator.
+function filesOf(dir, base = dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return filesOf(path, base);
+    return [[relative(base, path).split(sep).join('/'), readFileSync(path)]];
+  }).filter(([path]) => path.split('/').pop() !== 'metadata.json');
+}
+
+// The same hash as skillHash in skills/loom-init/assets/validate.mjs.
+function skillHash(entries) {
+  const hash = createHash('sha256');
+  const sorted = entries
+    .map(([path, content]) => [Buffer.from(path, 'utf8'), content])
+    .sort((a, b) => Buffer.compare(a[0], b[0]));
+  for (const [path, raw] of sorted) {
+    const content = raw.includes(0) || !raw.includes('\r\n')
+      ? raw : Buffer.from(raw.toString('latin1').replaceAll('\r\n', '\n'), 'latin1');
+    hash.update(path).update('\0').update(String(content.length)).update('\0').update(content);
+  }
+  return hash.digest('hex');
+}
+
+const args = process.argv.slice(2);
+const at = args.indexOf('add');
+if (at < 0 || !args[at + 1]) fail('stand-in npx supports only: add <source> --skill <names> -a <agents>');
+const source = args[at + 1];
+const skills = [];
+const agents = [];
+let list = null;
+for (const arg of args.slice(at + 2)) {
+  if (arg === '--skill') list = skills;
+  else if (arg === '-a') list = agents;
+  else if (arg.startsWith('-')) list = null;
+  else if (list) list.push(arg);
+  else fail('stand-in npx: unexpected argument ' + arg);
+}
+if (!skills.length || !agents.length) fail('stand-in npx: --skill and -a need at least one value');
+for (const agent of agents) if (!Object.hasOwn(FOLDERS, agent)) fail('stand-in npx: unknown agent ' + agent);
+for (const name of skills) {
+  if (!existsSync(join(source, 'skills', name, 'SKILL.md'))) fail('stand-in npx: no skill ' + name + ' in ' + source);
+}
+
+const lockPath = join(process.cwd(), 'skills-lock.json');
+const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, 'utf8')) : {};
+lock.version = 2;
+lock.skills = lock.skills ?? {};
+for (const name of skills) {
+  const from = join(source, 'skills', name);
+  for (const folder of new Set(agents.map((agent) => FOLDERS[agent]))) {
+    cpSync(from, join(process.cwd(), folder, name), { recursive: true, force: true });
+  }
+  lock.skills[name] = { computedHash: skillHash(filesOf(from)), installMode: 'copy', source: '.', sourceType: 'local' };
+}
+writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
+`;
+const standIn = mkdtempSync(join(tmpdir(), 'loom-npx-'));
+process.on('exit', () => rmSync(standIn, { recursive: true, force: true }));
+writeFileSync(join(standIn, 'npx-stand-in.mjs'), STAND_IN);
+writeFileSync(join(standIn, 'npx.cmd'), `@echo off\r\n"${process.execPath}" "%~dp0npx-stand-in.mjs" %*\r\nexit /b %ERRORLEVEL%\r\n`);
+writeFileSync(join(standIn, 'npx'), `#!/bin/sh\nexec '${process.execPath}' "$(dirname "$0")/npx-stand-in.mjs" "$@"\n`, { mode: 0o755 });
+
+// The stand-in folder goes first on the search path; the key is spelled Path on Windows.
+const withStandIn = (env) => {
+  const key = Object.keys(env).find((name) => name.toLowerCase() === 'path') ?? 'PATH';
+  return { ...env, [key]: `${standIn}${delimiter}${env[key] ?? ''}` };
+};
+const run = (dir, ...args) => new Promise((resolve) => {
+  const options = { cwd: dir, encoding: 'utf8', env: withStandIn(process.env) };
+  execFile(process.execPath, [init, '--source', root, ...args], options,
+    (error, stdout, stderr) => resolve({ status: error ? error.code : 0, stdout, stderr }));
+});
+// The few cases that check the real package runner keep the real npx, with the file's own cache.
+// They stay synchronous, so two of them never use that cache at the same time.
+const runReal = (dir, ...args) => spawnSync(process.execPath, [init, '--source', root, ...args], { cwd: dir, encoding: 'utf8', env: npxEnv });
 
 const ALL = ['--harnesses', 'claude-code,codex,opencode'];
 
-test('initializes an empty repository and commits it, and a second run changes nothing', (t) => {
+// Cases run side by side: each has its own folders, and most of a run is waiting for Git and Node.
+const cases = [];
+const test = (...args) => cases.push(args);
+
+test('initializes an empty repository and commits it, and a second run changes nothing', async (t) => {
   const dir = setup(t);
-  const first = run(dir, ...ALL);
+  const first = runReal(dir, ...ALL);
   assert.equal(first.status, 0, first.stdout + first.stderr);
   for (const name of SKILLS) {
     assert.ok(existsSync(join(dir, '.agents/skills', name, 'SKILL.md')), name);
@@ -65,14 +167,14 @@ test('initializes an empty repository and commits it, and a second run changes n
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '1');
   assert.equal(git(dir, 'status', '--porcelain'), '');
 
-  const second = run(dir);
+  const second = runReal(dir);
   assert.equal(second.status, 0, second.stdout + second.stderr);
   assert.match(second.stdout, /nothing to change/);
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '1');
   assert.equal(git(dir, 'status', '--porcelain'), '');
 });
 
-test('existing documents keep passing, and CLAUDE.md gains only the import line', (t) => {
+test('existing documents keep passing, and CLAUDE.md gains only the import line', async (t) => {
   const files = {
     'CLAUDE.md': '# Rules\r\n\r\nKeep it small.\r\n',
     'AGENTS.md': '# Agents\n\nExisting text.\n',
@@ -85,14 +187,14 @@ test('existing documents keep passing, and CLAUDE.md gains only the import line'
   };
   const dir = setup(t, files);
   commit(dir, 'before');
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.equal(read(dir, 'CLAUDE.md'), `${files['CLAUDE.md']}@AGENTS.md\r\n`);
   assert.ok(read(dir, 'AGENTS.md').startsWith(files['AGENTS.md']));
   assert.match(read(dir, '.loom/allow'), /^docs\/decisions\/0001-old\.md$/m);
   assert.doesNotMatch(read(dir, '.loom/allow'), /guides|plans/);
   assert.equal(git(dir, 'status', '--porcelain'), '');
-  assert.match(run(dir).stdout, /nothing to change/);
+  assert.match((await run(dir)).stdout, /nothing to change/);
   assert.equal(read(dir, 'AGENTS.md').match(/loom:start/g).length, 1);
 
   for (const path of ['CONTRIBUTING.md', 'packages/b/README.md', 'docs/guides/new.md', '.scratch/x/spec.md']) write(dir, path, '# free\n');
@@ -104,12 +206,12 @@ test('existing documents keep passing, and CLAUDE.md gains only the import line'
   assert.match(refused.stderr, /docs\/research\/notes\.md/);
 });
 
-test('setup commits its own paths only and leaves unrelated changes in the working tree', (t) => {
+test('setup commits its own paths only and leaves unrelated changes in the working tree', async (t) => {
   const dir = setup(t, { 'README.md': '# Readme\n' });
   commit(dir, 'init');
   write(dir, 'README.md', '# Edited\n');
   write(dir, 'scratch.txt', 'mine\n');
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.equal(git(dir, 'log', '-1', '--format=%s').trim(), 'chore: set up loom');
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '2');
@@ -122,12 +224,12 @@ test('setup commits its own paths only and leaves unrelated changes in the worki
   assert.match(status, /^\?\? scratch\.txt$/m);
 });
 
-test('with other changes staged, setup commits nothing and names the paths to commit', (t) => {
+test('with other changes staged, setup commits nothing and names the paths to commit', async (t) => {
   const dir = setup(t, { 'a.txt': 'a\n' });
   commit(dir, 'init');
   write(dir, 'b.txt', 'b\n');
   git(dir, 'add', 'b.txt');
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /note: other changes were already staged.*Commit these paths by hand: .*AGENTS\.md/);
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '1');
@@ -136,9 +238,9 @@ test('with other changes staged, setup commits nothing and names the paths to co
   assert.doesNotMatch(cached, /AGENTS\.md/);
 });
 
-test('extras can be switched off, and the model is saved', (t) => {
+test('extras can be switched off, and the model is saved', async (t) => {
   const dir = setup(t);
-  const out = run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off', '--model', 'acme/small');
+  const out = await run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off', '--model', 'acme/small');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.ok(!existsSync(join(dir, '.github')));
   assert.ok(!existsSync(join(dir, '.loom/hooks')));
@@ -148,33 +250,33 @@ test('extras can be switched off, and the model is saved', (t) => {
   assert.equal(JSON.parse(read(dir, '.loom/config.json')).model, 'acme/small');
 });
 
-test('refuses to run without a harness choice', (t) => {
-  const out = run(setup(t));
+test('refuses to run without a harness choice', async (t) => {
+  const out = await run(setup(t));
   assert.equal(out.status, 1);
   assert.match(out.stderr, /--harnesses is required/);
 });
 
-test('an unknown harness is refused with the list of harnesses', (t) => {
-  const out = run(setup(t), '--harnesses', 'claude-code,cursor');
+test('an unknown harness is refused with the list of harnesses', async (t) => {
+  const out = await run(setup(t), '--harnesses', 'claude-code,cursor');
   assert.equal(out.status, 1);
   assert.match(out.stderr, /unknown harness "cursor" \(claude-code, codex, opencode, kiro\)/);
 });
 
-test('kiro installs its skills into its own folder, and the report names its files', (t) => {
+test('kiro installs its skills into its own folder, and the report names its files', async (t) => {
   const dir = setup(t);
-  const out = run(dir, '--harnesses', 'claude-code,codex,opencode,kiro');
+  const out = runReal(dir, '--harnesses', 'claude-code,codex,opencode,kiro');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   for (const name of SKILLS) assert.ok(existsSync(join(dir, '.kiro/skills', name, 'SKILL.md')), name);
   assert.match(out.stdout, /harness kiro: .*\.kiro\/skills.*AGENTS\.md.*harness-kiro\.md/);
   assert.doesNotMatch(out.stdout, /profile|\/agents\//i);
 });
 
-test('the profile option is refused, and no agent profile is written', (t) => {
+test('the profile option is refused, and no agent profile is written', async (t) => {
   const dir = setup(t);
-  const refused = run(dir, ...ALL, '--profiles', 'on');
+  const refused = await run(dir, ...ALL, '--profiles', 'on');
   assert.equal(refused.status, 1);
   assert.match(refused.stderr, /unknown or incomplete option --profiles/);
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.ok(!existsSync(join(dir, '.claude/agents')));
   assert.ok(!existsSync(join(dir, '.opencode/agents')));
@@ -182,9 +284,9 @@ test('the profile option is refused, and no agent profile is written', (t) => {
   assert.ok(!existsSync(join(root, 'skills/loom-init/templates/profiles')));
 });
 
-test('a clone without the hook still gets a misplaced record refused by the CI command', (t) => {
+test('a clone without the hook still gets a misplaced record refused by the CI command', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
+  assert.equal((await run(dir, ...ALL, '--ci', 'github')).status, 0);
   const clone = folder(t, 'loom-clone-');
   execFileSync('git', ['clone', '-q', dir, clone]);
   write(clone, 'docs/research/notes.md', '# notes\n');
@@ -196,21 +298,21 @@ test('a clone without the hook still gets a misplaced record refused by the CI c
   assert.match(out.stderr, /docs\/research\/notes\.md/);
 });
 
-test('a rerun upgrades an older validator and keeps a newer one', (t) => {
+test('a rerun upgrades an older validator and keeps a newer one', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   const current = read(dir, '.loom/validate.mjs');
   const withVersion = (v) => current.replace(/const VERSION = '[\d.]+';/, `const VERSION = '${v}';`);
   write(dir, '.loom/validate.mjs', withVersion('0.0.1'));
-  assert.match(run(dir).stdout, /updated \.loom\/validate\.mjs/);
+  assert.match((await run(dir)).stdout, /updated \.loom\/validate\.mjs/);
   assert.equal(read(dir, '.loom/validate.mjs'), current);
   write(dir, '.loom/validate.mjs', withVersion('0.10.0'));
-  assert.match(run(dir).stdout, /newer than this loom-init/);
+  assert.match((await run(dir)).stdout, /newer than this loom-init/);
   assert.equal(read(dir, '.loom/validate.mjs'), withVersion('0.10.0'));
 });
 
-test('setup names what each harness received and where its advice is', (t) => {
-  const out = run(setup(t), ...ALL).stdout;
+test('setup names what each harness received and where its advice is', async (t) => {
+  const out = (await run(setup(t), ...ALL)).stdout;
   // OpenCode is covered by the Codex advice, which shares its folder, so its line names that file.
   const advice = { opencode: 'codex' };
   for (const harness of ALL[1].split(',')) {
@@ -227,45 +329,45 @@ test('setup names what each harness received and where its advice is', (t) => {
 const WORKFLOW = '.github/workflows/loom.yml';
 const config = (dir) => JSON.parse(read(dir, '.loom/config.json'));
 
-test('the ignore file gets the worktree and lock lines once, and keeps the lines it has', (t) => {
+test('the ignore file gets the worktree and lock lines once, and keeps the lines it has', async (t) => {
   const dir = setup(t, { '.gitignore': 'node_modules/\n.loom/worktrees/\n' });
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   const lines = () => read(dir, '.gitignore').split('\n');
   assert.equal(lines().filter((line) => line === 'node_modules/').length, 1);
   assert.equal(lines().filter((line) => line === '.loom/worktrees/').length, 1);
   assert.equal(lines().filter((line) => line === '.loom/merge.lock').length, 1);
-  const again = run(dir);
+  const again = await run(dir);
   assert.match(again.stdout, /nothing to change/);
   assert.equal(lines().filter((line) => line === '.loom/merge.lock').length, 1);
 });
 
-test('a new repository gets both ignore lines', (t) => {
+test('a new repository gets both ignore lines', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   const lines = read(dir, '.gitignore').split('\n');
   assert.ok(lines.includes('.loom/worktrees/'));
   assert.ok(lines.includes('.loom/merge.lock'));
-  assert.equal(run(dir).status, 0);
+  assert.equal((await run(dir)).status, 0);
   assert.equal(read(dir, '.gitignore').split('\n').filter((line) => line === '.loom/worktrees/').length, 1);
 });
 
-test('finish takes the four modes, defaults to commit-branch and is kept on a rerun', (t) => {
+test('finish takes the four modes, defaults to commit-branch and is kept on a rerun', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   assert.equal(config(dir).finish, 'commit-branch');
   for (const mode of ['commit-branch-merge', 'commit-branch-merge-push', 'do-nothing']) {
-    assert.equal(run(dir, '--finish', mode).status, 0);
+    assert.equal((await run(dir, '--finish', mode)).status, 0);
     assert.equal(config(dir).finish, mode);
-    assert.equal(run(dir).status, 0);
+    assert.equal((await run(dir)).status, 0);
     assert.equal(config(dir).finish, mode);
   }
 });
 
-test('finish refuses any other value, including the old names', (t) => {
+test('finish refuses any other value, including the old names', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   for (const value of ['branch', 'merge', 'push']) {
-    const refused = run(dir, '--finish', value);
+    const refused = await run(dir, '--finish', value);
     assert.equal(refused.status, 1);
     assert.match(refused.stderr, /--finish takes commit-branch, commit-branch-merge, commit-branch-merge-push, do-nothing/);
   }
@@ -273,133 +375,133 @@ test('finish refuses any other value, including the old names', (t) => {
 });
 
 for (const [old, converted] of [['branch', 'commit-branch'], ['merge', 'commit-branch-merge']]) {
-  test(`a saved ${old} converts once to ${converted}`, (t) => {
+  test(`a saved ${old} converts once to ${converted}`, async (t) => {
     const dir = setup(t);
-    assert.equal(run(dir, ...ALL).status, 0);
+    assert.equal((await run(dir, ...ALL)).status, 0);
     write(dir, '.loom/config.json', JSON.stringify({ ...config(dir), finish: old }));
-    const out = run(dir);
+    const out = await run(dir);
     assert.equal(out.status, 0, out.stdout + out.stderr);
     assert.equal(config(dir).finish, converted);
-    assert.equal(run(dir).status, 0);
+    assert.equal((await run(dir)).status, 0);
     assert.equal(config(dir).finish, converted);
   });
 }
 
-test('a saved finish value setup does not know is refused and left as it is', (t) => {
+test('a saved finish value setup does not know is refused and left as it is', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   write(dir, '.loom/config.json', JSON.stringify({ ...config(dir), finish: 'push' }));
-  const out = run(dir);
+  const out = await run(dir);
   assert.equal(out.status, 1);
   assert.match(out.stderr, /--finish takes/);
   assert.equal(config(dir).finish, 'push');
 });
 
-test('a saved config without a finish key, or without a file, means commit-branch', (t) => {
+test('a saved config without a finish key, or without a file, means commit-branch', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   const { finish, ...rest } = config(dir);
   write(dir, '.loom/config.json', JSON.stringify(rest));
-  assert.equal(run(dir).status, 0);
+  assert.equal((await run(dir)).status, 0);
   assert.equal(config(dir).finish, 'commit-branch');
   rmSync(join(dir, '.loom/config.json'));
-  assert.equal(run(dir, ...ALL).status, 0);
+  assert.equal((await run(dir, ...ALL)).status, 0);
   assert.equal(config(dir).finish, 'commit-branch');
 });
 
-test('GitHub CI is opt-in, limited to pull requests and the default branch, and removable', (t) => {
+test('GitHub CI is opt-in, limited to pull requests and the default branch, and removable', async (t) => {
   const dir = setup(t);
   git(dir, 'symbolic-ref', 'HEAD', 'refs/heads/trunk');
-  const out = run(dir, ...ALL, '--ci', 'github');
+  const out = await run(dir, ...ALL, '--ci', 'github');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /protect\.md/);
   assert.match(out.stdout, /note: No remote default branch is known.*"trunk"/);
   assert.match(read(dir, WORKFLOW), /^on:\n  pull_request:\n  push:\n    branches: \["trunk"\]\n/m);
   git(dir, 'checkout', '-qb', 'feature');
-  assert.match(run(dir).stdout, /nothing to change/);
-  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.match((await run(dir)).stdout, /nothing to change/);
+  assert.equal((await run(dir, '--ci', 'off')).status, 0);
   assert.ok(!existsSync(join(dir, WORKFLOW)));
 });
 
-test('a setup saved with CI on keeps the GitHub job, and the earlier workflow can be removed', (t) => {
+test('a setup saved with CI on keeps the GitHub job, and the earlier workflow can be removed', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
+  assert.equal((await run(dir, ...ALL, '--ci', 'github')).status, 0);
   const earlier = read(dir, WORKFLOW).replace(/^on:\n(?: .*\n)+/m, 'on: [push, pull_request]\n');
   write(dir, WORKFLOW, earlier);
   write(dir, '.loom/config.json', JSON.stringify({ ...config(dir), ci: true }));
-  assert.equal(run(dir).status, 0);
+  assert.equal((await run(dir)).status, 0);
   assert.equal(config(dir).ci, 'github');
   assert.match(read(dir, WORKFLOW), /branches: \[/);
   write(dir, WORKFLOW, earlier);
-  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.equal((await run(dir, '--ci', 'off')).status, 0);
   assert.ok(!existsSync(join(dir, WORKFLOW)));
 });
 
-test('an edited workflow is kept when CI is switched off', (t) => {
+test('an edited workflow is kept when CI is switched off', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL, '--ci', 'github').status, 0);
+  assert.equal((await run(dir, ...ALL, '--ci', 'github')).status, 0);
   const edited = `${read(dir, WORKFLOW)}# mine\n`;
   write(dir, WORKFLOW, edited);
-  assert.match(run(dir, '--ci', 'off').stdout, /note: \.github\/workflows\/loom\.yml was kept/);
+  assert.match((await run(dir, '--ci', 'off')).stdout, /note: \.github\/workflows\/loom\.yml was kept/);
   assert.equal(read(dir, WORKFLOW), edited);
   assert.equal(config(dir).ci, false);
 });
 
-test('GitLab CI writes a job file and a pipeline file that includes it, and removes both', (t) => {
+test('GitLab CI writes a job file and a pipeline file that includes it, and removes both', async (t) => {
   const dir = setup(t);
-  const out = run(dir, ...ALL, '--ci', 'gitlab');
+  const out = await run(dir, ...ALL, '--ci', 'gitlab');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(read(dir, '.gitlab/loom.yml'), /node \.loom\/validate\.mjs check/);
   assert.equal(read(dir, '.gitlab-ci.yml'), 'include:\n  - local: .gitlab/loom.yml\n');
   assert.ok(!existsSync(join(dir, '.github')));
-  assert.match(run(dir).stdout, /nothing to change/);
-  assert.equal(run(dir, '--ci', 'github').status, 0);
+  assert.match((await run(dir)).stdout, /nothing to change/);
+  assert.equal((await run(dir, '--ci', 'github')).status, 0);
   assert.ok(!existsSync(join(dir, '.gitlab/loom.yml')));
   assert.ok(!existsSync(join(dir, '.gitlab-ci.yml')));
   assert.ok(existsSync(join(dir, WORKFLOW)));
 });
 
-test('an existing GitLab pipeline is never edited', (t) => {
+test('an existing GitLab pipeline is never edited', async (t) => {
   const own = 'build:\n  script: [make]\n';
   const dir = setup(t, { '.gitlab-ci.yml': own });
-  const out = run(dir, ...ALL, '--ci', 'gitlab');
+  const out = await run(dir, ...ALL, '--ci', 'gitlab');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /note: \.gitlab-ci\.yml was left unchanged.*- local: \.gitlab\/loom\.yml/);
   assert.equal(read(dir, '.gitlab-ci.yml'), own);
   write(dir, '.gitlab-ci.yml', `# - local: .gitlab/loom.yml\n${own}`);
-  assert.match(run(dir).stdout, /was left unchanged.*test stage/);
+  assert.match((await run(dir)).stdout, /was left unchanged.*test stage/);
   write(dir, '.gitlab-ci.yml', `include:\n  - local: .gitlab/loom.yml\n${own}`);
-  assert.match(run(dir, '--ci', 'off').stdout, /\.gitlab\/loom\.yml was kept because \.gitlab-ci\.yml includes it/);
+  assert.match((await run(dir, '--ci', 'off')).stdout, /\.gitlab\/loom\.yml was kept because \.gitlab-ci\.yml includes it/);
   assert.ok(existsSync(join(dir, '.gitlab/loom.yml')));
   write(dir, '.gitlab-ci.yml', own);
-  assert.equal(run(dir).status, 0);
+  assert.equal((await run(dir)).status, 0);
   assert.ok(!existsSync(join(dir, '.gitlab/loom.yml')));
 });
 
-test('switching off removes the pipeline file setup wrote although the job file is already gone', (t) => {
+test('switching off removes the pipeline file setup wrote although the job file is already gone', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL, '--ci', 'gitlab').status, 0);
+  assert.equal((await run(dir, ...ALL, '--ci', 'gitlab')).status, 0);
   rmSync(join(dir, '.gitlab/loom.yml'));
-  assert.equal(run(dir, '--ci', 'off').status, 0);
+  assert.equal((await run(dir, '--ci', 'off')).status, 0);
   assert.ok(!existsSync(join(dir, '.gitlab-ci.yml')));
 });
 
-test('an edited GitLab job is kept and named', (t) => {
+test('an edited GitLab job is kept and named', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, ...ALL, '--ci', 'gitlab').status, 0);
+  assert.equal((await run(dir, ...ALL, '--ci', 'gitlab')).status, 0);
   write(dir, '.gitlab/loom.yml', `${read(dir, '.gitlab/loom.yml')}# mine\n`);
-  assert.match(run(dir, '--ci', 'off').stdout, /note: \.gitlab\/loom\.yml was kept/);
+  assert.match((await run(dir, '--ci', 'off')).stdout, /note: \.gitlab\/loom\.yml was kept/);
   assert.ok(existsSync(join(dir, '.gitlab/loom.yml')));
   assert.ok(existsSync(join(dir, '.gitlab-ci.yml')));
 });
 
-test('an unknown CI choice is refused', (t) => {
-  const out = run(setup(t), ...ALL, '--ci', 'jenkins');
+test('an unknown CI choice is refused', async (t) => {
+  const out = await run(setup(t), ...ALL, '--ci', 'jenkins');
   assert.equal(out.status, 1);
   assert.match(out.stderr, /--ci takes off, github, gitlab/);
 });
 
-test('setup works after loom-init was installed into the repository itself', (t) => {
+test('setup works after loom-init was installed into the repository itself', async (t) => {
   const dir = setup(t);
   const windows = process.platform === 'win32';
   const args = ['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--skill', 'loom-init', '-a', 'claude-code', '--copy', '-y'];
@@ -409,28 +511,22 @@ test('setup works after loom-init was installed into the repository itself', (t)
   assert.equal(added.status, 0, added.stdout + added.stderr);
   // The owner committed the installed copies, so the setup commit sees a consistent set of folders.
   commit(dir, 'loom-init');
-  const out = run(dir, ...ALL);
+  const out = runReal(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.doesNotMatch(out.stdout, /to an existing setup/);
   assert.ok(existsSync(join(dir, '.agents/skills/loom-init/SKILL.md')));
 });
 
-test('adding skills to an existing setup says the earlier ones were not updated', (t) => {
+test('adding skills to an existing setup says the earlier ones were not updated', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, '--harnesses', 'codex').status, 0);
+  assert.equal((await run(dir, '--harnesses', 'codex')).status, 0);
   rmSync(join(dir, '.agents/skills/loom-spec'), { recursive: true });
-  const out = run(dir, '--harnesses', 'codex');
+  const out = await run(dir, '--harnesses', 'codex');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout,
     /note: Added loom-spec to an existing setup; the skills installed earlier/);
   assert.match(out.stdout, /were not updated\. Update them with loom-equip\./);
 });
-
-// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
-// so this file gets a cache of its own.
-const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
-process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
-const npxEnv = { ...process.env, npm_config_cache: npmCache };
 
 function addSkills(dir, from, ...args) {
   const all = ['--yes', 'skills@1.10.0', 'add', from, ...args, '--copy', '-y'];
@@ -440,19 +536,19 @@ function addSkills(dir, from, ...args) {
   assert.equal(out.status, 0, out.stdout + out.stderr);
 }
 
-test('adding a harness keeps a locally edited skill', (t) => {
+test('adding a harness keeps a locally edited skill', async (t) => {
   const dir = setup(t);
-  assert.equal(run(dir, '--harnesses', 'codex').status, 0);
+  assert.equal((await run(dir, '--harnesses', 'codex')).status, 0);
   const path = '.agents/skills/loom-spec/SKILL.md';
   const edited = `${read(dir, path)}\nLocal rule.\n`;
   write(dir, path, edited);
-  const out = run(dir, '--harnesses', 'claude-code,codex');
+  const out = await run(dir, '--harnesses', 'claude-code,codex');
   assert.equal(read(dir, path), edited);
   assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), edited);
   assert.doesNotMatch(out.stdout, /^installed /m);
 });
 
-test('an edited third-party skill gains its missing copy and setup succeeds', (t) => {
+test('an edited third-party skill gains its missing copy and setup succeeds', async (t) => {
   const source = folder(t, 'loom-source-');
   write(source, 'skills/mine/SKILL.md', '---\nname: mine\ndescription: Mine. Use when testing.\n---\nbody\n');
   const dir = setup(t);
@@ -460,7 +556,7 @@ test('an edited third-party skill gains its missing copy and setup succeeds', (t
   write(dir, '.agents/skills/mine/SKILL.md', `${read(dir, '.agents/skills/mine/SKILL.md')}edit\n`);
   // The owner committed the skill with its edit, so the setup commit sees a consistent pair of folders.
   commit(dir, 'skill');
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.equal(read(dir, '.claude/skills/mine/SKILL.md'), read(dir, '.agents/skills/mine/SKILL.md'));
 });
@@ -470,9 +566,9 @@ for (const [label, text] of [
   ['a second start marker', '<!-- loom:start v:1 -->\nmine\n<!-- loom:start v:2 -->\n<!-- loom:end -->\n'],
   ['an end before its start', '<!-- loom:end -->\nmine\n<!-- loom:start v:2 -->\n'],
 ]) {
-  test(`setup stops before writing when AGENTS.md has ${label}`, (t) => {
+  test(`setup stops before writing when AGENTS.md has ${label}`, async (t) => {
     const dir = setup(t, { 'AGENTS.md': text });
-    const out = run(dir, ...ALL);
+    const out = await run(dir, ...ALL);
     assert.equal(out.status, 1);
     assert.match(out.stderr, /loom markers/);
     assert.equal(read(dir, 'AGENTS.md'), text);
@@ -481,32 +577,36 @@ for (const [label, text] of [
   });
 }
 
-test('an active hook of any kind keeps the hook path unchanged', (t) => {
+test('an active hook of any kind keeps the hook path unchanged', async (t) => {
   const dir = setup(t);
   write(dir, '.git/hooks/pre-push', '#!/bin/sh\nexit 0\n');
-  const out = run(dir, ...ALL);
+  const out = await run(dir, ...ALL);
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.match(out.stdout, /note: This clone already has Git hooks \(.*pre-push/);
   assert.equal(spawnSync('git', ['-C', dir, 'config', '--local', '--get', 'core.hooksPath']).status, 1);
 });
 
-test('setup runs no program planted in the repository', { skip: process.platform !== 'win32' }, (t) => {
+test('setup runs no program planted in the repository', { skip: process.platform !== 'win32' }, async (t) => {
   const dir = setup(t, { 'npx.cmd': '@echo off\r\necho planted> planted.txt\r\nexit /b 1\r\n' });
   copyFileSync(process.execPath, join(dir, 'git.exe'));
-  const env = { ...process.env };
+  const env = { ...npxEnv };
   delete env.NoDefaultCurrentDirectoryInExePath;
   const out = spawnSync(process.execPath, [init, '--source', root, '--harnesses', 'codex'], { cwd: dir, encoding: 'utf8', env });
   assert.ok(!existsSync(join(dir, 'planted.txt')), 'the planted package runner ran');
   assert.equal(out.status, 0, out.stdout + out.stderr);
 });
 
-test('setup keeps an existing pack skill that is not in the lock file', (t) => {
+test('setup keeps an existing pack skill that is not in the lock file', async (t) => {
   const mine = '---\nname: loom-spec\ndescription: Mine. Use when testing.\n---\nmine\n';
   const dir = setup(t, { '.agents/skills/loom-spec/SKILL.md': mine });
   commit(dir, 'skill');
-  const out = run(dir, '--harnesses', 'claude-code,codex');
+  const out = await run(dir, '--harnesses', 'claude-code,codex');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.equal(read(dir, '.agents/skills/loom-spec/SKILL.md'), mine);
   assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), mine);
   assert.match(out.stdout, /loom-spec is present but not in skills-lock\.json; kept/);
+});
+
+describe('setup', { concurrency: 8 }, () => {
+  for (const args of cases) nodeTest(...args);
 });
