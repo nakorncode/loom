@@ -1,6 +1,6 @@
 ---
 name: loom-review-proposed
-description: Review the proposed decisions that work items record, one by one. Keep a decision, change it through a follow-up task, or revert the commits of its work item. Use when the user wants to review, confirm, change or undo proposed decisions left by an autopilot run.
+description: Review every open proposed decision in one long summary that the user answers in chat. Keep a decision, change it, or revert the commits of its work item. Use when the user wants to review, confirm, change or undo proposed decisions left by an autopilot run.
 license: MIT
 metadata:
   internal: true
@@ -8,51 +8,64 @@ metadata:
 
 # loom-review-proposed
 
-A `proposed` decision is one the assistant chose while a run had no answer from the user. It stays in
-the decision table of the work item's `spec.md` as the record. The user confirms, changes or reverts
-each one here. Chat in the user's language; every file this skill writes is English.
+A `proposed` decision is one that an unattended run chose while it was less than 75 percent sure. It
+stays in the decision table of the work item's `spec.md` as the record. The user confirms, changes or
+reverts it here. Chat in the user's language; every file this skill writes is English.
 
 ## Find the rows
 
 1. Read the decision table of each `docs/work/<id>/spec.md`. Take the rows whose Source column starts
    with `proposed`.
 2. When `docs/work/<id>/questions.md` exists, read its table, with the columns `Decision | Work | Status`.
-   Take the rows whose status is `open`. The row there and the row in `spec.md` are the same decision.
-3. Skip work items with no `proposed` row and no open row.
+   The row there and the row in `spec.md` are the same decision. Skip a row whose status there is
+   `reviewed` or `changed`.
+3. When no row is left, say so and stop.
 
-## Show the rows
+## Summarize
 
-Group the rows by work item. For each row show:
+Write one reply that holds every open row, as plain chat text, then end the turn and wait. The user
+reads it and answers in chat, so open no interactive question form. A long reply is expected.
 
-- the work item id, from its folder name `docs/work/<id>/`;
-- the decision, from the Decision column;
-- the reason, from the Why column;
-- the commit that made it: find the commit that added the row with
-  `git log -S "<decision text>" --format=%h -- docs/work/<id>/spec.md`.
+Group the rows by work item. Open each group with the work item id and two or three sentences on what
+that item set out to do and how it ended, from its spec and `review.md`.
 
-Then ask, for each row, whether to keep it, change it or revert it. Ask one row at a time when there
-are many.
+Number the rows `S1`, `S2` and so on, continuing across the groups. Each row has:
 
-## Keep
+- what was decided, in plain words that a reader can follow without opening a file;
+- why, from the Why column;
+- what it affects today. Check the current files, and say when later work has overtaken the row or when
+  it described a single step that has already happened;
+- the commit that added it, found with
+  `git log -S "<decision text>" --format=%h -- docs/work/<id>/spec.md`;
+- your recommendation to keep, change or revert it, with the reason.
 
-1. Set the row's status to `reviewed` in `questions.md`. Leave the decision row in `spec.md` as it is.
-2. Confirm which row was kept. Do not commit.
+Close with how to answer: loose replies such as `keep all`, `S3 change: <new text>`, `S5 revert`, a
+mix of these, or prose. A row the reply leaves out stays `proposed`.
 
-## Change
+## Apply the reply
 
-1. Ask the user for the new decision text.
-2. Edit the decision row in `spec.md` to the new text and its Source to `changed by the user`.
-3. Set the row's status to `changed` in `questions.md`.
-4. Ask whether to write a follow-up task file for the change. Write it only when the user says yes, as
-   a new file in `docs/work/<id>/tasks/`.
+Act on what the reply means. Ask in plain chat only about a row whose answer is unclear.
+
+- **Keep:** set the row's Source in `spec.md` to `reviewed by the user, <YYYY-MM-DD>`. When
+  `questions.md` exists, set the row's status there to `reviewed`.
+- **Change:** put the new text in the decision row and set its Source to
+  `changed by the user, <YYYY-MM-DD>`. When `questions.md` exists, set the row's status to `changed`.
+  When the new decision needs work, name the row and offer a follow-up task file in `tasks/`; write it
+  only on a yes.
+
+Then run `node .loom/validate.mjs check`, and commit exactly the files you wrote as one commit,
+`docs: record the review of proposed decisions`. When one of them already held uncommitted changes
+before you wrote it, ask before committing. Report what each `S` number now says and the commit.
 
 ## Revert
 
-A revert runs only after the user says yes in that turn. A yes given earlier does not count.
+A revert undoes the whole work item, not one row. For a row the reply marks for revert, list the
+commits that would be reverted and ask for a yes. A revert runs only after the user says yes in that
+turn. A yes given earlier does not count.
 
 1. Read the `Commits` line in `docs/work/<id>/questions.md`: the work item's commit hashes, oldest first.
-   When the line is missing, stop and ask the user for the list; never guess it from the folder history,
-   because the code commits do not touch the work item folder.
+   When the file or the line is missing, ask the user for the list; never guess it from the folder
+   history, because the code commits do not touch the work item folder.
 2. Revert them newest first, one revert commit each, with `git revert --no-edit <hash>`. Stop at the
    first conflict and report it; do not force through it.
 3. Run `node .loom/validate.mjs check` and show its output.
@@ -73,7 +86,9 @@ End with one recommended command and at most two alternatives, each on its own l
 and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
 Add the work item id when there is one. Start none of them yourself.
 
-Recommend the first line when this turn wrote a follow-up task file, and the second line otherwise:
+While the summary waits for an answer, ask for the reply instead of recommending a command that would
+repeat it. After applying a reply, recommend the first line when this turn wrote a follow-up task
+file, and the second line otherwise:
 
 ```
 /loom-implement <id>

@@ -16,16 +16,22 @@ Adapted from mattpocock/skills (MIT).
 ## 1. Gather
 
 Use the work item's `interview.md` and the conversation. When `docs/decisions/INDEX.md` exists, read
-the decisions in force for the area you touch. List anything still undecided and ask it, or
-send the user to `loom-interview` when there is a tree of questions.
+the decisions in force for the area you touch. List anything still undecided.
+
+Weigh each choice the user has not made. When you are at least 75 percent sure of your recommendation,
+decide it and give it the source `assistant`; it needs no later review. When you are less sure, ask it:
+put every such choice into one round of plain chat text, in the round format of
+`../loom-interview/SKILL.md` with `S1`, `S2` in place of `Q1`, each with a recommendation, then end the
+turn and wait. Record each answer with the user's words and the date as its source. Send the user to
+`loom-interview` instead when the choices form a tree. A caller that runs without the user, such as
+`loom-autopilot`, states how to record such a choice in place of asking.
 
 ## 2. Spec
 
 Write `docs/work/<id>/spec.md` from `templates/spec.md`, reusing the interview's folder or creating
 `YYYYMMDD-HHmm-<slug>`. Done when every decision names its source, every acceptance item can be
 checked, and the text holds no code blocks or source paths. An acceptance item may name a command
-inline. Mark a choice you made yourself with the
-source `proposed`.
+inline.
 
 ## 3. Tasks
 
@@ -54,7 +60,7 @@ write it under the spec's "Risks and unverified facts" section as a line startin
 then ask it; remove the line once answered.
 
 Called from `loom-spec-and-implement`: return to that skill now. Otherwise summarize the spec and
-tasks and list the `proposed` decisions.
+tasks and list the decisions with the source `assistant`, for information.
 
 ## Next step
 

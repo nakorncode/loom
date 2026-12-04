@@ -13,6 +13,9 @@ when `.loom/config.json` lists `claude-code`, and in `.kiro/skills/<name>/` when
 so the user approves its content first. Chat in the user's language. Every run ends with the
 next step below, including when the user declines or nothing changes.
 
+Every skill is installed into this repository, for this project alone, and never globally: run the
+commands below in project scope, from the repository root.
+
 Commands use the `skills` CLI as `npx --yes skills@1.10.0`. `equip.mjs` is `scripts/equip.mjs` beside
 this file. Agent flags: `-a codex` always, plus `-a claude-code`, `-a opencode` and `-a kiro-cli` as configured.
 
@@ -45,9 +48,24 @@ The **creation gate** comes first; a failed check stops the write:
   configured harness.
 - The description is one line, at most 1024 characters, saying what it does and then `Use when`.
 
+Ask the user in plain chat whether the skill is **implicit**, which the agent may load on its own when
+the description fits, or **explicit**, which runs only when the user names it. Recommend one with the
+reason.
+
 Write `.agents/skills/<name>/SKILL.md` from `templates/skill.md` beside this file, keeping the body
-short and moving long reference into sibling files. Then run `node <equip.mjs> sync <name>`, which
-copies it to `.claude/skills/<name>/` and to `.kiro/skills/<name>/` for the harnesses configured.
+short and moving long reference into sibling files. For an explicit skill, mark it for each configured
+harness:
+
+- Claude Code and OpenCode: add `disable-model-invocation: true` to the frontmatter of `SKILL.md`.
+- Codex, which every repository configures: write `agents/openai.yaml` inside the skill folder with
+  `allow_implicit_invocation: false` under `policy:`.
+- Kiro: no documented way is known. Tell the user that Kiro may still load the skill on its own.
+
+Then run `node <equip.mjs> sync <name>`, which copies it to `.claude/skills/<name>/` and to
+`.kiro/skills/<name>/` for the harnesses configured.
+
+This choice is for skills created here. A third-party skill keeps the invocation its author set,
+because editing an installed skill breaks its locked hash.
 
 ## check
 

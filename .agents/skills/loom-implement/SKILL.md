@@ -42,7 +42,7 @@ Work on the branch `loom/<id>` in a git worktree of its own:
   folder. Leave other uncommitted changes of the main checkout alone.
 
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
-it one), a blocked task, a claimed task that may be your own,
+it one, and so does a choice you are less than 75 percent sure of), a blocked task, a claimed task that may be your own,
 a change outside a task's `owns` (including another uncommitted change a
 task needs), a path in a task's `owns` that already holds uncommitted changes you did not make,
 uncommitted changes at closing beyond the review record, outside a `do-nothing` run (step 4), a merge
@@ -74,8 +74,10 @@ Every command in the steps below runs with the worktree folder `.loom/worktrees/
 1. Run `git status` first; when a path in `owns` already holds uncommitted changes you did not make,
    ask; then set `status: claimed`.
 2. Implement the task, changing only the paths in `owns` and the task file. When the work needs more,
-   say so and ask before widening `owns`. Record a choice you make yourself as a row with source
-   `proposed` in the spec's decision table; editing that table is always allowed. A change outside
+   say so and ask before widening `owns`. Weigh a choice of your own as section 1 of
+   `../loom-spec/SKILL.md` does: at least 75 percent sure, record it as a row with the source
+   `assistant` in the spec's decision table; less sure, ask it in a plain chat round numbered `S1`, `S2`
+   and wait. Editing that table is always allowed. A change outside
    every task, such as a documentation pass, is not part of this run: ask whether to make it a task,
    or record it under `## Notes` of the work item before anything is committed.
 3. Run the `verify` command.
@@ -93,8 +95,7 @@ Return to step 2.
 
 Run loom-review in a sub-agent. Give it the work item id, say that loom-implement is calling it, and name
 the finish value of this run. The sub-agent must be able to change files, because loom-review fixes what
-it finds: use the `loom-reviewer` profile for it only when that profile is present and may change files,
-and a general sub-agent otherwise.
+it finds: pick it by the order under Agents, and pass over a profile that may not change files.
 
 loom-review reviews the diff from the branch point against the spec (every acceptance item, checked by
 running or reading, and ticked when it holds) and against the repository's written rules. It commits each
@@ -118,8 +119,9 @@ In a `do-nothing` run neither case commits anything (section 5).
 
 ## 5. Hand over
 
-Report the tasks closed, the review verdict, the finish mode and its outcome, and every decision marked
-`proposed` so the user can check those choices.
+Report the tasks closed, the review verdict, the finish mode and its outcome, and every decision with
+the source `assistant`, listed for information. A caller that runs without the user, such as
+`loom-autopilot`, replaces the asking and this list with its own rules.
 
 The `finish` value in `.loom/config.json` says how a work item whose review verdict is `pass` ends.
 Read it from the file: a missing file or a missing `finish` key means `commit-branch`. The user's words
@@ -214,10 +216,16 @@ the remote default branch.
 
 ## Agents
 
-When `loom-implementer` or `loom-reviewer` profiles exist you may delegate step 3 or step 4 to them, with
-the condition step 4 sets for a reviewer. Status changes, evidence and commits stay with you; the one
-exception is the fix commits that loom-review makes inside step 4. You check their result by running the
-commands. A sub-agent starts no further sub-agent.
+Step 3 may be delegated, and step 4 is. Pick each sub-agent in this order:
+
+1. An agent profile or role that the user or the repository has configured in the harness and that
+   fits the work. This is the configured profile order; `loom-implementer` and `loom-reviewer` are
+   examples, not requirements.
+2. Otherwise a general sub-agent, with its role stated in the prompt.
+
+Do a task small enough to finish directly without a sub-agent. Status changes, evidence and commits
+stay with you; the one exception is the fix commits that loom-review makes inside step 4. You check a
+sub-agent's result by running the commands. A sub-agent starts no further sub-agent.
 
 ## Next step
 

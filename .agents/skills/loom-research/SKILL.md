@@ -15,7 +15,10 @@ Adapted from mattpocock/skills (MIT).
 1. State the question and the decision waiting on it. Check `docs/research/` for a current record
    that already answers it.
 2. Gather from primary sources: official documentation, source code, a command you run. A sub-agent
-   may do the reading.
+   may do the reading. Pick it in this order: first an agent profile or role that the user or the
+   repository has configured in the harness and that fits research (a configured profile comes first);
+   otherwise a general sub-agent with its role stated in the prompt. Read a source small enough to
+   finish directly without one.
 3. Write `docs/research/<YYYYMMDD-HHmm-slug>.md` from `templates/research.md` beside this file. Done
    when every finding is `verified` with its source, or `unverified` with what would settle it, and
    the answer claims no more than the verified findings support.

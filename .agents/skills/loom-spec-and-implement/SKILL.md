@@ -25,7 +25,8 @@ over. Invoking this skill is the approval.
 
 Stop to ask the user only for:
 
-- an undecided question, including new evidence against a settled decision,
+- an undecided question, including new evidence against a settled decision and a choice you are less than
+  75 percent sure of,
 - a blocked task, or a claimed task that may be your own,
 - a change outside a task's owned paths,
 - a path a task owns that already holds uncommitted changes you did not make,
@@ -36,12 +37,14 @@ Stop to ask the user only for:
 - a stale merge lock file that a merge finds, or a worktree that is not clean when it must be removed,
 - pushing or opening a pull request, except the push that `commit-branch-merge-push` makes by its own rule.
 
-A choice you made yourself is marked `proposed` in the spec and does not stop the run.
+A choice you are at least 75 percent sure of gets the source `assistant` in the spec and does not stop
+the run. Ask the less sure ones together, in one plain chat round numbered `S1`, `S2` with a
+recommendation each, as section 1 of loom-spec describes.
 
 ## Report
 
-Finish with the work item, its commits, the review verdict, and every `proposed` decision so the user
-can check them before merging, or afterwards where the repository finishes by merging.
+Finish with the work item, its commits, the review verdict, and every decision with the source
+`assistant`, listed for information. None of them waits for a later review.
 
 ## Next step
 

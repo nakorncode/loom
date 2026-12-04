@@ -32,9 +32,18 @@ Write each round in the user's chat language, as plain chat text.
 ### Facts first
 
 Finding facts is your job. Before asking, check every fact a question depends on with the tools you
-have; use a sub-agent for anything larger than a quick lookup, and meanwhile ask what does not depend
-on it. Mark each fact `verified` (checked in this session, with path and line, command or URL) or
-`unverified` (name what would settle it). Decisions belong to the user.
+have, and meanwhile ask what does not depend on it. Mark each fact `verified` (checked in this session,
+with path and line, command or URL) or `unverified` (name what would settle it). Decisions belong to
+the user.
+
+When a question rests on facts you do not reliably know, such as how an outside tool behaves today or
+how the options compare, run `../loom-research/SKILL.md` for it without being asked, and link the
+record in the Source column of the facts table.
+
+Use a sub-agent for anything larger than a quick lookup. Pick it in this order: first an agent profile
+or role that the user or the repository has configured in the harness and that fits the work (the
+configured profile comes first); otherwise a general sub-agent with its role stated in the prompt. Do a
+lookup small enough to finish directly without one.
 
 ### Round format
 
