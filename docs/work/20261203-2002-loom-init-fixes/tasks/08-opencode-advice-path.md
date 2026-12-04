@@ -3,10 +3,10 @@ id: 08
 status: open
 blocked_by: [02]
 owns: [skills/loom-init/scripts/init.mjs, tests/init.test.mjs, skills/loom-init/SKILL.md]
-verify: node --test --test-name-pattern="advice" tests/init.test.mjs 2>&1 | grep -E "pass [1-9]" && node -e "const s=require('fs').readFileSync('skills/loom-init/SKILL.md','utf8');if(s.includes('no longer exists'))process.exit(1)"
+verify: node --test --test-name-pattern="advice" tests/init.test.mjs 2>&1 | grep -E "pass [1-9]" && node -e "const f=require('fs');if(f.readFileSync('skills/loom-init/SKILL.md','utf8').includes('no longer exists')||f.readFileSync('skills/loom-init/scripts/init.mjs','utf8').includes('packaged'))process.exit(1)"
 ---
 
-# Point the OpenCode harness line at the Codex advice file
+# Point the OpenCode harness line at the Codex advice file and drop the install stopgap
 
 ## Goal
 
@@ -20,6 +20,9 @@ covers OpenCode, and the setup skill no longer carries a workaround for the miss
 - [ ] For Claude Code, Codex and Kiro, the report names each harness's own advice file, and each exists.
 - [ ] The workaround paragraph in the skill's report step is removed, so the skill reads the advice the script names.
 - [ ] tests/init.test.mjs has a test whose name contains "advice" that asserts the OpenCode line names the Codex advice file.
+- [ ] The install step no longer skips a listed skill whose folder is missing. A missing skill now fails setup. The
+      filter that skipped such skills was a stopgap for the window before loom-review existed, and task 05 has
+      created that folder.
 - [ ] No other file changes.
 
 ## Notes
