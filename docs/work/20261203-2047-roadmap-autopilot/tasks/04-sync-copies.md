@@ -1,6 +1,6 @@
 ---
 id: 04
-status: open
+status: done
 blocked_by: [01, 02, 03]
 owns: [.agents/skills/loom-autopilot, .agents/skills/loom-review-proposed, .claude/skills/loom-autopilot, .claude/skills/loom-review-proposed, skills-lock.json, .loom/validate.mjs]
 verify: node -e "for(const p of ['.claude/skills/loom-autopilot/SKILL.md','.claude/skills/loom-review-proposed/SKILL.md','.agents/skills/loom-autopilot/SKILL.md','.agents/skills/loom-review-proposed/SKILL.md'])require('fs').accessSync(p)"
@@ -14,10 +14,10 @@ The installed copies of the two new skills exist and match their sources, and th
 
 ## Acceptance
 
-- [ ] `node scripts/sync-skills.mjs` runs to the end and prints the count of synced skills.
-- [ ] The four copies named in the verify command exist.
-- [ ] No other skill copy changed. Check with `git status` and `git diff --stat` before committing.
-- [ ] The verify command passes.
+- [x] `node scripts/sync-skills.mjs` runs to the end and prints the count of synced skills.
+- [x] The four copies named in the verify command exist.
+- [x] No other skill copy changed. Check with `git status` and `git diff --stat` before committing.
+- [x] The verify command passes.
 
 ## Notes
 
@@ -27,4 +27,9 @@ then stop and report the failure to the lead, which asks the user. Do not edit a
 
 ## Evidence
 
-<Empty until the task closes.>
+```
+$ node -e "for(const p of ['.claude/skills/loom-autopilot/SKILL.md','.claude/skills/loom-review-proposed/SKILL.md','.agents/skills/loom-autopilot/SKILL.md','.agents/skills/loom-review-proposed/SKILL.md'])require('fs').accessSync(p)"
+exit 0
+```
+
+The sync printed `synced 10 skills and the validator`. The four copies are identical to their sources. The lock file gained the two entries; no other copy changed.
