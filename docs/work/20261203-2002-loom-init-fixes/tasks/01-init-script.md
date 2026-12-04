@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [skills/loom-init/scripts/init.mjs, skills/loom-init/templates/profiles, tests/init.test.mjs]
 verify: node --test tests/init.test.mjs
@@ -16,22 +16,22 @@ file of a new repository.
 
 ## Acceptance
 
-- [ ] The harness values are claude-code, codex, opencode and kiro. Any other value is refused with the list.
-- [ ] Kiro is installed through the skills CLI with the kiro-cli target, into Kiro's project folder. The
+- [x] The harness values are claude-code, codex, opencode and kiro. Any other value is refused with the list.
+- [x] Kiro is installed through the skills CLI with the kiro-cli target, into Kiro's project folder. The
       harness report names that folder, the instructions file and Kiro's advice file.
-- [ ] The profile option is removed: passing it is refused as an unknown option. No profile file is written,
+- [x] The profile option is removed: passing it is refused as an unknown option. No profile file is written,
       the profile templates folder is deleted, and the harness report names no profile folder.
-- [ ] The finish option takes commit-branch, commit-branch-merge, commit-branch-merge-push or do-nothing.
+- [x] The finish option takes commit-branch, commit-branch-merge, commit-branch-merge-push or do-nothing.
       A saved `branch` becomes `commit-branch` and a saved `merge` becomes `commit-branch-merge`, once, and
       the new value is saved. A missing file or key means commit-branch. Any other value is refused.
-- [ ] After writing, setup stages only the paths it wrote, copied, removed or installed, and commits them as
+- [x] After writing, setup stages only the paths it wrote, copied, removed or installed, and commits them as
       `chore: set up loom`. If other changes are already staged, it commits nothing and prints the paths
       to commit by hand. If it changed nothing, it makes no commit.
-- [ ] A setup with no worktree lines in the ignore file gets both `.loom/worktrees/` and `.loom/merge.lock`.
+- [x] A setup with no worktree lines in the ignore file gets both `.loom/worktrees/` and `.loom/merge.lock`.
       A rerun adds no duplicate.
-- [ ] loom-review is in the shared skill list. Its folder comes in task 05, and setup runs for real only in task 07.
-- [ ] tests/init.test.mjs covers each point above in temporary repositories, and it passes.
-- [ ] No other file changes.
+- [x] loom-review is in the shared skill list. Its folder comes in task 05, and setup runs for real only in task 07.
+- [x] tests/init.test.mjs covers each point above in temporary repositories, and it passes.
+- [x] No other file changes.
 
 ## Notes
 
@@ -58,4 +58,16 @@ decision table of the spec first.
 - Old tests that expect the old finish names and the profile option must change with the code.
 
 ## Evidence
+
+```
+$ node --test tests/init.test.mjs
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+exit 0
+```
 

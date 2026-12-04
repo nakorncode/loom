@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Set up loom in the git repository around the current directory. Safe to run again.
-//   node init.mjs --harnesses claude-code,codex,opencode [--ci off|github|gitlab] [--hook on|off]
-//                 [--profiles on|off] [--model <name>|none] [--finish branch|merge]
+// It commits the paths it wrote as "chore: set up loom", unless other changes were already staged.
+//   node init.mjs --harnesses claude-code,codex,opencode,kiro [--ci off|github|gitlab] [--hook on|off]
+//                 [--model <name>|none] [--finish commit-branch|commit-branch-merge|commit-branch-merge-push|do-nothing]
 //                 [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,16 +13,23 @@ import { fileURLToPath } from 'node:url';
 const CLI = 'skills@1.10.0';
 const SKILLS = [
   'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
-  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed',
+  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed', 'loom-review',
 ];
-const HARNESSES = ['claude-code', 'codex', 'opencode'];
-const PROFILES = ['loom-implementer', 'loom-reviewer'];
+const HARNESSES = ['claude-code', 'codex', 'opencode', 'kiro'];
+// The skills CLI names the Kiro target kiro-cli; the other harnesses keep their names.
+const TARGET = { kiro: 'kiro-cli' };
+// The folder each harness reads besides .agents/skills, which codex and opencode share.
+const OWN_FOLDER = { 'claude-code': '.claude/skills', kiro: '.kiro/skills' };
 const HOOK_DIR = '.loom/hooks';
 const WORKFLOW = '.github/workflows/loom.yml';
 const GITLAB_JOB = '.gitlab/loom.yml';
 const GITLAB_CI = '.gitlab-ci.yml';
 const PROVIDERS = ['off', 'github', 'gitlab'];
-const FINISHES = ['branch', 'merge'];
+const FINISHES = ['commit-branch', 'commit-branch-merge', 'commit-branch-merge-push', 'do-nothing'];
+// Saved before the four modes existed; converted once here and saved under the new name.
+const OLD_FINISH = { branch: 'commit-branch', merge: 'commit-branch-merge' };
+const IGNORED = ['.loom/worktrees/', '.loom/merge.lock'];
+const COMMIT_MESSAGE = 'chore: set up loom';
 const BLOCK = /<!-- loom:start v:\d+ -->[\s\S]*?<!-- loom:end -->\n?/;
 
 // Setup runs inside a repository it does not trust: Windows must not take a program from its folder.
@@ -30,6 +38,8 @@ process.env.NoDefaultCurrentDirectoryInExePath = '1';
 const skillRoot = fileURLToPath(new URL('..', import.meta.url));
 const shipped = (path) => readFileSync(join(skillRoot, path), 'utf8').replace(/\r\n/g, '\n');
 const notes = [];
+// Every path setup writes, copies, removes or installs; the setup commit stages exactly these.
+const written = new Set();
 let changed = 0;
 
 function fail(message) {
@@ -53,6 +63,7 @@ function put(path, content) {
   if (before !== null && lf(before) === lf(content)) return;
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, content);
+  written.add(path);
   changed += 1;
   console.log(`${before === null ? 'created' : 'updated'} ${path}`);
 }
@@ -60,12 +71,13 @@ function put(path, content) {
 function drop(path) {
   if (!existsSync(path)) return;
   rmSync(path);
+  written.add(path);
   changed += 1;
   console.log(`removed ${path}`);
 }
 
 function options(argv) {
-  const known = ['harnesses', 'ci', 'hook', 'profiles', 'model', 'finish', 'source'];
+  const known = ['harnesses', 'ci', 'hook', 'model', 'finish', 'source'];
   const given = {};
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i].replace(/^--/, '');
@@ -87,19 +99,20 @@ function options(argv) {
   };
   const harnesses = given.harnesses?.split(',').map((h) => h.trim()).filter(Boolean) ?? saved.harnesses;
   if (!harnesses?.length) fail(`--harnesses is required (${HARNESSES.join(', ')})`);
-  for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}"`);
+  for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}" (${HARNESSES.join(', ')})`);
   const model = given.model ?? saved.model ?? 'none';
   if (!/^[\w./:-]+$/.test(model)) fail('--model holds characters a model name cannot have');
-  // Setups saved before this option had no finish; they keep the default, branch.
-  const finish = given.finish ?? saved.finish ?? 'branch';
-  if (!FINISHES.includes(finish)) fail(`--finish takes ${FINISHES.join(' or ')}`);
+  // A saved old value converts here, once; a missing file or key means commit-branch.
+  const savedFinish = Object.hasOwn(OLD_FINISH, saved.finish) ? OLD_FINISH[saved.finish] : saved.finish;
+  const finish = given.finish ?? savedFinish ?? 'commit-branch';
+  if (!FINISHES.includes(finish)) fail(`--finish takes ${FINISHES.join(', ')}`);
   // A trailing backslash would escape the closing quote on Windows.
   const source = (given.source ?? 'nakorncode/loom').replace(/(?<=[^\\/:])[\\/]+$/, '');
   if (/["\r\n%]/.test(source)) fail('--source holds characters a source cannot have');
   return {
     config: {
       harnesses: HARNESSES.filter((h) => harnesses.includes(h)),
-      ci: provider(), hook: flag('hook', true), profiles: flag('profiles', false), model, finish,
+      ci: provider(), hook: flag('hook', true), model, finish,
     },
     source,
   };
@@ -121,11 +134,11 @@ function writeValidator() {
 }
 
 function describeHarnesses(config) {
-  const profiles = (folder) => (config.profiles ? `, ${folder}/loom-*.md` : '');
   const received = {
-    'claude-code': `.claude/skills/, CLAUDE.md, AGENTS.md${profiles('.claude/agents')}`,
+    'claude-code': '.claude/skills/, CLAUDE.md, AGENTS.md',
     codex: '.agents/skills/, AGENTS.md',
-    opencode: `.agents/skills/, AGENTS.md${profiles('.opencode/agents')}`,
+    opencode: '.agents/skills/, AGENTS.md',
+    kiro: '.kiro/skills/, AGENTS.md',
   };
   for (const harness of config.harnesses)
     console.log(`harness ${harness}: ${received[harness]}; advice in ${join(skillRoot, 'references', `harness-${harness}.md`)}`);
@@ -137,8 +150,8 @@ function describeHarnesses(config) {
 function installSkills(config, source) {
   const lock = JSON.parse(read('skills-lock.json') ?? '{}').skills ?? {};
   const earlier = SKILLS.filter((name) => lock[name]);
-  const shared = ['.agents/skills', '.claude/skills'];
-  const bases = shared.slice(0, config.harnesses.includes('claude-code') ? 2 : 1);
+  const shared = ['.agents/skills', ...Object.values(OWN_FOLDER)];
+  const bases = ['.agents/skills', ...config.harnesses.map((h) => OWN_FOLDER[h]).filter(Boolean)];
   const has = (base, name) => existsSync(`${base}/${name}/SKILL.md`);
   // A copy already here may hold local edits: fill a missing folder from it, never from the source.
   for (const name of [...new Set([...Object.keys(lock), ...SKILLS])].sort()) {
@@ -146,18 +159,21 @@ function installSkills(config, source) {
     if (!from) continue;
     for (const base of bases.filter((b) => !has(b, name))) {
       cpSync(`${from}/${name}`, `${base}/${name}`, { recursive: true });
+      written.add(`${base}/${name}`);
       changed += 1;
       console.log(`copied ${from}/${name} to ${base}/${name}`);
     }
   }
+  // A listed skill that this package does not ship yet is skipped.
+  const packaged = (name) => existsSync(join(skillRoot, '..', name, 'SKILL.md'));
   // A project-level install of loom-init is locked too, so every shared folder needs its copy.
-  const managed = lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS;
+  const managed = (lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS).filter(packaged);
   const missing = managed.filter((s) => !shared.some((b) => has(b, s)));
   for (const name of managed.filter((s) => !lock[s] && !missing.includes(s)))
     notes.push(`${name} is present but not in skills-lock.json; kept as it is. To install it again, remove its folders and rerun.`);
   if (!missing.length) return;
   // The codex target is the shared .agents/skills directory, which every setup keeps.
-  const agents = [...new Set(['codex', ...config.harnesses])];
+  const agents = [...new Set(['codex', ...config.harnesses])].map((h) => TARGET[h] ?? h);
   const args = ['--yes', CLI, 'add', source, '--skill', ...missing, '-a', ...agents, '--copy', '-y'];
   const windows = process.platform === 'win32';
   const options = { encoding: 'utf8', env: { ...process.env, DO_NOT_TRACK: '1' } };
@@ -167,6 +183,8 @@ function installSkills(config, source) {
     : spawnSync('npx', args, options);
   const absent = missing.filter((s) => bases.some((b) => !has(b, s)));
   if (out.status !== 0 || absent.length) fail(`installing skills failed\n${out.stdout ?? ''}${out.stderr ?? ''}`);
+  for (const name of missing) for (const base of bases) written.add(`${base}/${name}`);
+  written.add('skills-lock.json');
   changed += missing.length;
   console.log(`installed ${missing.join(', ')}`);
   if (earlier.length) {
@@ -205,6 +223,17 @@ function writeInstructions(config) {
     const eol = claude.includes('\r\n') ? '\r\n' : '\n';
     put('CLAUDE.md', `${claude}${claude === '' || claude.endsWith('\n') ? '' : eol}@AGENTS.md${eol}`);
   }
+}
+
+/** Append the ignore lines the file lacks; a rerun finds them and writes nothing. */
+function writeIgnore() {
+  const before = read('.gitignore');
+  const lines = new Set(lf(before ?? '').split('\n'));
+  const missing = IGNORED.filter((line) => !lines.has(line));
+  if (!missing.length) return;
+  const eol = before?.includes('\r\n') ? '\r\n' : '\n';
+  const gap = before && !before.endsWith('\n') ? eol : '';
+  put('.gitignore', `${before ?? ''}${gap}${missing.map((line) => `${line}${eol}`).join('')}`);
 }
 
 /** The branch pushes are checked on: the remote's head, else what is already written, else a likely local one. */
@@ -287,22 +316,6 @@ function writeHook(config) {
   }
 }
 
-function writeProfiles(config) {
-  const folders = { 'claude-code': '.claude/agents', opencode: '.opencode/agents' };
-  for (const [harness, folder] of Object.entries(folders)) {
-    for (const name of PROFILES) {
-      const path = `${folder}/${name}.md`;
-      if (!config.profiles || !config.harnesses.includes(harness)) continue;
-      let text = shipped(`templates/profiles/${harness}/${name}.md`);
-      if (config.model !== 'none') text = text.replace(/\n---\n/, `\nmodel: ${config.model}\n---\n`);
-      // An existing profile belongs to the repository owner.
-      if (!existsSync(path)) put(path, text);
-    }
-  }
-  if (config.profiles && config.harnesses.includes('codex'))
-    notes.push('No Codex agent profile is written in this release; the skills work without one.');
-}
-
 /** List every pre-existing file the validator objects to, once, when the allowlist is first made. */
 function seedAllowlist(existing) {
   if (existsSync('.loom/allow')) return;
@@ -323,13 +336,14 @@ function seedAllowlist(existing) {
     if (listed.size === before) break;
     write();
   }
+  written.add('.loom/allow');
   changed += 1;
   console.log(`created .loom/allow with ${listed.size} existing path(s)`);
 }
 
 function reportShadows() {
-  const homes = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills', '.claude/agents'];
-  const mine = new Set([...SKILLS, ...PROFILES.map((p) => `${p}.md`)]);
+  const homes = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills'];
+  const mine = new Set(SKILLS);
   for (const home of homes) {
     const dir = join(homedir(), home);
     if (!existsSync(dir)) continue;
@@ -338,8 +352,30 @@ function reportShadows() {
   }
 }
 
+/** Commit exactly the paths setup wrote. Changes staged before setup began are left for the owner. */
+function commitSetup(stagedBefore) {
+  const paths = [...written].sort();
+  if (!paths.length) return;
+  if (stagedBefore.length) {
+    notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${paths.join(' ')}`);
+    return;
+  }
+  for (const path of paths) {
+    const step = existsSync(path)
+      ? spawnSync('git', ['add', '-A', '--', path], { encoding: 'utf8' })
+      : spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', path], { encoding: 'utf8' });
+    if (step.status !== 0) fail(`could not stage ${path}\n${step.stderr}`);
+  }
+  if (spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8' }).status === 0) return;
+  const commit = spawnSync('git', ['commit', '-q', '-m', COMMIT_MESSAGE], { encoding: 'utf8' });
+  if (commit.status !== 0) fail(`commit failed; the setup paths are staged\n${commit.stdout}${commit.stderr}`);
+  console.log(`committed: ${COMMIT_MESSAGE}`);
+}
+
 const { config, source } = options(process.argv.slice(2));
 const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0').filter(Boolean);
+// Read before any write: setup's own hook step stages a file, which must not count as an owner's change.
+const stagedBefore = git('diff', '--cached', '--name-only').split('\n').filter(Boolean);
 
 checkMarkers();
 installSkills(config, source);
@@ -348,15 +384,17 @@ writeValidator();
 put('.loom/config.json', `${JSON.stringify({ ...config, ci: config.ci === 'off' ? false : config.ci }, null, 2)}\n`);
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
+writeIgnore();
 writeGithub(config);
 writeGitlab(config);
 writeHook(config);
-writeProfiles(config);
 seedAllowlist(existing);
 reportShadows();
 describeHarnesses(config);
 
 const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
+if (check.status === 0) commitSetup(stagedBefore);
+else if (written.size) notes.push('the validator check failed, so setup committed nothing');
 for (const note of notes) console.log(`note: ${note}`);
 console.log(changed ? `loom-init: ${changed} change(s)` : 'loom-init: nothing to change');
 if (check.status !== 0) {
