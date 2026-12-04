@@ -32,7 +32,7 @@ A direct run makes one pass that covers both headings below. When loom-implement
 
 In a `do-nothing` run of a work item the finished work is not committed. The same holds for a direct run of a work item whose checkout holds uncommitted work when the run begins, as `git status --porcelain` shows. In both cases read `git diff <base>` in that folder, which covers committed and uncommitted changes, and read every untracked file that `git status --porcelain --untracked-files=all` lists.
 
-Such a direct run commits nothing, whatever the saved finish value, because a finish mode chosen in words for an earlier run is saved nowhere. It treats its fixes and its record as a `do-nothing` run does, and the report says why nothing was committed.
+Such a direct run commits nothing, whatever the saved finish value, because a finish mode chosen in words for an earlier run is saved nowhere. It treats its fixes and its record as a `do-nothing` run does, and the report says why nothing was committed. When it passes and the finish value is not `do-nothing`, the report names every uncommitted path and tells the owner to commit them first, because loom-implement does not close an item over uncommitted work.
 
 ### Standards
 
@@ -81,7 +81,7 @@ Without a work item id, print the report in chat only: the verdict, what was che
 
 End with one recommended command and at most two alternatives, each on its own line in a code block and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode. Add the work item id when there is one. Start none of them yourself.
 
-The first line is the recommended command. After a work item review, `loom-implement <id>` closes a passing item. A failing direct run writes no task: `loom-implement <id>` reviews the item again and writes it. The other lines are alternatives.
+The first line is the recommended command. After a work item review, `loom-implement <id>` closes a passing item. A failing direct run writes no task: `loom-implement <id>` reviews the item again and writes it. After a passing direct run that read uncommitted work, ask the owner about committing those paths and recommend no closing command until they are committed, unless the finish value is `do-nothing`. The other lines are alternatives.
 
 ```
 /loom-implement <id>
