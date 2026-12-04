@@ -128,20 +128,24 @@ so stop and ask, when any of these holds:
 After such a stop the only ways on are to leave the branch, or to bring it up to date as the user
 asks and review it again (step 4). Never merge unreviewed commits and never make a merge commit.
 
-Otherwise run the following steps in the main checkout, in order, going on only while each succeeds:
+Otherwise run the following steps in the main checkout, in order. Going on stops at the first failing step, but step e still runs on every exit after step a:
 a. Create the lock file `.loom/merge.lock` exclusively (it must not exist), writing the work item id and
    the current time into it. If it already exists, stop, name the file, and tell the owner to remove it
    after checking that no merge is running.
 b. Run `git switch <default>`, then `git merge --ff-only loom/<id>`, then `node .loom/validate.mjs check`.
 c. Remove the worktree folder `.loom/worktrees/<id>` with a plain `git worktree remove` (never forced).
-   If git refuses because it is not clean, stop and ask; the merge is already in place, say so.
+   If git refuses because it is not clean, stop and ask; the merge is already in place, say so. Then go to step e.
 d. Run `git branch -d loom/<id>`. Git refuses to delete a branch a worktree still holds, which is why
    step c comes first.
-e. Delete the lock file `.loom/merge.lock`. Do this when the merge ends, whether it succeeded or stopped
-   after the lock was taken. Never delete a lock that another run created before this one started.
+e. Delete the lock file `.loom/merge.lock` on every exit after step a, whether the merge succeeded or a
+   later step stopped. Do this before the failure is reported. A stop at step a does not delete it,
+   because that lock belongs to another run. Never delete a lock that another run created before this
+   one started.
 
-When one fails, quote it, say which branch holds the work, including that the default branch already holds
-it once the merge has run, and stop. Never push: with a remote, print the push command for the user
+When a step fails, first do step e if the lock was taken; then quote the failure, say which branch holds
+the work, including that the default branch already holds it once the merge has run, and stop. If the
+stop came at step c, the owner's recovery is: clean the worktree folder, then remove that folder with a
+plain git worktree remove, then delete the work branch with git branch -d. Never push: with a remote, print the push command for the user
 to run, list every commit it would publish and ask nothing. Report the commits now on the default
 branch.
 
