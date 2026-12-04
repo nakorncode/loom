@@ -1,7 +1,7 @@
 {
   "skills": {
     "loom-autopilot": {
-      "computedHash": "8b8833c157fb7f2136c1e87dceb75b946e28f5c638e27472e72fe6d6f3ec07e6",
+      "computedHash": "b20b4be094aba69c3a5a2b5a999a333da2cdb19fdca6639791489dfb24decead",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -43,7 +43,7 @@
       "sourceType": "local"
     },
     "loom-review-proposed": {
-      "computedHash": "fcc1c809b470f848daaebfca1db64d4d6098085d9b6ff15602b228f34591889a",
+      "computedHash": "a3b78bcccd2ede4dc978e07411d7e51c1a005e69b8775d6f97754f3a5e367925",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

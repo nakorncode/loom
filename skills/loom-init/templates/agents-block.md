@@ -15,7 +15,7 @@ English.
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
-| run named roadmap rows unattended, deciding open questions as proposed | `loom-autopilot` |
+| run named roadmap rows unattended, marking only unsure choices proposed (none in full mode) | `loom-autopilot` |
 | review the proposed decisions an autopilot run left | `loom-review-proposed` |
 
 - Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`),

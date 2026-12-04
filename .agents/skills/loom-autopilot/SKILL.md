@@ -83,10 +83,10 @@ Do these for each named row, one row at a time, in the given order.
 ## 4. Subagents
 
 Delegate task implementation one task at a time, and the review as section 4 of
-`../loom-implement/SKILL.md` describes. Pick each sub-agent by the order under Agents there: a
-configured profile that fits comes first. The lead runs the status changes, the evidence, the commits
-and the verify commands itself, except the fix commits that loom-review makes, and checks each subagent
-result by running the command again.
+`../loom-implement/SKILL.md` describes. The lead finishes a task directly when it is small enough.
+Pick each sub-agent by the order under Agents there: a configured profile that fits comes first. The
+lead runs the status changes, the evidence, the commits and the verify commands itself, except the fix
+commits that loom-review makes, and checks each subagent result by running the command again.
 
 No subagent starts another subagent. The lead writes the spec, makes every decision and makes the
 merge. A subagent never does these.

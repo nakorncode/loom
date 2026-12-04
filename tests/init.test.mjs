@@ -195,6 +195,15 @@ test('setup creates the document folders, and a rerun leaves existing ones alone
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '1');
 });
 
+test('setup finishes with a note when docs is a file', async (t) => {
+  const dir = setup(t, { docs: 'a file\n' });
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /No document folders were created, because docs is a file/);
+  assert.equal(read(dir, 'docs'), 'a file\n');
+  assert.equal(git(dir, 'log', '-1', '--format=%s').trim(), 'chore: set up loom');
+});
+
 test('existing documents keep passing, and CLAUDE.md gains only the import line', async (t) => {
   const files = {
     'CLAUDE.md': '# Rules\r\n\r\nKeep it small.\r\n',

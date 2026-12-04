@@ -5,7 +5,7 @@
 //                 [--finish commit-branch|commit-branch-merge|commit-branch-merge-push|do-nothing]
 //                 [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -473,8 +473,10 @@ put('.loom/config.json', `${JSON.stringify({ ...config, ci: config.ci === 'off' 
 writeInstructions(config);
 if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.md'));
 // Loom's records have a place from the first run. Git keeps an empty folder only with a file in it.
-for (const folder of ['docs/work', 'docs/decisions', 'docs/research', 'docs/handoff'])
-  if (!existsSync(folder)) put(`${folder}/.gitkeep`, '');
+const folders = ['docs/work', 'docs/decisions', 'docs/research', 'docs/handoff'];
+const files = ['docs', ...folders].filter((path) => existsSync(path) && !statSync(path).isDirectory());
+if (files.length) notes.push(`No document folders were created, because ${files.join(', ')} is a file and not a folder.`);
+else for (const folder of folders) if (!existsSync(folder)) put(`${folder}/.gitkeep`, '');
 writeIgnore();
 writeGithub(config);
 writeGitlab(config);

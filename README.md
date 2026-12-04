@@ -57,7 +57,7 @@ repo/
     └── handoff/
 ```
 
-Documents appear only when a piece of work needs them. loom never moves or deletes files that a
+Setup creates the empty document folders, and documents appear only when a piece of work needs them. loom never moves or deletes files that a
 repository already has.
 
 ## Install

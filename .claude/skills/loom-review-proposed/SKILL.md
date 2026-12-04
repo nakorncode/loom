@@ -61,7 +61,9 @@ before you wrote it, ask before committing. Report what each `S` number now says
 
 A revert undoes the whole work item, not one row. For a row the reply marks for revert, list the
 commits that would be reverted and ask for a yes. A revert runs only after the user says yes in that
-turn. A yes given earlier does not count.
+turn. A yes given earlier does not count. Write no keep or change for any row of a work item that a row
+marks for revert; settle the revert first. An earlier commit of this skill that edited the item's
+`spec.md` can make a revert conflict; when it does, say so and offer to revert that commit first.
 
 1. Read the `Commits` line in `docs/work/<id>/questions.md`: the work item's commit hashes, oldest first.
    When the file or the line is missing, ask the user for the list; never guess it from the folder
