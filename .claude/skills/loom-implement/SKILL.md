@@ -21,17 +21,32 @@ question in it is still undecided, which you ask first. A line in the spec start
 When `docs/ROADMAP.md` exists, run `node .loom/validate.mjs roadmap` first. Run
 `node .loom/validate.mjs check`.
 
-Work on the branch `loom/<id>`, creating it from the current branch if it does not exist. Commit
-first, on that branch, the uncommitted documents this work item created or changed: its folder,
-`docs/ROADMAP.md`, its decision records, `docs/decisions/INDEX.md`, its research records and `GLOSSARY.md`; this commit and
-the closing one come on top of the one commit per task. Leave other uncommitted changes out of your
-commits.
+Overlap check, before anything else is done: list the owned paths (`owns` of the task files) of this
+work item's tasks that are not `done` or `dropped`. For every other work item whose spec `status` is
+`active`, read its task files from the default branch and from every `loom/*` branch (for example
+`git show <branch>:docs/work/<id>/tasks/<file>`), and take the owned paths of its tasks that are not
+`done` or `dropped`. If any owned path of this work item equals or sits inside an owned path of another
+active work item, stop and name that work item and the overlapping path. Do not wait and do not
+schedule a later run.
+
+Work on the branch `loom/<id>` in a git worktree of its own:
+- In the main checkout: if `loom/<id>` does not exist, create it from the current branch. Then, on
+  `loom/<id>`, commit first the uncommitted documents this work item created or changed: its folder,
+  `docs/ROADMAP.md`, its decision records, `docs/decisions/INDEX.md`, its research records and `GLOSSARY.md`;
+  this commit and the closing one come on top of the one commit per task. Then switch the main checkout
+  back to the branch it was on before. Leave other uncommitted changes out of your commits.
+- If a worktree folder `.loom/worktrees/<id>` already exists, resume it and check that it is on
+  `loom/<id>`. Otherwise add it with `git worktree add .loom/worktrees/<id> loom/<id>`.
+- Every later command, every status change and every commit of this run happens inside that worktree
+  folder. Leave other uncommitted changes of the main checkout alone.
 
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
 it one), a blocked task, a claimed task that may be your own,
 a change outside a task's `owns` (including another uncommitted change a
 task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, a merge
-that is not safe (step 5), and before pushing or opening a pull request. Otherwise keep going until
+that is not safe (step 5), an overlap with another active work item (naming it), a stale lock file that
+a merge finds (naming it), a worktree that is not clean when it must be removed, and before pushing or
+opening a pull request. Otherwise keep going until
 step 5.
 
 ## 2. Next task
@@ -49,6 +64,8 @@ continue at step 3 with that task. A `blocked` task needs its blocker resolved f
 - Nothing can start: report what blocks what, recommend a next step, and stop.
 
 ## 3. Work it
+
+Every command in the steps below runs with the worktree folder `.loom/worktrees/<id>` as the working directory.
 
 1. Run `git status` first; when a path in `owns` already holds uncommitted changes you did not make,
    ask; then set `status: claimed`.
@@ -94,7 +111,7 @@ choose the other one, for this run only.
 With a git remote, ask before pushing the branch and opening a pull request. A person merges it. The
 GitHub CLI is optional: when `gh` is missing or not signed in, print the push command and tell the
 user to open the pull request on the hosting site. Without a remote, stop at the commit and report the
-branch.
+branch. Then remove the worktree folder with a plain removal (never forced); if git refuses because it is not clean, stop and ask. Keep the branch.
 
 ### merge
 
@@ -111,9 +128,19 @@ so stop and ask, when any of these holds:
 After such a stop the only ways on are to leave the branch, or to bring it up to date as the user
 asks and review it again (step 4). Never merge unreviewed commits and never make a merge commit.
 
-Otherwise run `git switch <default>`, `git merge --ff-only loom/<id>`,
-`node .loom/validate.mjs check` and `git branch -d loom/<id>`, going on only while each succeeds. When
-one fails, quote it, say which branch holds the work, including that the default branch already holds
+Otherwise run the following steps in the main checkout, in order, going on only while each succeeds:
+a. Create the lock file `.loom/merge.lock` exclusively (it must not exist), writing the work item id and
+   the current time into it. If it already exists, stop, name the file, and tell the owner to remove it
+   after checking that no merge is running.
+b. Run `git switch <default>`, then `git merge --ff-only loom/<id>`, then `node .loom/validate.mjs check`.
+c. Remove the worktree folder `.loom/worktrees/<id>` with a plain `git worktree remove` (never forced).
+   If git refuses because it is not clean, stop and ask; the merge is already in place, say so.
+d. Run `git branch -d loom/<id>`. Git refuses to delete a branch a worktree still holds, which is why
+   step c comes first.
+e. Delete the lock file `.loom/merge.lock`. Do this when the merge ends, whether it succeeded or stopped
+   after the lock was taken. Never delete a lock that another run created before this one started.
+
+When one fails, quote it, say which branch holds the work, including that the default branch already holds
 it once the merge has run, and stop. Never push: with a remote, print the push command for the user
 to run, list every commit it would publish and ask nothing. Report the commits now on the default
 branch.
