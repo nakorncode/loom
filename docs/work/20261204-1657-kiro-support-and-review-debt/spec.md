@@ -23,15 +23,15 @@ leave a case unanswered.
 |---|---|---|---|
 | D1 | Setup keeps committing whole files, including an owner's uncommitted edits in a file that setup changes | The owner chose to keep the current behaviour | the owner's answer, 2026-12-04, on finding F8 |
 | D2 | The skill helper copies a repository skill into Kiro's project folder when Kiro is configured, and counts Kiro's personal folder as a place that can shadow a skill | Kiro reads its own folder | decision record 20261204-1441-kiro-without-agent-profiles |
-| P1 | The helper's check reports a Kiro copy that is missing or differs from the shared copy | The validator does not look at Kiro's folder, and changing the validator is not part of this work | proposed |
-| P2 | The repository's sync command passes the package runner its own name for Kiro and refreshes Kiro's folder only when Kiro is configured | The command must work if this repository ever adds Kiro | proposed |
-| P3 | After a failed check, setup's note lists the ignored paths as ones to commit after the ignore rule is removed, and speaks of a skill folder only when an ignored path is one | The owner needs the whole list, with the real cause | proposed |
-| P4 | Setup commits a change to a tracked file even when an ignore rule matches it. When staging fails, it leaves nothing of its own staged | Git still tracks the file, and a half-staged index looks like the owner's own work on the next run | proposed |
-| P5 | The stop list of the combined spec and implement skill names every stop that the implement skill has | A list that says "only" must be complete | proposed |
-| P6 | A direct review that finds uncommitted work in the work item's worktree commits nothing, whatever the saved finish value, and says so | A finish mode chosen in words for one run is not saved anywhere, and a commit could take that work with it | proposed |
-| P7 | A failing direct review says that it writes no task and that the implement skill reviews again and writes it. When another checkout already holds the work branch, the review works there | Both cases were left unanswered | proposed |
-| P8 | The setup commit asks Git about its paths in batches | Asking once per path nearly doubled the time of a setup run | proposed |
-| P9 | loom-implement stops before closing when the worktree holds uncommitted changes beyond the review record, and a passing direct review of such work asks for it to be committed first | Otherwise a merge could leave out work that the review read | proposed |
+| P1 | The helper's check reports a Kiro copy that is missing or differs from the shared copy | The validator does not look at Kiro's folder, and changing the validator is not part of this work | reviewed by the user, 2026-12-05 |
+| P2 | The repository's sync command passes the package runner its own name for Kiro and refreshes Kiro's folder only when Kiro is configured | The command must work if this repository ever adds Kiro | reviewed by the user, 2026-12-05 |
+| P3 | After a failed check, setup's note lists the ignored paths as ones to commit after the ignore rule is removed, and speaks of a skill folder only when an ignored path is one | The owner needs the whole list, with the real cause | reviewed by the user, 2026-12-05 |
+| P4 | Setup commits a change to a tracked file even when an ignore rule matches it. When staging fails, it leaves nothing of its own staged | Git still tracks the file, and a half-staged index looks like the owner's own work on the next run | reviewed by the user, 2026-12-05 |
+| P5 | The stop list of the combined spec and implement skill names every stop that the implement skill has | A list that says "only" must be complete | reviewed by the user, 2026-12-05 |
+| P6 | A direct review that finds uncommitted work in the work item's worktree commits nothing, whatever the saved finish value, and says so | A finish mode chosen in words for one run is not saved anywhere, and a commit could take that work with it | reviewed by the user, 2026-12-05 |
+| P7 | A failing direct review says that it writes no task and that the implement skill reviews again and writes it. When another checkout already holds the work branch, the review works there | Both cases were left unanswered | reviewed by the user, 2026-12-05 |
+| P8 | The setup commit asks Git about its paths in batches | Asking once per path nearly doubled the time of a setup run | reviewed by the user, 2026-12-05 |
+| P9 | loom-implement stops before closing when the worktree holds uncommitted changes beyond the review record, and a passing direct review of such work asks for it to be committed first | Otherwise a merge could leave out work that the review read | reviewed by the user, 2026-12-05 |
 
 Withdrawn: leaving the files with uncommitted edits out of the setup commit; making setup commit nothing in that case.
 

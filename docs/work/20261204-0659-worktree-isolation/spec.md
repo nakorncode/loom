@@ -27,9 +27,9 @@ first is still running.
 | D7 | The merge removes the worktree before it deletes the work branch | Git refuses to delete a branch a worktree still holds | scratch test in this session |
 | D8 | The lock is created exclusively and records the work item id and the time; the run that created it removes it; a lock left behind stops the merge and names the file for the owner to remove | A crash must not block merges silently, and must not be removed without a person | interview, proposed default for the stale-lock rule |
 | D9 | The ignore file lists the worktree folder and the lock, so neither appears in status | Keeps the owner's status clean | consequence of D4, proposed |
-| D10 | The overlap check reads owned paths of active work items on the default branch and on each unmerged work branch | Another run's tasks are visible only on its own branch | proposed |
-| D11 | A queued run stops and names the blocking work item; the owner starts it again later | Loom has no scheduler, and the owner orders the runs | proposed |
-| D12 | This work item runs in the main checkout, because the worktree rules do not exist until it is merged | The rules cannot apply to the run that adds them | proposed |
+| D10 | The overlap check reads owned paths of active work items on the default branch and on each unmerged work branch | Another run's tasks are visible only on its own branch | reviewed by the user, 2026-12-05 |
+| D11 | A queued run stops and names the blocking work item; the owner starts it again later | Loom has no scheduler, and the owner orders the runs | reviewed by the user, 2026-12-05 |
+| D12 | This work item runs in the main checkout, because the worktree rules do not exist until it is merged | The rules cannot apply to the run that adds them | reviewed by the user, 2026-12-05 |
 | D13 | The installed loom-implement copies are refreshed in the source task, and the separate sync task is dropped | The source change and its sync must land together, as the repository requires after any source change | the owner's answer A in this run, after the sync check failed |
 
 Withdrawn: a worktree in a sibling folder outside the repository (interview Q18, option A, recommended
