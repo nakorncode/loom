@@ -401,7 +401,7 @@ test('setup names what each harness received and where its advice is', async (t)
 
 const WORKFLOW = '.github/workflows/loom.yml';
 const HOOK_PATH = '.loom/hooks/pre-commit';
-const config =(dir) => JSON.parse(read(dir, '.loom/config.json'));
+const config = (dir) => JSON.parse(read(dir, '.loom/config.json'));
 
 test('the ignore file gets the worktree and lock lines once, and keeps the lines it has', async (t) => {
   const dir = setup(t, { '.gitignore': 'node_modules/\n.loom/worktrees/\n' });
