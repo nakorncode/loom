@@ -15,6 +15,10 @@ acceptance list and the delivery order.
 - Skill sources are in `skills/`; never edit the copies. After changing a source, run
   `node scripts/sync-skills.mjs`.
 - Adapted material keeps its attribution line: `Adapted from mattpocock/skills (MIT).`
+- Check a change with `node scripts/check.mjs`, which runs the validator and only the tests that cover
+  the uncommitted files; before a merge, run `node scripts/check.mjs main`. A task's `verify` field
+  names its test files, which `node scripts/check.mjs --list <path>...` prints. CI runs the full suite
+  on every push to `main`.
 
 <!-- loom:start v:3 -->
 ## Working with loom
