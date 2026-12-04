@@ -9,14 +9,14 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const skills = join(root, 'skills');
 const NAMES = [
-  'loom-equip', 'loom-handoff', 'loom-implement', 'loom-init', 'loom-interview', 'loom-research', 'loom-roadmap',
-  'loom-spec', 'loom-spec-and-implement',
+  'loom-autopilot', 'loom-equip', 'loom-handoff', 'loom-implement', 'loom-init', 'loom-interview', 'loom-research',
+  'loom-review-proposed', 'loom-roadmap', 'loom-spec', 'loom-spec-and-implement',
 ];
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
 
-test('the pack holds exactly the nine skills', () => {
+test('the pack holds exactly the eleven skills', () => {
   assert.deepEqual(readdirSync(skills).sort(), NAMES);
 });
 

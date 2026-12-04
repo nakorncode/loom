@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const CLI = 'skills@1.10.0';
 const SKILLS = [
   'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
-  'loom-research', 'loom-handoff', 'loom-equip',
+  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed',
 ];
 const HARNESSES = ['claude-code', 'codex', 'opencode'];
 const PROFILES = ['loom-implementer', 'loom-reviewer'];

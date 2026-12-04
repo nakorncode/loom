@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const init = join(root, 'skills/loom-init/scripts/init.mjs');
 const SKILLS = [
   'loom-roadmap', 'loom-interview', 'loom-spec', 'loom-implement', 'loom-spec-and-implement',
-  'loom-research', 'loom-handoff', 'loom-equip',
+  'loom-research', 'loom-handoff', 'loom-equip', 'loom-autopilot', 'loom-review-proposed',
 ];
 
 function folder(t, prefix) {

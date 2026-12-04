@@ -32,6 +32,8 @@ English.
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
+| run named roadmap rows unattended, deciding open questions as proposed | `loom-autopilot` |
+| review the proposed decisions an autopilot run left | `loom-review-proposed` |
 
 - Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`),
   `docs/decisions/`, `docs/research/`, `docs/handoff/`, `docs/ROADMAP.md`, `GLOSSARY.md`. `<id>` is
