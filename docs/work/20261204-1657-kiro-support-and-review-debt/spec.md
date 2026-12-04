@@ -1,6 +1,6 @@
 ---
 id: 20261204-1657-kiro-support-and-review-debt
-status: active
+status: done
 created: 2026-12-04T16:57:48+07:00
 kind: fix
 ---
@@ -37,26 +37,26 @@ Withdrawn: leaving the files with uncommitted edits out of the setup commit; mak
 
 ## Acceptance
 
-- [ ] With Kiro configured, the skill helper's sync copies a repository skill into Kiro's project folder.
+- [x] With Kiro configured, the skill helper's sync copies a repository skill into Kiro's project folder.
       Check: `node --test tests/equip.test.mjs`
-- [ ] With Kiro configured, the helper's check reports a missing Kiro copy and a differing one, and its personal
+- [x] With Kiro configured, the helper's check reports a missing Kiro copy and a differing one, and its personal
       folders include Kiro's. Check: `node --test tests/equip.test.mjs`
-- [ ] The equip skill names Kiro's folder wherever it speaks of the copies of a repository skill. Check: reading it
-- [ ] With Kiro configured, the repository's sync command installs into Kiro's folder under the runner's name for it.
+- [x] The equip skill names Kiro's folder wherever it speaks of the copies of a repository skill. Check: reading it
+- [x] With Kiro configured, the repository's sync command installs into Kiro's folder under the runner's name for it.
       Check: `node --test tests/sync.test.mjs`
-- [ ] After a failed check, setup's note lists the ignored paths apart and mentions a skill folder only when one is
+- [x] After a failed check, setup's note lists the ignored paths apart and mentions a skill folder only when one is
       ignored. Check: `node --test tests/init.test.mjs`
-- [ ] A changed tracked file that an ignore rule matches goes into the setup commit, and a staging failure leaves
+- [x] A changed tracked file that an ignore rule matches goes into the setup commit, and a staging failure leaves
       nothing that setup staged. Check: `node --test tests/init.test.mjs`
-- [ ] A first setup run with three harnesses makes at most 130 git calls. Check: `node --test tests/init.test.mjs`
-- [ ] The stop list of the combined skill names a stale merge lock and a worktree that is not clean at removal.
+- [x] A first setup run with three harnesses makes at most 130 git calls. Check: `node --test tests/init.test.mjs`
+- [x] The stop list of the combined skill names a stale merge lock and a worktree that is not clean at removal.
       Check: reading it
-- [ ] The review skill says that a direct run commits nothing when the worktree holds uncommitted work. Check: reading it
-- [ ] Neither skill lets a finish mode that commits close an item over uncommitted work beyond the review record.
+- [x] The review skill says that a direct run commits nothing when the worktree holds uncommitted work. Check: reading it
+- [x] Neither skill lets a finish mode that commits close an item over uncommitted work beyond the review record.
       Check: reading both
-- [ ] The review skill says what follows a failing direct review, and where it works when the work branch is checked
+- [x] The review skill says what follows a failing direct review, and where it works when the work branch is checked
       out elsewhere. Check: reading it
-- [ ] The installed copies match their sources, the validator passes, and the full suite passes.
+- [x] The installed copies match their sources, the validator passes, and the full suite passes.
       Check: `node scripts/sync-skills.mjs && node .loom/validate.mjs check && node --test tests/*.test.mjs`
 
 ## Out of scope
