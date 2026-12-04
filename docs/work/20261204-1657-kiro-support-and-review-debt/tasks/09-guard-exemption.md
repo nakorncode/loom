@@ -35,5 +35,3 @@ loom: documents ok
 ℹ duration_ms 6389.5853
 exit 0
 ```
-
-Findings F6 and F7 of the review.
