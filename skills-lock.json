@@ -19,7 +19,7 @@
       "sourceType": "local"
     },
     "loom-implement": {
-      "computedHash": "20bde26bde73fa5abb7859bd3190d48c1fe78ad86d0a07f83d3d22a5ae0f1039",
+      "computedHash": "303f08201d784138d36cbc6a53a3175922e5ab9b780ff68cec821c754f5ed6b5",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -61,7 +61,7 @@
       "sourceType": "local"
     },
     "loom-spec-and-implement": {
-      "computedHash": "578a09e5a7314ddd5cd42971da6b9aef1a2e4c6f20b6b6977fc4b153bf5fbfd5",
+      "computedHash": "0b8355f1d2f9fb0b80961aed546b78379c31300371a14e0b187a71289dfe2077",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

@@ -22,8 +22,12 @@ verdict: changes-required
 | F3 | The setup script ignores the exit status of the Git calls that list and check its paths | minor | fix task 07 |
 | F4 | A new ignored file that setup writes into a partly tracked skill folder is left out of the commit without a note | minor | accepted debt |
 | F5 | The skill helper compares copies as UTF-8 text, so two different binary files can compare equal | minor | fix task 07 |
+| F6 | The closing guard names no exception, so it stops every passing do-nothing run | blocking | fix task 09 |
+| F7 | The stop lists of loom-implement and loom-spec-and-implement omit the closing guard | minor | fix task 09 |
+| F8 | A skill folder that is a symbolic link would probably stop setup at the ignore check instead of at staging; not reproduced | minor | accepted debt |
 
 ## Accepted debt
 
 - F4: reaching it needs a skill folder that is both ignored and partly tracked, and Git keeps the file out as the rule
   asks.
+- F8: staging a path beyond a symbolic link already fails in Git, so setup could not commit such a layout before.

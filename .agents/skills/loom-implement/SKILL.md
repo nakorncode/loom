@@ -44,7 +44,8 @@ Work on the branch `loom/<id>` in a git worktree of its own:
 Stop to ask the user only for: an undecided question (new evidence against a settled decision makes
 it one), a blocked task, a claimed task that may be your own,
 a change outside a task's `owns` (including another uncommitted change a
-task needs), a path in a task's `owns` that already holds uncommitted changes you did not make, a merge
+task needs), a path in a task's `owns` that already holds uncommitted changes you did not make,
+uncommitted changes at closing beyond the review record, outside a `do-nothing` run (step 4), a merge
 that is not safe (step 5), a conflict beyond the rule of `commit-branch-merge` (step 5), a finish value
 that is not one of the four (step 5), an overlap with another active work item (naming it), a stale lock
 file that a merge finds (naming it), a worktree that is not clean when it must be removed, and before
@@ -102,12 +103,12 @@ of its fixes, writes the review file `review.md` of this work item with the fiel
 leaves the review file and the spec ticks uncommitted for you. When `docs/ROADMAP.md` exists, run
 `node .loom/validate.mjs roadmap` first. Then act on the verdict:
 
-- `pass`: first run `git status --porcelain --untracked-files=all` in the worktree folder. When it lists a
-  change beyond the review record, which is the review file, the spec and the roadmap, stop and ask before
-  committing or merging anything, and name those paths: closing now would leave out work that the review
-  read. Then set the spec `status: done`, refresh the roadmap when there is one, run the validator, and
-  commit the review file, the spec and the roadmap as one commit. This is the commit that records the
-  passing verdict. Go to step 5.
+- `pass`: Except in a `do-nothing` run, first run `git status --porcelain --untracked-files=all` in the
+  worktree folder. When it lists a change beyond the review record, which is the review file, the spec and
+  the roadmap, stop and ask before committing or merging anything, and name those paths: closing now would
+  leave out work that the review read. Then, in every run, set the spec `status: done`, refresh the roadmap
+  when there is one and run the validator. Commit the review file, the spec and the roadmap as one commit;
+  this is the commit that records the passing verdict. Go to step 5.
 - A blocking finding remains after loom-review's fix rounds: write it as a new task file in the same
   shape as the others, with the next number, and name that task as the finding's resolution in the review
   file, which records `changes-required`. Commit the review file, the spec ticks and the task file as

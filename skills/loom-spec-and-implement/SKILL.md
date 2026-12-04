@@ -29,6 +29,7 @@ Stop to ask the user only for:
 - a blocked task, or a claimed task that may be your own,
 - a change outside a task's owned paths,
 - a path a task owns that already holds uncommitted changes you did not make,
+- uncommitted changes at closing beyond the review record, outside a `do-nothing` run,
 - a merge that is not safe, or a conflict beyond the rule of `commit-branch-merge`, where the repository
   finishes by merging,
 - a finish value that is not one of the four, or an overlap with another active work item,
