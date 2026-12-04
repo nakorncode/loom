@@ -1,6 +1,6 @@
 ---
 id: 20261203-2047-roadmap-autopilot
-status: active
+status: done
 created: 2026-12-04T06:56:55+07:00
 kind: feature
 ---
