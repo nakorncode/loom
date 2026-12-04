@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: done
 blocked_by: [02]
 owns: [skills/loom-implement/SKILL.md]
 verify: node -e "const s=require('fs').readFileSync('skills/loom-implement/SKILL.md','utf8');for(const w of ['do-nothing','commit-branch-merge-push','commit-branch-merge','loom-review','loom-init','Being asked to work it is the approval','ask whether to resume it','on every exit after step a','before the failure is reported','git merge --ff-only'])if(!s.includes(w))process.exit(1)"
@@ -15,30 +15,30 @@ and its review step runs loom-review. Each mode's behaviour is stated where the 
 
 ## Acceptance
 
-- [ ] The finish step names the four values and what each does, in the order do-nothing, commit-branch,
+- [x] The finish step names the four values and what each does, in the order do-nothing, commit-branch,
       commit-branch-merge and commit-branch-merge-push.
-- [ ] A missing file or key means commit-branch. A value that is none of the four, including the retired
+- [x] A missing file or key means commit-branch. A value that is none of the four, including the retired
       `branch` and `merge`, stops the run and asks. The message names loom-init as the way to convert the value.
-- [ ] commit-branch keeps its present behaviour: without a remote it stops at the commit; with a remote it asks
+- [x] commit-branch keeps its present behaviour: without a remote it stops at the commit; with a remote it asks
       before pushing or opening a pull request. It removes the worktree with a plain removal and keeps the branch.
-- [ ] do-nothing leaves the finished code, the review file and the review fixes uncommitted in the worktree.
+- [x] do-nothing leaves the finished code, the review file and the review fixes uncommitted in the worktree.
       It merges, deletes and pushes nothing. Its report names the worktree folder and the uncommitted paths,
       and it states that this is the exception to one commit per task.
-- [ ] commit-branch-merge runs the merge steps of the present merge mode, with the lock. When the default branch
+- [x] commit-branch-merge runs the merge steps of the present merge mode, with the lock. When the default branch
       has moved, the work branch is rebased onto it inside its worktree; only non-overlapping text conflicts are
       resolved; the validator and each task's verify command run again. Any other conflict, or a failed check,
       stops the run and asks. A merge commit is never made, and the review is not run again.
-- [ ] The stops of the merge rules stay, except the moved-base stop, which the rebase rule replaces for this mode
+- [x] The stops of the merge rules stay, except the moved-base stop, which the rebase rule replaces for this mode
       only: a failed fetch, a default branch behind its remote, a commit after the passing verdict, a commit the
       work item did not make, and a stale lock.
-- [ ] commit-branch-merge-push is the same as commit-branch-merge, then pushes the default branch without asking.
+- [x] commit-branch-merge-push is the same as commit-branch-merge, then pushes the default branch without asking.
       It stops with the reason when there is no remote, a check fails or a conflict remains.
-- [ ] Step 4 runs loom-review in a sub-agent: the loom-reviewer profile when present, as the Agents section says.
+- [x] Step 4 runs loom-review in a sub-agent: the loom-reviewer profile when present, as the Agents section says.
       loom-review writes the review file. A passing verdict continues to step 5. A blocking finding that remains
       after loom-review's fix rounds becomes a task file, and the run returns to step 2 as before.
-- [ ] The Agents section and its optional profile wording stay.
-- [ ] Every phrase the verify command checks remains in the skill, and the new phrases are present.
-- [ ] The installed copies are not refreshed in this task. Task 07 does that.
+- [x] The Agents section and its optional profile wording stay.
+- [x] Every phrase the verify command checks remains in the skill, and the new phrases are present.
+- [x] The installed copies are not refreshed in this task. Task 07 does that.
 
 ## Notes
 
@@ -57,4 +57,9 @@ wording each mode must keep.
   still holds, because the task files keep their evidence text.
 
 ## Evidence
+
+```
+$ node -e "const s=require('fs').readFileSync('skills/loom-implement/SKILL.md','utf8');for(const w of ['do-nothing','commit-branch-merge-push','commit-branch-merge','loom-review','loom-init','Being asked to work it is the approval','ask whether to resume it','on every exit after step a','before the failure is reported','git merge --ff-only'])if(!s.includes(w))process.exit(1)"
+exit 0
+```
 
