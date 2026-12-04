@@ -31,6 +31,7 @@ leave a case unanswered.
 | P6 | A direct review that finds uncommitted work in the work item's worktree commits nothing, whatever the saved finish value, and says so | A finish mode chosen in words for one run is not saved anywhere, and a commit could take that work with it | proposed |
 | P7 | A failing direct review says that it writes no task and that the implement skill reviews again and writes it. When another checkout already holds the work branch, the review works there | Both cases were left unanswered | proposed |
 | P8 | The setup commit asks Git about its paths in batches | Asking once per path nearly doubled the time of a setup run | proposed |
+| P9 | loom-implement stops before closing when the worktree holds uncommitted changes beyond the review record, and a passing direct review of such work asks for it to be committed first | Otherwise a merge could leave out work that the review read | proposed |
 
 Withdrawn: leaving the files with uncommitted edits out of the setup commit; making setup commit nothing in that case.
 
@@ -51,6 +52,8 @@ Withdrawn: leaving the files with uncommitted edits out of the setup commit; mak
 - [ ] The stop list of the combined skill names a stale merge lock and a worktree that is not clean at removal.
       Check: reading it
 - [ ] The review skill says that a direct run commits nothing when the worktree holds uncommitted work. Check: reading it
+- [ ] Neither skill lets a finish mode that commits close an item over uncommitted work beyond the review record.
+      Check: reading both
 - [ ] The review skill says what follows a failing direct review, and where it works when the work branch is checked
       out elsewhere. Check: reading it
 - [ ] The installed copies match their sources, the validator passes, and the full suite passes.
