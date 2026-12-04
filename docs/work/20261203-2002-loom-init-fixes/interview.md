@@ -78,7 +78,7 @@ say what happens: `merge` commits and merges into the default branch when the re
 needs a conversion for every earlier `.loom/config.json`. Choose whether to A or B.
 
 - **A:** Keep `branch` and `merge` as saved values; change only the question labels to
-  "commit & merge ทันทีเมื่องานเสร็จ" and "สร้าง branch ใหม่อย่างเดียว".
+  two Thai labels meaning "commit and merge as soon as the work is done" and "only create a new branch".
   - Purpose: clearer question, no migration.
   - Pros: loom-implement and existing configs stay as they are.
   - Cons / risk: the saved value names still mean less than their labels.
