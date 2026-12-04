@@ -18,7 +18,7 @@ them. The overrides are listed in section 3.
 ## 0. Start
 
 Before the run starts, tell the user to type this goal, so that the goal judge has a condition to read:
-`/goal every named row is done or blocked, or a hard stop is reached, and the status line shows it`.
+`/goal every named row is done or blocked, or the status line shows a stop`.
 The goal judge reads the conversation, not the repository, so every turn prints the status line of
 section 7.
 
@@ -100,16 +100,16 @@ commit is not listed in its own `Commits:` line.
 
 After every step, print exactly one line in this shape:
 
-`autopilot: done <ids> | blocked <ids or none> | next <id>`
+`autopilot: done <ids> | blocked <ids or none> | next <id or none> | stop <reason or none>`
 
 `done` lists the named rows whose roadmap Status is `done`. `blocked` lists the rows stopped by a blocked
-task, or `none`. `next` names the next row, or `none` when the run has no row left. The goal judge reads
-this line, so it is printed on every turn, including the turn of a stop.
+task, or `none`. `stop` names the hard stop or other stop that ended the run, with the row it stopped on,
+or `none`. When `stop` is not `none`, `next` is `none`, because the run does not go on. Otherwise `next`
+names the next row, or `none` when the run has no row left. The goal judge reads this line, so it is
+printed on every turn, including the turn of a stop.
 
 The run's state lives in the work item files and in `docs/ROADMAP.md`. Auto-compaction is accepted:
 after it, read the roadmap and the item folders again before the next step, then print the status line.
-Every status line also restates the three rules that the run keeps: one item at a time, merge only under
-the loom-implement merge rules, and no push and no pull request.
 
 ## 8. Stops
 
@@ -145,7 +145,7 @@ on the user's yes.
 ## Next step
 
 End with one recommended command and at most two alternatives, each on its own line in a code block and
-written for Claude Code. Recommend `/loom-review-proposed` first when any `proposed` row needs review,
+written for the harness in use. Recommend `/loom-review-proposed` first when any `proposed` row needs review,
 which is the usual case after a run. Start none of them yourself.
 
 ```

@@ -73,9 +73,9 @@ End with one recommended command and at most two alternatives, each on its own l
 and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
 Add the work item id when there is one. Start none of them yourself.
 
-Recommend the first command, the alternative second:
+Recommend the first line when this turn wrote a follow-up task file, and the second line otherwise:
 
 ```
 /loom-implement <id>
-/loom-review-proposed
+/loom-roadmap
 ```
