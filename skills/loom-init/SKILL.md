@@ -130,9 +130,9 @@ file for it. The message says:
 
 ## Next step
 
-End with one recommended command and one alternative, each on its own line in a code block and written
+End with one recommended command and at most two alternatives, each on its own line in a code block and written
 for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode. For Kiro, name
-the skill as its skill loading expects, as the Kiro advice file describes. Start neither yourself.
+the skill as its skill loading expects, as the Kiro advice file describes. Start none of them yourself.
 
 Recommended, for the first piece of work (shown for Claude Code):
 
