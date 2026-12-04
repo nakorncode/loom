@@ -30,6 +30,7 @@ first is still running.
 | D10 | The overlap check reads owned paths of active work items on the default branch and on each unmerged work branch | Another run's tasks are visible only on its own branch | proposed |
 | D11 | A queued run stops and names the blocking work item; the owner starts it again later | Loom has no scheduler, and the owner orders the runs | proposed |
 | D12 | This work item runs in the main checkout, because the worktree rules do not exist until it is merged | The rules cannot apply to the run that adds them | proposed |
+| D13 | The installed loom-implement copies are refreshed in the source task, and the separate sync task is dropped | The source change and its sync must land together, as the repository requires after any source change | the owner's answer A in this run, after the sync check failed |
 
 Withdrawn: a worktree in a sibling folder outside the repository (interview Q18, option A, recommended
 but not chosen by the owner).

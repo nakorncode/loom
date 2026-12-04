@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: dropped
 blocked_by: [02]
 owns: [.agents/skills/loom-implement, .claude/skills/loom-implement, skills-lock.json]
 verify: node scripts/sync-skills.mjs && node .loom/validate.mjs check
