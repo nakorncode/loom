@@ -1,6 +1,6 @@
 ---
 id: 20261204-0659-worktree-isolation
-status: active
+status: done
 created: 2026-12-04T14:22:56+07:00
 kind: feature
 ---
