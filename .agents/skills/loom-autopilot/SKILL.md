@@ -37,8 +37,8 @@ recommend an order, with the reason for it, then wait for the answer.
    row ends the start: name the refused rows and ask the user which rows to run.
 3. Run `git status`. Record the paths that already hold uncommitted changes. These are the user's
    changes; section 8 covers them.
-4. The finish value must be `merge`. When `.loom/config.json` says otherwise, stop and ask the user.
-   Never change that file, and never run a row under another finish value.
+4. The finish value must be `commit-branch-merge`. When `.loom/config.json` holds any other value, stop
+   and ask the user. Never change that file, and never run a row under another finish value.
 
 ## 3. Per item
 
@@ -55,14 +55,17 @@ Do these for each named row, one row at a time, in the given order.
      whose Source starts with `proposed`, with the reason in the Why column. The spec never gets an
      `undecided:` line, because `loom-implement` stops on that line.
    - Every other choice is also a decision row with Source starting with `proposed`.
-   - The finish value is `merge`, as checked in section 2.
+   - The finish value is `commit-branch-merge`, as checked in section 2. Autopilot runs only that mode,
+     so it does not use the rebase rule that the mode has for a moved default branch.
 4. Set the row's Work in `docs/ROADMAP.md` to the work item id, and run `node .loom/validate.mjs roadmap`.
 5. Follow `../loom-implement/SKILL.md`: its section 1 to open the item, section 2 to pick tasks, section 3
    to work each task, section 4 to review, and section 5 to merge, with the overrides above. Use
    `loom-implementer` for step 3 and `loom-reviewer` for step 4, as section 4 says.
 6. Write `questions.md` in the item folder, as section 6 describes, before the item is committed.
 7. Merge the item, under the merge rules of `../loom-implement/SKILL.md` section 5, before the next row
-   starts. A fast-forward merge only. A merge that is not safe is a hard stop (section 8).
+   starts. A fast-forward merge only. A conflict, or a default branch that has moved since the review
+   base, is a hard stop (section 8): the run does not rebase, does not resolve the conflict, and does not
+   merge again. A merge that is not safe for any other reason is also a hard stop.
 
 ## 4. Subagents
 
@@ -116,7 +119,8 @@ after it, read the roadmap and the item folders again before the next step, then
 Hard stops end the run. Report the state and do not start the next row:
 
 - any push, pull request or remote creation. The run never does these, with or without a remote;
-- a merge that is not safe under the merge rules of `../loom-implement/SKILL.md` section 5.
+- a merge that is not safe under the merge rules of `../loom-implement/SKILL.md` section 5, including any
+  conflict and any moved default branch.
 
 Other stops also end the run, with a report:
 

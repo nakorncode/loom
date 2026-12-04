@@ -14,7 +14,7 @@ so the user approves its content first. Chat in the user's language. Every run e
 next step below, including when the user declines or nothing changes.
 
 Commands use the `skills` CLI as `npx --yes skills@1.10.0`. `equip.mjs` is `scripts/equip.mjs` beside
-this file. Agent flags: `-a codex` always, plus `-a claude-code` and `-a opencode` as configured.
+this file. Agent flags: `-a codex` always, plus `-a claude-code`, `-a opencode` and `-a kiro-cli` as configured.
 
 ## find
 

@@ -6,7 +6,6 @@
   ],
   "ci": "github",
   "hook": true,
-  "profiles": false,
   "model": "none",
-  "finish": "merge"
+  "finish": "commit-branch-merge"
 }
