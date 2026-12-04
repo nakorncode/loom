@@ -359,10 +359,30 @@ function reportShadows() {
   }
 }
 
-/** True when Git ignores a path that exists; a removed path is never ignored, so its removal is still staged. */
+/** True when Git ignores a path that exists and no tracked file lies under it; a removed path is never ignored, so its removal is still staged. */
 function ignored(path) {
   if (!existsSync(path)) return false;
+  // A tracked file stays under Git's control even when an ignore rule matches its folder.
+  if (git('ls-files', '--', path)) return false;
   return spawnSync('git', ['check-ignore', '-q', '--', path], { encoding: 'utf8' }).status === 0;
+}
+
+/** Stage one path setup wrote: its tracked changes, then the untracked files that Git does not ignore. */
+function stagePath(path) {
+  if (git('ls-files', '--', path)) {
+    const step = spawnSync('git', ['add', '-u', '--', path], { encoding: 'utf8' });
+    if (step.status !== 0) return step;
+  }
+  const others = git('ls-files', '-z', '--others', '--exclude-standard', '--', path).split('\0').filter(Boolean);
+  return others.length ? spawnSync('git', ['add', '--', ...others], { encoding: 'utf8' }) : { status: 0, stderr: '' };
+}
+
+/** Take back the paths setup staged; setup stages only when nothing was staged before, so the owner's work is untouched. */
+function unstage(paths) {
+  if (!paths.length) return;
+  const born = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { encoding: 'utf8' }).status === 0;
+  if (born) spawnSync('git', ['reset', '-q', '--', ...paths], { encoding: 'utf8' });
+  else spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', ...paths], { encoding: 'utf8' });
 }
 
 /** Commit exactly the paths setup wrote that Git does not ignore. Changes staged before setup began are left for the owner. */
@@ -379,21 +399,32 @@ function commitSetup(stagedBefore, bit) {
     notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${stage.join(' ')}${mark}`);
     return;
   }
+  const staged = [];
   for (const path of stage) {
     const step = existsSync(path)
-      ? spawnSync('git', ['add', '-A', '--', path], { encoding: 'utf8' })
+      ? stagePath(path)
       : spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', path], { encoding: 'utf8' });
-    if (step.status !== 0) fail(`could not stage ${path}\n${step.stderr}`);
+    if (step.status !== 0) {
+      unstage([...staged, path]);
+      fail(`could not stage ${path}\n${step.stderr}`);
+    }
+    staged.push(path);
   }
   if (bit && stage.includes(HOOK_PATH)) {
     const step = spawnSync('git', ['add', '--chmod=+x', '--', HOOK_PATH], { encoding: 'utf8' });
-    if (step.status !== 0) fail(`could not mark ${HOOK_PATH} executable\n${step.stderr}`);
+    if (step.status !== 0) {
+      unstage(stage);
+      fail(`could not mark ${HOOK_PATH} executable\n${step.stderr}`);
+    }
   } else if (bit) {
     notes.push(`${HOOK_PATH} is not in the setup commit; mark it executable with: ${CHMOD_COMMAND}`);
   }
   if (spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8' }).status === 0) return;
   const commit = spawnSync('git', ['commit', '-q', '-m', COMMIT_MESSAGE], { encoding: 'utf8' });
-  if (commit.status !== 0) fail(`commit failed; the setup paths are staged\n${commit.stdout}${commit.stderr}`);
+  if (commit.status !== 0) {
+    unstage(stage);
+    fail(`commit failed; setup unstaged its paths\n${commit.stdout}${commit.stderr}`);
+  }
   console.log(`committed: ${COMMIT_MESSAGE}`);
 }
 
@@ -423,10 +454,13 @@ else if (written.size) {
   // A rerun after the fix rewrites little, so the owner needs the whole list now.
   const left = [...written].filter((path) => ignored(path)).sort();
   const rest = [...written].filter((path) => !left.includes(path)).sort();
+  // The check reads only the skill folders it can see, so an ignored skill folder needs its rule removed first.
+  const skill = left.some((path) => /^\.(agents|claude)\/skills(\/|$)/.test(path));
   notes.push('the validator check failed, so setup committed nothing'
     + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : '')
     + (rest.length ? `. After fixing the problems below, commit these paths by hand: ${rest.join(' ')}` : '')
-    + (left.length ? `. Git ignores ${left.join(' ')}; the check cannot see an ignored skill folder, so remove such a rule` : ''));
+    + (left.length ? `. Git ignores ${left.join(' ')}; commit them after the ignore rule is removed` : '')
+    + (left.length && skill ? '. The check cannot see an ignored skill folder, so remove such a rule' : ''));
 }
 for (const note of notes) console.log(`note: ${note}`);
 console.log(changed ? `loom-init: ${changed} change(s)` : 'loom-init: nothing to change');

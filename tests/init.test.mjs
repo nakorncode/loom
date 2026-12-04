@@ -1,7 +1,7 @@
 import { describe, test as nodeTest } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile, execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -319,7 +319,7 @@ test('an ignored skill folder fails the check, and the note names it and the pat
   const out = await run(dir, ...ALL);
   assert.equal(out.status, 1, out.stdout + out.stderr);
   assert.match(out.stdout,
-    /note: the validator check failed.*commit these paths by hand: .*AGENTS\.md.*Git ignores .*\.claude\/skills\/loom-spec.*remove such a rule/);
+    /note: the validator check failed.*commit these paths by hand: .*AGENTS\.md.*Git ignores .*\.claude\/skills\/loom-spec.*; commit them after the ignore rule is removed\. The check cannot see an ignored skill folder, so remove such a rule/);
   assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
 });
 
@@ -769,6 +769,60 @@ test('setup keeps an existing pack skill that is not in the lock file', async (t
   assert.equal(read(dir, '.agents/skills/loom-spec/SKILL.md'), mine);
   assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), mine);
   assert.match(out.stdout, /loom-spec is present but not in skills-lock\.json; kept/);
+});
+
+test('a tracked file inside an ignored folder is committed by the setup commit, and nothing stays staged', async (t) => {
+  const dir = setup(t);
+  assert.equal((await run(dir, ...ALL)).status, 0);
+  write(dir, '.gitignore', '.loom/\n');
+  commit(dir, 'ignore');
+  const out = await run(dir, '--finish', 'commit-branch-merge');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(git(dir, 'show', '--name-only', '--format=', 'HEAD'), /^\.loom\/config\.json$/m);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.equal(git(dir, 'status', '--porcelain'), '');
+  assert.equal(config(dir).finish, 'commit-branch-merge');
+});
+
+test('a tracked skill folder inside an ignored folder is committed whole by the setup commit', async (t) => {
+  const dir = setup(t);
+  assert.equal((await run(dir, ...ALL)).status, 0);
+  // The owner commits a stale Claude copy under an ignore rule (hooks off, as the owner's commit is not under test),
+  // then the copy is removed so setup restores it from .agents; the restored file differs from the committed one.
+  const restored = read(dir, '.claude/skills/loom-spec/SKILL.md');
+  write(dir, '.claude/skills/loom-spec/SKILL.md', 'stale\n');
+  write(dir, '.gitignore', '.claude/\n');
+  git(dir, 'add', '-A');
+  git(dir, '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', 'owner');
+  rmSync(join(dir, '.claude/skills/loom-spec/SKILL.md'));
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(git(dir, 'show', '--name-only', '--format=', 'HEAD'), /^\.claude\/skills\/loom-spec\/SKILL\.md$/m);
+  assert.equal(read(dir, '.claude/skills/loom-spec/SKILL.md'), restored);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.equal(git(dir, 'status', '--porcelain'), '');
+});
+
+test('a failed commit leaves nothing staged that setup staged', async (t) => {
+  // An empty repository with a failing pre-commit hook: the commit fails before any commit exists.
+  const dir = setup(t);
+  write(dir, '.git/hooks/pre-commit', '#!/bin/sh\nexit 1\n');
+  chmodSync(join(dir, '.git/hooks/pre-commit'), 0o755);
+  const out = await run(dir, ...ALL, '--hook', 'off');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stderr, /commit failed; setup unstaged its paths/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.ok(existsSync(join(dir, 'AGENTS.md')));
+});
+
+test('a failed check names an ignored path to commit after the rule is removed, without the skill sentence', async (t) => {
+  const dir = setup(t, { '.gitignore': 'GLOSSARY.md\n', '.loom/allow': '' });
+  write(dir, 'docs/research/notes.md', '# notes\n');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: the validator check failed.*Git ignores GLOSSARY\.md; commit them after the ignore rule is removed/);
+  assert.doesNotMatch(out.stdout, /skill folder/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
 });
 
 describe('setup', { concurrency: 8 }, () => {
