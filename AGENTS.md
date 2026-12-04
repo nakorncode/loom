@@ -28,6 +28,7 @@ English.
 | settle open questions | `loom-interview` |
 | write a spec and its tasks | `loom-spec` |
 | work the tasks | `loom-implement` |
+| review finished work against the standards and the spec, and fix what the spec covers | `loom-review` |
 | write the spec and do the work in one run | `loom-spec-and-implement` |
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |

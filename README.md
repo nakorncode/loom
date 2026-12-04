@@ -7,7 +7,7 @@ loom is a small spec-driven workflow for coding agents. It gives a repository fi
 documents and a full decision history, and the same skills for every contributor, whichever agent
 they use.
 
-**Status: early release.** It has been tried in Claude Code. Codex and OpenCode support follows
+**Status: early release.** It has been tried in Claude Code. Codex, OpenCode and Kiro support follows
 their documentation and has not yet been run with a model.
 
 ## Why
@@ -108,10 +108,16 @@ Each skill ends by recommending the next command to type. A run stops and asks y
 
 Setup saves the choice as `finish` in `.loom/config.json`:
 
-- `branch` (the default): the work stays on its branch for a person to merge. loom asks before
-  pushing or opening a pull request.
-- `merge`: a passing review fast-forwards the default branch and deletes the work branch without
-  asking. Nothing is pushed, and nobody checks the work before the merge.
+- `do-nothing`: the finished code stays uncommitted in the work item's worktree, so you can look at
+  it before any commit.
+- `commit-branch` (the default): the work is committed on its branch for a person to merge. loom
+  asks before pushing or opening a pull request.
+- `commit-branch-merge`: after a passing review, the work branch is fast-forwarded into the default
+  branch and deleted, without asking. Conflicts that do not overlap are resolved, then the checker and
+  each task's verify command run. Any other conflict or a failed check stops the run and asks. Nothing
+  is pushed.
+- `commit-branch-merge-push`: as `commit-branch-merge`, and then the default branch is pushed without
+  asking. The run stops with the reason when there is no remote, a check fails or a conflict remains.
 
 Saying otherwise in a run changes it for that run.
 
@@ -130,12 +136,13 @@ status column with `node .loom/validate.mjs roadmap`.
 | `loom-interview` | Interviews you until the open decisions are settled |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
 | `loom-implement` | Works one task at a time, with one commit per task |
+| `loom-review` | Reviews finished work against the standards and the spec, and fixes what the spec covers |
 | `loom-spec-and-implement` | Writes the spec and does the work in one run |
 | `loom-research` | Investigates one question against primary sources |
 | `loom-handoff` | Records a session so another one can continue it |
 | `loom-equip` | Manages the skills a repository shares with its contributors |
 
-loom targets Claude Code, Codex and OpenCode.
+loom targets Claude Code, Codex, OpenCode and Kiro.
 
 ### What is checked
 
