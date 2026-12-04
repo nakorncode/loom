@@ -825,6 +825,18 @@ test('a failed check names an ignored path to commit after the rule is removed, 
   assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
 });
 
+test('a first setup run stays within its budget of git calls', async (t) => {
+  const dir = setup(t);
+  const trace = join(folder(t, 'loom-trace-'), 'git.jsonl');
+  const env = withStandIn({ ...process.env, GIT_TRACE2_EVENT: trace });
+  const args = [init, '--source', root, '--harnesses', 'claude-code,codex,kiro'];
+  const out = await new Promise((resolve) => execFile(process.execPath, args, { cwd: dir, encoding: 'utf8', env },
+    (error, stdout, stderr) => resolve({ status: error ? error.code : 0, stdout, stderr })));
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  const calls = read(dirname(trace), 'git.jsonl').split('\n').filter((line) => line.includes('"event":"start"')).length;
+  assert.ok(calls > 0 && calls <= 130, calls + ' git calls');
+});
+
 describe('setup', { concurrency: 8 }, () => {
   for (const args of cases) nodeTest(...args);
 });

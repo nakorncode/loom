@@ -301,7 +301,7 @@ function writeHook(config) {
   // Windows cannot express the executable bit on disk, so the index records it; this step stages nothing.
   // The bit is needed for a hook setup wrote now, or one the index tracks without it; an ignored hook is never staged.
   const entry = git('ls-files', '--stage', '--', path);
-  const bit = !ignored(path) && (entry ? !entry.startsWith('100755') : written.has(path));
+  const bit = !ignoredAmong([path]).length && (entry ? !entry.startsWith('100755') : written.has(path));
   if (entry && bit && !written.has(path)) {
     written.add(path);
     changed += 1;
@@ -359,22 +359,44 @@ function reportShadows() {
   }
 }
 
-/** True when Git ignores a path that exists and no tracked file lies under it; a removed path is never ignored, so its removal is still staged. */
-function ignored(path) {
-  if (!existsSync(path)) return false;
-  // A tracked file stays under Git's control even when an ignore rule matches its folder.
-  if (git('ls-files', '--', path)) return false;
-  return spawnSync('git', ['check-ignore', '-q', '--', path], { encoding: 'utf8' }).status === 0;
+// Git is asked about all paths at once: one call per path would nearly double the time of a setup run.
+const NONE = { status: 0, stderr: '' };
+
+/** The NUL-separated names a Git command prints. */
+function names(args, input) {
+  return (spawnSync('git', args, { encoding: 'utf8', input }).stdout ?? '').split('\0').filter(Boolean);
 }
 
-/** Stage one path setup wrote: its tracked changes, then the untracked files that Git does not ignore. */
-function stagePath(path) {
-  if (git('ls-files', '--', path)) {
-    const step = spawnSync('git', ['add', '-u', '--', path], { encoding: 'utf8' });
+/** The paths among these that Git ignores. A removed path is never ignored, and neither is one that holds a tracked file. */
+function ignoredAmong(paths) {
+  const present = paths.filter((path) => existsSync(path));
+  if (!present.length) return [];
+  const matched = names(['check-ignore', '-z', '--stdin'], present.map((path) => path + '\0').join(''));
+  if (!matched.length) return [];
+  // A tracked file stays under Git's control even when an ignore rule matches its folder.
+  const tracked = names(['ls-files', '-z', '--', ...matched]);
+  return matched.filter((path) => !tracked.some((file) => file === path || file.startsWith(path + '/')));
+}
+
+/** Stage the paths setup wrote: removals, tracked changes, then the new files that Git does not ignore. */
+function stagePaths(paths) {
+  const removed = paths.filter((path) => !existsSync(path));
+  const present = paths.filter((path) => existsSync(path));
+  // A file list can be long, so git add reads it from its input.
+  const add = (files, ...flags) => spawnSync('git', ['add', ...flags, '--pathspec-from-file=-', '--pathspec-file-nul'],
+    { encoding: 'utf8', input: files.join('\0') });
+  if (removed.length) {
+    const step = spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', ...removed], { encoding: 'utf8' });
     if (step.status !== 0) return step;
   }
-  const others = git('ls-files', '-z', '--others', '--exclude-standard', '--', path).split('\0').filter(Boolean);
-  return others.length ? spawnSync('git', ['add', '--', ...others], { encoding: 'utf8' }) : { status: 0, stderr: '' };
+  if (!present.length) return NONE;
+  const tracked = names(['ls-files', '-z', '--', ...present]);
+  if (tracked.length) {
+    const step = add(tracked, '-u');
+    if (step.status !== 0) return step;
+  }
+  const fresh = names(['ls-files', '-z', '--others', '--exclude-standard', '--', ...present]);
+  return fresh.length ? add(fresh) : NONE;
 }
 
 /** Take back the paths setup staged; setup stages only when nothing was staged before, so the owner's work is untouched. */
@@ -388,7 +410,7 @@ function unstage(paths) {
 /** Commit exactly the paths setup wrote that Git does not ignore. Changes staged before setup began are left for the owner. */
 function commitSetup(stagedBefore, bit) {
   const paths = [...written].sort();
-  const left = paths.filter((path) => ignored(path));
+  const left = ignoredAmong(paths);
   const stage = paths.filter((path) => !left.includes(path));
   if (left.length) {
     notes.push(`Git ignores ${left.join(' ')}, so setup left ${left.length === 1 ? 'it' : 'them'} out of the setup commit`);
@@ -399,16 +421,10 @@ function commitSetup(stagedBefore, bit) {
     notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${stage.join(' ')}${mark}`);
     return;
   }
-  const staged = [];
-  for (const path of stage) {
-    const step = existsSync(path)
-      ? stagePath(path)
-      : spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', path], { encoding: 'utf8' });
-    if (step.status !== 0) {
-      unstage([...staged, path]);
-      fail(`could not stage ${path}\n${step.stderr}`);
-    }
-    staged.push(path);
+  const step = stagePaths(stage);
+  if (step.status !== 0) {
+    unstage(stage);
+    fail(`could not stage the setup paths\n${step.stderr}`);
   }
   if (bit && stage.includes(HOOK_PATH)) {
     const step = spawnSync('git', ['add', '--chmod=+x', '--', HOOK_PATH], { encoding: 'utf8' });
@@ -452,7 +468,7 @@ const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { enc
 if (check.status === 0) commitSetup(stagedBefore, bit);
 else if (written.size) {
   // A rerun after the fix rewrites little, so the owner needs the whole list now.
-  const left = [...written].filter((path) => ignored(path)).sort();
+  const left = ignoredAmong([...written]).sort();
   const rest = [...written].filter((path) => !left.includes(path)).sort();
   // The check reads only the skill folders it can see, so an ignored skill folder needs its rule removed first.
   const skill = left.some((path) => /^\.(agents|claude)\/skills(\/|$)/.test(path));
