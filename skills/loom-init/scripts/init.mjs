@@ -362,19 +362,33 @@ function reportShadows() {
 // Git is asked about all paths at once: one call per path would nearly double the time of a setup run.
 const NONE = { status: 0, stderr: '' };
 
-/** The NUL-separated names a Git command prints. */
-function names(args, input) {
-  return (spawnSync('git', args, { encoding: 'utf8', input }).stdout ?? '').split('\0').filter(Boolean);
+/** Runs a Git command whose output is NUL-separated names; a status outside okStatuses is a failure. */
+function names(args, input, okStatuses = [0]) {
+  const out = spawnSync('git', args, { encoding: 'utf8', input });
+  return {
+    ok: okStatuses.includes(out.status),
+    list: (out.stdout ?? '').split('\0').filter(Boolean),
+    status: out.status,
+    stderr: out.stderr || out.error?.message || '',
+  };
+}
+
+/** The names from a Git command; a failing command stops setup with Git's message. */
+function namesOrFail(args, input, okStatuses) {
+  const found = names(args, input, okStatuses);
+  if (!found.ok) fail(`git ${args[0]} failed\n${found.stderr}`);
+  return found.list;
 }
 
 /** The paths among these that Git ignores. A removed path is never ignored, and neither is one that holds a tracked file. */
 function ignoredAmong(paths) {
   const present = paths.filter((path) => existsSync(path));
   if (!present.length) return [];
-  const matched = names(['check-ignore', '-z', '--stdin'], present.map((path) => path + '\0').join(''));
+  // check-ignore exits 1 when no path is ignored; any other status is a failure.
+  const matched = namesOrFail(['check-ignore', '-z', '--stdin'], present.map((path) => path + '\0').join(''), [0, 1]);
   if (!matched.length) return [];
   // A tracked file stays under Git's control even when an ignore rule matches its folder.
-  const tracked = names(['ls-files', '-z', '--', ...matched]);
+  const tracked = namesOrFail(['ls-files', '-z', '--', ...matched], undefined, [0]);
   return matched.filter((path) => !tracked.some((file) => file === path || file.startsWith(path + '/')));
 }
 
@@ -391,20 +405,31 @@ function stagePaths(paths) {
   }
   if (!present.length) return NONE;
   const tracked = names(['ls-files', '-z', '--', ...present]);
-  if (tracked.length) {
-    const step = add(tracked, '-u');
+  if (!tracked.ok) return tracked;
+  if (tracked.list.length) {
+    const step = add(tracked.list, '-u');
     if (step.status !== 0) return step;
   }
   const fresh = names(['ls-files', '-z', '--others', '--exclude-standard', '--', ...present]);
-  return fresh.length ? add(fresh) : NONE;
+  if (!fresh.ok) return fresh;
+  return fresh.list.length ? add(fresh.list) : NONE;
 }
 
-/** Take back the paths setup staged; setup stages only when nothing was staged before, so the owner's work is untouched. */
+/** Take back the paths setup staged, and return Git's error when that failed, else null. Setup stages only when nothing was staged before, so the owner's work is untouched. */
 function unstage(paths) {
-  if (!paths.length) return;
+  if (!paths.length) return null;
   const born = spawnSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD'], { encoding: 'utf8' }).status === 0;
-  if (born) spawnSync('git', ['reset', '-q', '--', ...paths], { encoding: 'utf8' });
-  else spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', ...paths], { encoding: 'utf8' });
+  // Without a commit, -f lets Git unstage a path whose staged content differs from the file, as after a hook edits it.
+  const step = born
+    ? spawnSync('git', ['reset', '-q', '--', ...paths], { encoding: 'utf8' })
+    : spawnSync('git', ['rm', '-q', '--cached', '-f', '--ignore-unmatch', '-r', '--', ...paths], { encoding: 'utf8' });
+  return step.status === 0 ? null : step.stderr || step.error?.message || 'git did not run';
+}
+
+/** The clause a failure message gives about the paths setup staged, after it has tried to take them back. */
+function undoStaging(paths) {
+  const error = unstage(paths);
+  return error === null ? 'setup unstaged its paths' : `its paths may still be staged, Git said:\n${error}`;
 }
 
 /** Commit exactly the paths setup wrote that Git does not ignore. Changes staged before setup began are left for the owner. */
@@ -422,25 +447,16 @@ function commitSetup(stagedBefore, bit) {
     return;
   }
   const step = stagePaths(stage);
-  if (step.status !== 0) {
-    unstage(stage);
-    fail(`could not stage the setup paths\n${step.stderr}`);
-  }
+  if (step.status !== 0) fail(`could not stage the setup paths; ${undoStaging(stage)}\n${step.stderr}`);
   if (bit && stage.includes(HOOK_PATH)) {
     const step = spawnSync('git', ['add', '--chmod=+x', '--', HOOK_PATH], { encoding: 'utf8' });
-    if (step.status !== 0) {
-      unstage(stage);
-      fail(`could not mark ${HOOK_PATH} executable\n${step.stderr}`);
-    }
+    if (step.status !== 0) fail(`could not mark ${HOOK_PATH} executable; ${undoStaging(stage)}\n${step.stderr}`);
   } else if (bit) {
     notes.push(`${HOOK_PATH} is not in the setup commit; mark it executable with: ${CHMOD_COMMAND}`);
   }
   if (spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8' }).status === 0) return;
   const commit = spawnSync('git', ['commit', '-q', '-m', COMMIT_MESSAGE], { encoding: 'utf8' });
-  if (commit.status !== 0) {
-    unstage(stage);
-    fail(`commit failed; setup unstaged its paths\n${commit.stdout}${commit.stderr}`);
-  }
+  if (commit.status !== 0) fail(`commit failed; ${undoStaging(stage)}\n${commit.stdout}${commit.stderr}`);
   console.log(`committed: ${COMMIT_MESSAGE}`);
 }
 

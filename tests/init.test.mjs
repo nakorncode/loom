@@ -815,6 +815,19 @@ test('a failed commit leaves nothing staged that setup staged', async (t) => {
   assert.ok(existsSync(join(dir, 'AGENTS.md')));
 });
 
+test('an empty repository with a hook that edits a file and fails leaves nothing staged', async (t) => {
+  // The hook appends to AGENTS.md after it is staged, so Git refuses an unforced removal from the index.
+  const dir = setup(t);
+  write(dir, '.git/hooks/pre-commit', '#!/bin/sh\necho "edited by hook" >> AGENTS.md\nexit 1\n');
+  chmodSync(join(dir, '.git/hooks/pre-commit'), 0o755);
+  const out = await run(dir, ...ALL, '--hook', 'off');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stderr, /commit failed; setup unstaged its paths/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.ok(existsSync(join(dir, 'AGENTS.md')));
+  assert.ok(existsSync(join(dir, 'GLOSSARY.md')));
+});
+
 test('a failed check names an ignored path to commit after the rule is removed, without the skill sentence', async (t) => {
   const dir = setup(t, { '.gitignore': 'GLOSSARY.md\n', '.loom/allow': '' });
   write(dir, 'docs/research/notes.md', '# notes\n');

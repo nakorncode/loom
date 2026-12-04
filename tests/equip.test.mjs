@@ -149,6 +149,18 @@ test('check accepts a Kiro copy that differs only in line endings or metadata.js
   assert.match(out.stdout, /skills ok/);
 });
 
+test('check reports a Kiro copy of a binary file that differs only in bytes invalid as UTF-8', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  write(dir, '.kiro/skills/mine/SKILL.md', SKILL);
+  write(dir, '.agents/skills/mine/blob.bin', Buffer.from([0x61, 0xff]));
+  write(dir, '.kiro/skills/mine/blob.bin', Buffer.from([0x61, 0xfe]));
+  const out = run(dir, 'check');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /mine: copy for Kiro in \.kiro\/skills differs/);
+});
+
 test('check warns when a personal Kiro skill has the same name', (t) => {
   const dir = repo(t);
   const home = folder(t);

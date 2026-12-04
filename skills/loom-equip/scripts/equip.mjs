@@ -84,13 +84,15 @@ const copyFolders = () => Object.entries(HARNESS_FOLDERS)
   .filter(([harness]) => harnesses().includes(harness))
   .map(([harness, folder]) => ({ harness, folder }));
 
-/** Compares relative file lists and contents; CRLF counts as LF and metadata.json is left out. */
+/** Compares relative file lists and bytes; CRLF counts as LF and metadata.json is left out. */
 function differs(from, to) {
   const files = (dir) => list(dir).filter((f) => f.split('/').pop() !== 'metadata.json').sort();
+  // latin1 maps each byte to one character, so no byte sequence is lost or merged, unlike UTF-8 decoding.
+  const bytes = (path) => readFileSync(path).toString('latin1').replace(/\r\n/g, '\n');
   const a = files(from);
   const b = files(to);
   if (a.length !== b.length || a.some((f, i) => f !== b[i])) return true;
-  return a.some((f) => unix(readFileSync(join(from, f), 'utf8')) !== unix(readFileSync(join(to, f), 'utf8')));
+  return a.some((f) => bytes(join(from, f)) !== bytes(join(to, f)));
 }
 
 function sync(name) {
