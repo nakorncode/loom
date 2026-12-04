@@ -1,7 +1,7 @@
 ---
 id: 07
 status: open
-blocked_by: [06]
+blocked_by: [06, 08]
 owns: [.agents/skills, .claude/skills, skills-lock.json, .loom/config.json]
 verify: node scripts/sync-skills.mjs && node .loom/validate.mjs check && node --test tests/*.test.mjs && node -e "const c=JSON.parse(require('fs').readFileSync('.loom/config.json','utf8'));if(c.finish!=='commit-branch-merge'||'profiles' in c)process.exit(1)"
 ---
