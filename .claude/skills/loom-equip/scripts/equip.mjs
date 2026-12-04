@@ -2,7 +2,7 @@
 // Helpers for loom-equip.
 //   equip.mjs inspect <source> <skill>   download into a scratch folder and report what it would run
 //   equip.mjs shadows <name>             list personal skills with the same name
-//   equip.mjs sync <name>                copy .agents/skills/<name> over .claude/skills/<name>
+//   equip.mjs sync <name>                copy .agents/skills/<name> over each configured harness folder
 //   equip.mjs check                      check the frontmatter and harness copies of repository skills
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -12,7 +12,9 @@ import { join, resolve } from 'node:path';
 // Commands run inside repositories: Windows must not take a program from the current folder.
 process.env.NoDefaultCurrentDirectoryInExePath = '1';
 
-const PERSONAL = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills'];
+const PERSONAL = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills', '.kiro/skills'];
+// Harness name in .loom/config.json, and the project folder that holds its copy of a repository skill.
+const HARNESS_FOLDERS = { 'claude-code': '.claude/skills', kiro: '.kiro/skills' };
 const SCRIPT = /\.(sh|bash|zsh|fish|ps1|psm1|bat|cmd|js|mjs|cjs|ts|py|rb|pl|php|exe|dll|so|wasm)$/i;
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -73,18 +75,36 @@ function shadows(name) {
   if (found.length) process.exitCode = 1;
 }
 
-const claude = () => existsSync('.loom/config.json')
-  && JSON.parse(readFileSync('.loom/config.json', 'utf8')).harnesses.includes('claude-code');
+const harnesses = () => existsSync('.loom/config.json')
+  ? JSON.parse(readFileSync('.loom/config.json', 'utf8')).harnesses ?? []
+  : [];
+
+/** Project folders that hold a copy of each repository skill, for the configured harnesses. */
+const copyFolders = () => Object.entries(HARNESS_FOLDERS)
+  .filter(([harness]) => harnesses().includes(harness))
+  .map(([harness, folder]) => ({ harness, folder }));
+
+/** Compares relative file lists and contents; CRLF counts as LF and metadata.json is left out. */
+function differs(from, to) {
+  const files = (dir) => list(dir).filter((f) => f.split('/').pop() !== 'metadata.json').sort();
+  const a = files(from);
+  const b = files(to);
+  if (a.length !== b.length || a.some((f, i) => f !== b[i])) return true;
+  return a.some((f) => unix(readFileSync(join(from, f), 'utf8')) !== unix(readFileSync(join(to, f), 'utf8')));
+}
 
 function sync(name) {
   atRoot();
   const from = join('.agents/skills', name ?? '');
   if (!NAME.test(name ?? '') || !existsSync(from)) fail('usage: sync <name of a skill in .agents/skills>');
-  if (!claude()) return console.log('Claude Code is not configured; nothing to copy');
-  const to = join('.claude/skills', name);
-  rmSync(to, { recursive: true, force: true });
-  cpSync(from, to, { recursive: true });
-  console.log(`copied ${from} to ${to}`);
+  const targets = copyFolders();
+  if (!targets.length) return console.log('Claude Code and Kiro are not configured; nothing to copy');
+  for (const { folder } of targets) {
+    const to = join(folder, name);
+    rmSync(to, { recursive: true, force: true });
+    cpSync(from, to, { recursive: true });
+    console.log(`copied ${from} to ${to}`);
+  }
 }
 
 function check() {
@@ -99,7 +119,13 @@ function check() {
     if (value('name') !== name || !NAME.test(name) || name.length > 64) problems.push(`${name}: name must equal the folder, lowercase with hyphens`);
     const description = value('description') ?? '';
     if (!description || description.length > 1024) problems.push(`${name}: description must be one line of 1 to 1024 characters`);
-    if (claude() && !existsSync(join('.claude/skills', name, 'SKILL.md'))) problems.push(`${name}: no copy for Claude Code`);
+    for (const { harness, folder } of copyFolders()) {
+      const copy = join(folder, name);
+      if (harness === 'claude-code' && !existsSync(join(copy, 'SKILL.md'))) problems.push(`${name}: no copy for Claude Code`);
+      if (harness !== 'kiro') continue;
+      if (!existsSync(join(copy, 'SKILL.md'))) problems.push(`${name}: no copy for Kiro in ${folder}; fix it with equip.mjs sync ${name}`);
+      else if (differs(join(base, name), copy)) problems.push(`${name}: copy for Kiro in ${folder} differs from ${join(base, name)}; fix it with equip.mjs sync ${name}`);
+    }
     for (const home of PERSONAL)
       if (existsSync(join(homedir(), home, name))) console.log(`warning: ${name} is also in ~/${home}`);
   }

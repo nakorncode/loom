@@ -9,7 +9,7 @@ metadata:
 # loom-equip
 
 Repository skills live in `.agents/skills/<name>/`, with an identical copy in `.claude/skills/<name>/`
-when `.loom/config.json` lists `claude-code`. A repository skill runs on every contributor's machine,
+when `.loom/config.json` lists `claude-code`, and in `.kiro/skills/<name>/` when it lists `kiro`. A repository skill runs on every contributor's machine,
 so the user approves its content first. Chat in the user's language. Every run ends with the
 next step below, including when the user declines or nothing changes.
 
@@ -46,19 +46,22 @@ The **creation gate** comes first; a failed check stops the write:
 - The description is one line, at most 1024 characters, saying what it does and then `Use when`.
 
 Write `.agents/skills/<name>/SKILL.md` from `templates/skill.md` beside this file, keeping the body
-short and moving long reference into sibling files. Then run `node <equip.mjs> sync <name>`.
+short and moving long reference into sibling files. Then run `node <equip.mjs> sync <name>`, which
+copies it to `.claude/skills/<name>/` and to `.kiro/skills/<name>/` for the harnesses configured.
 
 ## check
 
 Run `node .loom/validate.mjs check` and `node <equip.mjs> check`. Report each problem with its fix.
-For a locked skill that differs, `npx --yes skills@1.10.0 install --frozen-lockfile <agent flags>`
-restores missing or edited files in `.agents/skills`; an edit made only in `.claude/skills` is
-repaired by `node <equip.mjs> sync <name>`. Both discard the edit, so show it and ask first.
+`node <equip.mjs> check` also reports a missing or differing copy in `.kiro/skills/<name>/` when `kiro`
+is configured. For a locked skill that differs, `npx --yes skills@1.10.0 install --frozen-lockfile <agent flags>`
+restores missing or edited files in `.agents/skills`; an edit made only in `.claude/skills` or
+`.kiro/skills` is repaired by `node <equip.mjs> sync <name>`. Both discard the edit, so show it and ask first.
 
 ## remove
 
 Show what will go, ask, then run `npx --yes skills@1.10.0 remove <name> -y` for a locked skill, or
-delete both folders of a locally created one.
+delete the folders of a locally created one: `.agents/skills/<name>/`, `.claude/skills/<name>/` when
+`claude-code` is configured, and `.kiro/skills/<name>/` when `kiro` is configured.
 
 ## update
 

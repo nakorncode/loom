@@ -17,7 +17,7 @@ Adapted from mattpocock/skills (MIT).
 Take one of these inputs:
 
 - A branch or a diff named by the owner. The base is the merge base of the reviewed head with the default branch, unless the owner names another commit; that commit is the base.
-- A work item id. The head is the branch `loom/<id>`, and every read, check, fix and commit of the run happens in its worktree folder `.loom/worktrees/<id>`. When that folder is missing and the branch exists, add it with `git worktree add .loom/worktrees/<id> loom/<id>`; at the end of a direct run, remove a folder this run added with a plain `git worktree remove`, never forced. When the branch no longer exists, report in chat only, and ask before writing or committing anything. The base is the merge base with the default branch.
+- A work item id. The head is the branch `loom/<id>`, and every read, check, fix and commit of the run happens in its worktree folder `.loom/worktrees/<id>`. When that folder is missing and the branch exists, add it with `git worktree add .loom/worktrees/<id> loom/<id>`; at the end of a direct run, remove a folder this run added with a plain `git worktree remove`, never forced. When Git refuses to add the folder because another checkout already holds the branch, the run works in that checkout instead and says so. When the branch no longer exists, report in chat only, and ask before writing or committing anything. The base is the merge base with the default branch.
 - Nothing named. Review the current branch against its merge base.
 
 The default branch is the one the remote's head names, otherwise the local `main` or `master`. Ask when neither or both exist.
@@ -30,7 +30,9 @@ When the input is a work item id, read its spec, the rows of its decision table 
 
 A direct run makes one pass that covers both headings below. When loom-implement calls this skill, it has already started a sub-agent for the run: make the same pass there, start no other sub-agent, and return the report. Read the diff from the base to the head, and read whole files where a finding needs more context.
 
-In a `do-nothing` run of a work item the finished work is not committed. Read `git diff <base>` in the worktree folder, which covers committed and uncommitted changes, and read every untracked file that `git status --porcelain --untracked-files=all` lists.
+In a `do-nothing` run of a work item the finished work is not committed. The same holds for a direct run of a work item whose checkout holds uncommitted work when the run begins, as `git status --porcelain` shows. In both cases read `git diff <base>` in that folder, which covers committed and uncommitted changes, and read every untracked file that `git status --porcelain --untracked-files=all` lists.
+
+Such a direct run commits nothing, whatever the saved finish value, because a finish mode chosen in words for an earlier run is saved nowhere. It treats its fixes and its record as a `do-nothing` run does, and the report says why nothing was committed.
 
 ### Standards
 
@@ -79,7 +81,7 @@ Without a work item id, print the report in chat only: the verdict, what was che
 
 End with one recommended command and at most two alternatives, each on its own line in a code block and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode. Add the work item id when there is one. Start none of them yourself.
 
-The first line is the recommended command. After a work item review, `loom-implement <id>` closes a passing item or takes the new task of a failing one. The other lines are alternatives.
+The first line is the recommended command. After a work item review, `loom-implement <id>` closes a passing item. A failing direct run writes no task: `loom-implement <id>` reviews the item again and writes it. The other lines are alternatives.
 
 ```
 /loom-implement <id>

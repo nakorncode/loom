@@ -32,6 +32,7 @@ Stop to ask the user only for:
 - a merge that is not safe, or a conflict beyond the rule of `commit-branch-merge`, where the repository
   finishes by merging,
 - a finish value that is not one of the four, or an overlap with another active work item,
+- a stale merge lock file that a merge finds, or a worktree that is not clean when it must be removed,
 - pushing or opening a pull request, except the push that `commit-branch-merge-push` makes by its own rule.
 
 A choice you made yourself is marked `proposed` in the spec and does not stop the run.
