@@ -1,6 +1,6 @@
 ---
 id: 20261205-0636-decision-flow-and-skill-goals
-status: active
+status: done
 created: 2026-12-05T06:36:34+07:00
 kind: feature
 ---
