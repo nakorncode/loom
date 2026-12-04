@@ -13,3 +13,5 @@
 - [A skill ends by recommending explicit commands, and invoking one is the approval](20261203-1431-end-with-commands-and-finish-stops.md)
 - [Finish a work item in one of four modes that the repository chooses](20261204-1440-four-finish-modes.md)
 - [Support Claude Code, Codex, OpenCode and Kiro, and write no agent profiles](20261204-1441-kiro-without-agent-profiles.md)
+- [Ask the owner when unsure, and mark a decision proposed only in an unattended run](20261205-0636-ask-when-unsure-and-keep-proposed-for-autopilot.md)
+- [A loom skill picks sub-agents from the owner's configured profiles first](20261205-0637-sub-agents-follow-the-owners-profiles.md)
