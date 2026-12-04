@@ -102,8 +102,6 @@ Read the `harness` lines the script prints and tell the owner which files each h
 
 - For each harness, read its advice file in `references/` and give its setup advice: `harness-claude-code.md`,
   `harness-codex.md` or `harness-kiro.md`.
-- The script names an advice file for OpenCode that no longer exists. For an OpenCode line, read
-  `references/harness-codex.md` instead, since it covers OpenCode, and say that OpenCode shares that folder.
 
 When CI is on, read `references/protect.md` and recommend its protection for the chosen provider, with the
 limits it states. When CI is off, pass on the command the script prints and recommend no protection.

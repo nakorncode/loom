@@ -1,6 +1,6 @@
 ---
 id: 08
-status: open
+status: done
 blocked_by: [02]
 owns: [skills/loom-init/scripts/init.mjs, tests/init.test.mjs, skills/loom-init/SKILL.md]
 verify: node --test --test-name-pattern="advice" tests/init.test.mjs 2>&1 | grep -E "pass [1-9]" && node -e "const f=require('fs');if(f.readFileSync('skills/loom-init/SKILL.md','utf8').includes('no longer exists')||f.readFileSync('skills/loom-init/scripts/init.mjs','utf8').includes('packaged'))process.exit(1)"
@@ -15,15 +15,15 @@ covers OpenCode, and the setup skill no longer carries a workaround for the miss
 
 ## Acceptance
 
-- [ ] For an OpenCode line, the harness report names the Codex advice file, and that file exists.
-- [ ] The script names no OpenCode advice file.
-- [ ] For Claude Code, Codex and Kiro, the report names each harness's own advice file, and each exists.
-- [ ] The workaround paragraph in the skill's report step is removed, so the skill reads the advice the script names.
-- [ ] tests/init.test.mjs has a test whose name contains "advice" that asserts the OpenCode line names the Codex advice file.
-- [ ] The install step no longer skips a listed skill whose folder is missing. A missing skill now fails setup. The
+- [x] For an OpenCode line, the harness report names the Codex advice file, and that file exists.
+- [x] The script names no OpenCode advice file.
+- [x] For Claude Code, Codex and Kiro, the report names each harness's own advice file, and each exists.
+- [x] The workaround paragraph in the skill's report step is removed, so the skill reads the advice the script names.
+- [x] tests/init.test.mjs has a test whose name contains "advice" that asserts the OpenCode line names the Codex advice file.
+- [x] The install step no longer skips a listed skill whose folder is missing. A missing skill now fails setup. The
       filter that skipped such skills was a stopgap for the window before loom-review existed, and task 05 has
       created that folder.
-- [ ] No other file changes.
+- [x] No other file changes.
 
 ## Notes
 
@@ -37,4 +37,10 @@ Decision D4 of the spec: OpenCode's advice is folded into the Codex advice, and 
   the lead runs it in the final sync task.
 
 ## Evidence
+
+```
+$ node --test --test-name-pattern="advice" tests/init.test.mjs 2>&1 | grep -E "pass [1-9]" && node -e "const f=require('fs');if(f.readFileSync('skills/loom-init/SKILL.md','utf8').includes('no longer exists')||f.readFileSync('skills/loom-init/scripts/init.mjs','utf8').includes('packaged'))process.exit(1)"
+ℹ pass 1
+exit 0
+```
 

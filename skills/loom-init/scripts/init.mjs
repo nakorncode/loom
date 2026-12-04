@@ -20,6 +20,8 @@ const HARNESSES = ['claude-code', 'codex', 'opencode', 'kiro'];
 const TARGET = { kiro: 'kiro-cli' };
 // The folder each harness reads besides .agents/skills, which codex and opencode share.
 const OWN_FOLDER = { 'claude-code': '.claude/skills', kiro: '.kiro/skills' };
+// The advice file each harness reads; OpenCode is covered by the Codex advice, which shares its folder.
+const ADVICE = { opencode: 'codex' };
 const HOOK_DIR = '.loom/hooks';
 const WORKFLOW = '.github/workflows/loom.yml';
 const GITLAB_JOB = '.gitlab/loom.yml';
@@ -141,7 +143,7 @@ function describeHarnesses(config) {
     kiro: '.kiro/skills/, AGENTS.md',
   };
   for (const harness of config.harnesses)
-    console.log(`harness ${harness}: ${received[harness]}; advice in ${join(skillRoot, 'references', `harness-${harness}.md`)}`);
+    console.log(`harness ${harness}: ${received[harness]}; advice in ${join(skillRoot, 'references', `harness-${ADVICE[harness] ?? harness}.md`)}`);
   console.log(config.ci === 'off'
     ? 'no CI check was written; to run it in your own CI: node .loom/validate.mjs check'
     : `to make the check binding, read ${join(skillRoot, 'references', 'protect.md')}`);
@@ -164,10 +166,8 @@ function installSkills(config, source) {
       console.log(`copied ${from}/${name} to ${base}/${name}`);
     }
   }
-  // A listed skill that this package does not ship yet is skipped.
-  const packaged = (name) => existsSync(join(skillRoot, '..', name, 'SKILL.md'));
   // A project-level install of loom-init is locked too, so every shared folder needs its copy.
-  const managed = (lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS).filter(packaged);
+  const managed = lock['loom-init'] ? ['loom-init', ...SKILLS] : SKILLS;
   const missing = managed.filter((s) => !shared.some((b) => has(b, s)));
   for (const name of managed.filter((s) => !lock[s] && !missing.includes(s)))
     notes.push(`${name} is present but not in skills-lock.json; kept as it is. To install it again, remove its folders and rerun.`);

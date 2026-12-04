@@ -211,7 +211,15 @@ test('a rerun upgrades an older validator and keeps a newer one', (t) => {
 
 test('setup names what each harness received and where its advice is', (t) => {
   const out = run(setup(t), ...ALL).stdout;
-  for (const harness of ALL[1].split(',')) assert.match(out, new RegExp(`harness ${harness}: .*harness-${harness}\\.md`));
+  // OpenCode is covered by the Codex advice, which shares its folder, so its line names that file.
+  const advice = { opencode: 'codex' };
+  for (const harness of ALL[1].split(',')) {
+    const file = advice[harness] ?? harness;
+    assert.match(out, new RegExp(`harness ${harness}: .*harness-${file}\\.md`));
+    assert.ok(existsSync(join(root, 'skills/loom-init/references', `harness-${file}.md`)), `harness-${file}.md`);
+  }
+  assert.match(out, /harness opencode: .*references[\\/]harness-codex\.md/);
+  assert.doesNotMatch(out, /harness-opencode\.md/);
   assert.doesNotMatch(out, /protect\.md/);
   assert.match(out, /your own CI: node \.loom\/validate\.mjs check/);
 });
