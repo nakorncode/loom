@@ -1,7 +1,7 @@
 ---
 id: 20261203-1430-finish-by-branch-or-merge
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261204-1440-four-finish-modes
 created: 2026-12-03T14:30:00+07:00
 work_item: 20261203-1423-merge-after-implement
 ---

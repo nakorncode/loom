@@ -1,7 +1,7 @@
 ---
 id: 20261203-0942-three-harnesses-and-optional-profiles
-status: in-force
-superseded_by: none
+status: superseded
+superseded_by: 20261204-1441-kiro-without-agent-profiles
 created: 2026-12-03T09:42:00+07:00
 work_item: 20261203-0801-build-loom
 ---
