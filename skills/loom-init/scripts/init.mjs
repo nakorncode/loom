@@ -2,7 +2,7 @@
 // Set up loom in the git repository around the current directory. Safe to run again.
 // It commits the paths it wrote as "chore: set up loom", unless other changes were already staged.
 //   node init.mjs --harnesses claude-code,codex,opencode,kiro [--ci off|github|gitlab] [--hook on|off]
-//                 [--model <name>|none] [--finish commit-branch|commit-branch-merge|commit-branch-merge-push|do-nothing]
+//                 [--finish commit-branch|commit-branch-merge|commit-branch-merge-push|do-nothing]
 //                 [--source <skills source>]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -79,7 +79,7 @@ function drop(path) {
 }
 
 function options(argv) {
-  const known = ['harnesses', 'ci', 'hook', 'model', 'finish', 'source'];
+  const known = ['harnesses', 'ci', 'hook', 'finish', 'source'];
   const given = {};
   for (let i = 0; i < argv.length; i += 2) {
     const key = argv[i].replace(/^--/, '');
@@ -102,8 +102,6 @@ function options(argv) {
   const harnesses = given.harnesses?.split(',').map((h) => h.trim()).filter(Boolean) ?? saved.harnesses;
   if (!harnesses?.length) fail(`--harnesses is required (${HARNESSES.join(', ')})`);
   for (const h of harnesses) if (!HARNESSES.includes(h)) fail(`unknown harness "${h}" (${HARNESSES.join(', ')})`);
-  const model = given.model ?? saved.model ?? 'none';
-  if (!/^[\w./:-]+$/.test(model)) fail('--model holds characters a model name cannot have');
   // A saved old value converts here, once; a missing file or key means commit-branch.
   const savedFinish = Object.hasOwn(OLD_FINISH, saved.finish) ? OLD_FINISH[saved.finish] : saved.finish;
   const finish = given.finish ?? savedFinish ?? 'commit-branch';
@@ -114,7 +112,7 @@ function options(argv) {
   return {
     config: {
       harnesses: HARNESSES.filter((h) => harnesses.includes(h)),
-      ci: provider(), hook: flag('hook', true), model, finish,
+      ci: provider(), hook: flag('hook', true), finish,
     },
     source,
   };

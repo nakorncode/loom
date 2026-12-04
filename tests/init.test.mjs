@@ -238,16 +238,35 @@ test('with other changes staged, setup commits nothing and names the paths to co
   assert.doesNotMatch(cached, /AGENTS\.md/);
 });
 
-test('extras can be switched off, and the model is saved', async (t) => {
+test('extras can be switched off, and the config has no model', async (t) => {
   const dir = setup(t);
-  const out = await run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off', '--model', 'acme/small');
+  const out = await run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off');
   assert.equal(out.status, 0, out.stdout + out.stderr);
   assert.ok(!existsSync(join(dir, '.github')));
   assert.ok(!existsSync(join(dir, '.loom/hooks')));
   assert.ok(!existsSync(join(dir, '.claude')));
   assert.ok(!existsSync(join(dir, 'CLAUDE.md')));
   assert.ok(!existsSync(join(dir, '.opencode')));
-  assert.equal(JSON.parse(read(dir, '.loom/config.json')).model, 'acme/small');
+  assert.ok(!('model' in JSON.parse(read(dir, '.loom/config.json'))));
+});
+
+test('setup refuses --model as an unknown option', async (t) => {
+  const dir = setup(t);
+  const out = await run(dir, '--harnesses', 'opencode', '--model', 'acme/small');
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /unknown or incomplete option --model/);
+  assert.ok(!existsSync(join(dir, '.loom/config.json')));
+});
+
+test('a rerun drops a saved model key from the config', async (t) => {
+  const dir = setup(t, { '.loom/config.json': '{\n  "harnesses": [\n    "opencode"\n  ],\n  "ci": false,\n  "hook": false,\n  "model": "acme/small",\n  "finish": "commit-branch"\n}\n' });
+  commit(dir, 'start');
+  const out = await run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  const saved = JSON.parse(read(dir, '.loom/config.json'));
+  assert.ok(!('model' in saved));
+  assert.equal(saved.finish, 'commit-branch');
+  assert.deepEqual(saved.harnesses, ['opencode']);
 });
 
 test('refuses to run without a harness choice', async (t) => {
