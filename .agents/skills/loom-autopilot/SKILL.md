@@ -61,11 +61,12 @@ Do these for each named row, one row at a time, in the given order.
 5. Follow `../loom-implement/SKILL.md`: its section 1 to open the item, section 2 to pick tasks, section 3
    to work each task, section 4 to review, and section 5 to merge, with the overrides above. Use
    `loom-implementer` for step 3, and for step 4 the review subagent that its section 4 describes.
-6. Write `questions.md` in the item folder, as section 6 describes, before the item is committed.
-7. Merge the item, under the merge rules of `../loom-implement/SKILL.md` section 5, before the next row
+6. Merge the item, under the merge rules of `../loom-implement/SKILL.md` section 5, before the next row
    starts. A fast-forward merge only. A conflict, or a default branch that has moved since the review
    base, is a hard stop (section 8): the run does not rebase, does not resolve the conflict, and does not
    merge again. A merge that is not safe for any other reason is also a hard stop.
+7. After the merge, write `questions.md` and commit it on the default branch, as section 6 describes. Do
+   this whenever the merge has landed, even when removing the worktree or the branch then stops the run.
 
 ## 4. Subagents
 
@@ -89,16 +90,18 @@ so a later row always begins from the tip that the earlier merge made.
 
 ## 6. questions.md
 
-Create `docs/work/<id>/questions.md` with a table whose columns are `Decision | Work | Status`. The table
-has one row per `proposed` decision that needs review, with the decision text, the work item id, and the
-status `open`. The spec's decision table stays the record; this file is only the index for review.
+After the merge, in the checkout that holds the default branch, create `docs/work/<id>/questions.md`
+with a table whose columns are `Decision | Work | Status`. The table has one row per `proposed` decision
+that needs review, with the decision text, the work item id, and the status `open`. The spec's decision
+table stays the record; this file is only the index for review. Never write it in the worktree: an
+uncommitted file there stops `loom-implement` from closing the item.
 
-After the merge, add a line that starts with `Commits:`, followed by the item's commit hashes, oldest
+Below the table add a line that starts with `Commits:`, followed by the item's commit hashes, oldest
 first, separated by spaces. The list runs from the review `base` in `review.md` to the new tip of the
-default branch. Autopilot merges only by fast-forward from a default branch that has not moved (section 3 step 7), so
-that range is exactly the item's commits, code commits included, not only the folder's commits. Then run
-`node .loom/validate.mjs check` and commit this file on the default branch as one docs commit. That
-commit is not listed in its own `Commits:` line.
+default branch. Autopilot merges only by fast-forward from a default branch that has not moved (section 3
+step 6), so that range is exactly the item's commits, code commits included, not only the folder's
+commits. Then run `node .loom/validate.mjs check` and commit this file alone on the default branch as one
+docs commit. That commit is not listed in its own `Commits:` line.
 
 ## 7. Status line
 

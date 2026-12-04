@@ -1,7 +1,7 @@
 {
   "skills": {
     "loom-autopilot": {
-      "computedHash": "617721a19e6c992e4d00307861b5d8676f7892d203e83f0c19ddb17156506086",
+      "computedHash": "292bf490154ccf0598a70cac93338fff9b268eac9ddc5485c02ebc6c49266f9a",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
