@@ -1,6 +1,6 @@
 ---
 id: 20261203-2002-loom-init-fixes
-status: active
+status: done
 created: 2026-12-04T14:42:00+07:00
 kind: fix
 ---
@@ -64,49 +64,49 @@ file (interview Q1, option C); setup committing every change in the working tree
 
 ## Acceptance
 
-- [ ] Setup accepts the harness values Claude Code, Codex, OpenCode and Kiro, and refuses any other.
+- [x] Setup accepts the harness values Claude Code, Codex, OpenCode and Kiro, and refuses any other.
       Check: `node --test tests/init.test.mjs`
-- [ ] Setup writes Kiro's skills into Kiro's project folder through the Kiro target, and every advice
+- [x] Setup writes Kiro's skills into Kiro's project folder through the Kiro target, and every advice
       file it names exists. Check: `node --test tests/init.test.mjs`
-- [ ] The OpenCode advice file no longer exists, and the Codex advice says that OpenCode reads the same
+- [x] The OpenCode advice file no longer exists, and the Codex advice says that OpenCode reads the same
       folder. Check: `node -e "const f=require('fs');if(f.existsSync('skills/loom-init/references/harness-opencode.md')||!f.existsSync('skills/loom-init/references/harness-kiro.md'))process.exit(1)"`
-- [ ] Setup refuses the removed profile option and writes no agent profile. Check: `node --test tests/init.test.mjs`
-- [ ] Setup saves one of the four finish values, converts the saved `branch` and `merge` once, defaults
+- [x] Setup refuses the removed profile option and writes no agent profile. Check: `node --test tests/init.test.mjs`
+- [x] Setup saves one of the four finish values, converts the saved `branch` and `merge` once, defaults
       to `commit-branch`, and refuses any other value. Check: `node --test tests/init.test.mjs`
-- [ ] Setup commits only the paths it wrote, removed or installed, as `chore: set up loom`. With other
+- [x] Setup commits only the paths it wrote, removed or installed, as `chore: set up loom`. With other
       changes staged it commits nothing and says so. With nothing to change it makes no commit.
       Check: `node --test tests/init.test.mjs`
-- [ ] A new setup adds the worktree folder and the merge lock to the ignore file, and a rerun adds no
+- [x] A new setup adds the worktree folder and the merge lock to the ignore file, and a rerun adds no
       duplicate. Check: `node --test tests/init.test.mjs`
-- [ ] The setup skill asks CI first, then the local commit hook only, and asks nothing about profiles.
+- [x] The setup skill asks CI first, then the local commit hook only, and asks nothing about profiles.
       It asks its questions in the layout of the interview skill, with a recommendation on each.
       Check: reading the setup skill
-- [ ] After its commit, the setup skill shows a welcome message in chat only. It recommends loom-interview
+- [x] After its commit, the setup skill shows a welcome message in chat only. It recommends loom-interview
       and loom-roadmap, and leaves the owner to choose the order. Check: reading the setup skill
-- [ ] loom-implement describes the four finish modes as D2, D11, D12, D13 and P1 to P3 set them, and it
+- [x] loom-implement describes the four finish modes as D2, D11, D12, D13 and P1 to P3 set them, and it
       stops on a finish value it does not know. Check: `node -e` phrase check in the task, and reading
-- [ ] loom-implement's review step runs loom-review. A passing review ends the run; a remaining blocking
+- [x] loom-implement's review step runs loom-review. A passing review ends the run; a remaining blocking
       finding becomes a task, as now. Check: reading loom-implement
-- [ ] loom-review runs alone or from loom-implement, fixes in-spec findings up to two rounds with one
+- [x] loom-review runs alone or from loom-implement, fixes in-spec findings up to two rounds with one
       commit per fix, and writes out-of-spec changes as proposals. Check: reading loom-review
-- [ ] loom-review keeps the attribution line, and its folder carries the MIT copyright and permission
+- [x] loom-review keeps the attribution line, and its folder carries the MIT copyright and permission
       notice. Check: the verify command of its task
-- [ ] loom-autopilot requires `commit-branch-merge` and keeps its fast-forward-only merge. loom-equip
+- [x] loom-autopilot requires `commit-branch-merge` and keeps its fast-forward-only merge. loom-equip
       names the Kiro agent flag when Kiro is configured. Check: reading both skills
-- [ ] The skill test list, the managed block, the repository's table in AGENTS and the README name
+- [x] The skill test list, the managed block, the repository's table in AGENTS and the README name
       loom-review and the new harness and finish modes. Check: `node --test tests/skills.test.mjs` after the sync task
-- [ ] Two decision records supersede the finish and harness records, and the decision index lists the
+- [x] Two decision records supersede the finish and harness records, and the decision index lists the
       new ones. Check: `node .loom/validate.mjs check`
-- [ ] The repository's saved finish value is `commit-branch-merge`, and its profiles key is gone.
+- [x] The repository's saved finish value is `commit-branch-merge`, and its profiles key is gone.
       Check: `node -e "const c=JSON.parse(require('fs').readFileSync('.loom/config.json','utf8'));if(c.finish!=='commit-branch-merge'||'profiles' in c)process.exit(1)"`
-- [ ] The installed copies match their sources, the validator passes, and the full suite passes.
+- [x] The installed copies match their sources, the validator passes, and the full suite passes.
       Check: `node scripts/sync-skills.mjs && node .loom/validate.mjs check && node --test tests/*.test.mjs`
-- [ ] A setup run in a scratch repository with Kiro writes the Kiro skills and commits only its own
+- [x] A setup run in a scratch repository with Kiro writes the Kiro skills and commits only its own
       paths. Check: the run's output, reported in the final report; see the risks below if it cannot run
-- [ ] Setup refuses a model option, saves no model, and stages nothing when other changes are staged.
+- [x] Setup refuses a model option, saves no model, and stages nothing when other changes are staged.
       Check: `node --test tests/init.test.mjs`
-- [ ] The setup tests that do not check the skills CLI run without the package runner. Check: reading the test file
-- [ ] Setup finishes and commits its other paths when Git ignores some that the validator does not require. Check: `node --test tests/init.test.mjs`
+- [x] The setup tests that do not check the skills CLI run without the package runner. Check: reading the test file
+- [x] Setup finishes and commits its other paths when Git ignores some that the validator does not require. Check: `node --test tests/init.test.mjs`
 
 ## Out of scope
 
