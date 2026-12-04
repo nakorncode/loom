@@ -92,7 +92,8 @@ Run loom-review in a sub-agent, with the work item id as its input. Use the `loo
 its place when it is present, as the Agents section says. loom-review reviews the diff from the branch
 point against the spec (every acceptance item, checked by running or reading, and ticked when it holds)
 and against the repository's written rules, writes the review file `review.md` of this work item in the
-fields `work_item`, `created`, `base` and `verdict`, and reports the verdict. When `docs/ROADMAP.md`
+fields `work_item`, `created`, `base` and `verdict`, in the shape of `templates/review.md` beside this file,
+and reports the verdict. When `docs/ROADMAP.md`
 exists, run `node .loom/validate.mjs roadmap` first. Then act on the verdict:
 
 - `pass`: set the spec `status: done`, run the validator, commit the review file with that change, and
