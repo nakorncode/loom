@@ -238,6 +238,60 @@ test('with other changes staged, setup commits nothing and names the paths to co
   assert.doesNotMatch(cached, /AGENTS\.md/);
 });
 
+test('with other changes staged, setup leaves the index exactly as it was, hook bit included', async (t) => {
+  const dir = setup(t, { 'a.txt': 'a\n' });
+  commit(dir, 'init');
+  write(dir, 'b.txt', 'b\n');
+  git(dir, 'add', 'b.txt');
+  const indexBefore = git(dir, 'ls-files', '--stage');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.equal(git(dir, 'ls-files', '--stage'), indexBefore);
+  assert.equal(git(dir, 'ls-files', '--', HOOK_PATH), '');
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), 'b.txt\n');
+});
+
+test('with other changes staged, the note gives the command that marks the hook executable', async (t) => {
+  const dir = setup(t, { 'a.txt': 'a\n' });
+  commit(dir, 'init');
+  write(dir, 'b.txt', 'b\n');
+  git(dir, 'add', 'b.txt');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: other changes were already staged.*Commit these paths by hand: .*AGENTS\.md/);
+  assert.ok(out.stdout.includes(`note: other changes were already staged, so setup committed nothing. Commit these paths by hand:`)
+    && out.stdout.includes(`Mark the hook executable with: git add --chmod=+x -- ${HOOK_PATH}`), out.stdout);
+});
+
+test('when the validator check fails, the note gives the command that marks the hook executable', async (t) => {
+  // An untracked stray file makes the validator fail; an allowlist that already exists stops setup seeding one.
+  const dir = setup(t, { '.loom/allow': '' });
+  write(dir, 'docs/research/notes.md', '# notes\n');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.ok(out.stdout.includes(`note: the validator check failed, so setup committed nothing. Mark the hook executable with: git add --chmod=+x -- ${HOOK_PATH}`), out.stdout);
+});
+
+test('a committed hook recorded as 100644 is set to 100755 by the setup commit, and a rerun is clean', async (t) => {
+  const dir = setup(t);
+  assert.equal((await run(dir, ...ALL)).status, 0);
+  git(dir, 'config', 'core.filemode', 'false');
+  git(dir, 'update-index', '--chmod=-x', '--', HOOK_PATH);
+  git(dir, 'commit', '-qm', 'hook not executable');
+  assert.match(git(dir, 'ls-files', '--stage', '--', HOOK_PATH), /^100644/);
+  const out = await run(dir);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /committed: chore: set up loom/);
+  assert.match(git(dir, 'ls-files', '--stage', '--', HOOK_PATH), /^100755/);
+  assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '3');
+  assert.equal(git(dir, 'status', '--porcelain'), '');
+  const again = await run(dir);
+  assert.match(again.stdout, /nothing to change/);
+  assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '3');
+  assert.equal(git(dir, 'status', '--porcelain'), '');
+});
+
 test('extras can be switched off, and the config has no model', async (t) => {
   const dir = setup(t);
   const out = await run(dir, '--harnesses', 'opencode', '--ci', 'off', '--hook', 'off');
@@ -346,7 +400,8 @@ test('setup names what each harness received and where its advice is', async (t)
 });
 
 const WORKFLOW = '.github/workflows/loom.yml';
-const config = (dir) => JSON.parse(read(dir, '.loom/config.json'));
+const HOOK_PATH = '.loom/hooks/pre-commit';
+const config =(dir) => JSON.parse(read(dir, '.loom/config.json'));
 
 test('the ignore file gets the worktree and lock lines once, and keeps the lines it has', async (t) => {
   const dir = setup(t, { '.gitignore': 'node_modules/\n.loom/worktrees/\n' });

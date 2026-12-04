@@ -23,6 +23,8 @@ const OWN_FOLDER = { 'claude-code': '.claude/skills', kiro: '.kiro/skills' };
 // The advice file each harness reads; OpenCode is covered by the Codex advice, which shares its folder.
 const ADVICE = { opencode: 'codex' };
 const HOOK_DIR = '.loom/hooks';
+const HOOK_PATH = `${HOOK_DIR}/pre-commit`;
+const CHMOD_COMMAND = `git add --chmod=+x -- ${HOOK_PATH}`;
 const WORKFLOW = '.github/workflows/loom.yml';
 const GITLAB_JOB = '.gitlab/loom.yml';
 const GITLAB_CI = '.gitlab-ci.yml';
@@ -286,21 +288,25 @@ function writeGitlab(config) {
   else notes.push(`${GITLAB_JOB} was kept because it differs from what setup writes.`);
 }
 
+/** Returns true when the index does not yet record the hook as executable; the setup commit step sets the bit. */
 function writeHook(config) {
-  const path = `${HOOK_DIR}/pre-commit`;
+  const path = HOOK_PATH;
   const current = git('config', '--get', 'core.hooksPath');
   if (!config.hook) {
     drop(path);
     if (current === HOOK_DIR) git('config', '--unset', 'core.hooksPath');
-    return;
+    return false;
   }
   put(path, '#!/bin/sh\nexec node .loom/validate.mjs check --staged\n');
-  // Record the executable bit in the index, which Windows cannot express on disk.
-  if (!git('ls-files', '--stage', path).startsWith('100755')) {
-    git('add', '--chmod=+x', '--', path);
+  // Windows cannot express the executable bit on disk, so the index records it; this step stages nothing.
+  const bit = !git('ls-files', '--stage', path).startsWith('100755');
+  if (bit && !written.has(path)) {
+    written.add(path);
+    changed += 1;
+    console.log(`marked ${path} for the setup commit`);
   }
   if (process.platform !== 'win32') execFileSync('chmod', ['+x', path]);
-  if (current === HOOK_DIR) return;
+  if (current === HOOK_DIR) return bit;
   // Pointing Git at another folder disables every hook in this one, not only pre-commit.
   const own = join(git('rev-parse', '--git-common-dir'), 'hooks');
   const active = existsSync(own) ? readdirSync(own).filter((name) => !name.endsWith('.sample')) : [];
@@ -312,6 +318,7 @@ function writeHook(config) {
     changed += 1;
     console.log(`set core.hooksPath to ${HOOK_DIR}`);
   }
+  return bit;
 }
 
 /** List every pre-existing file the validator objects to, once, when the allowlist is first made. */
@@ -351,11 +358,12 @@ function reportShadows() {
 }
 
 /** Commit exactly the paths setup wrote. Changes staged before setup began are left for the owner. */
-function commitSetup(stagedBefore) {
+function commitSetup(stagedBefore, bit) {
   const paths = [...written].sort();
   if (!paths.length) return;
   if (stagedBefore.length) {
-    notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${paths.join(' ')}`);
+    notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${paths.join(' ')}`
+      + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : ''));
     return;
   }
   for (const path of paths) {
@@ -363,6 +371,10 @@ function commitSetup(stagedBefore) {
       ? spawnSync('git', ['add', '-A', '--', path], { encoding: 'utf8' })
       : spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', path], { encoding: 'utf8' });
     if (step.status !== 0) fail(`could not stage ${path}\n${step.stderr}`);
+  }
+  if (bit) {
+    const step = spawnSync('git', ['add', '--chmod=+x', '--', HOOK_PATH], { encoding: 'utf8' });
+    if (step.status !== 0) fail(`could not mark ${HOOK_PATH} executable\n${step.stderr}`);
   }
   if (spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8' }).status === 0) return;
   const commit = spawnSync('git', ['commit', '-q', '-m', COMMIT_MESSAGE], { encoding: 'utf8' });
@@ -372,7 +384,7 @@ function commitSetup(stagedBefore) {
 
 const { config, source } = options(process.argv.slice(2));
 const existing = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0').filter(Boolean);
-// Read before any write: setup's own hook step stages a file, which must not count as an owner's change.
+// Read before any write, so the owner's staged changes are told apart from anything setup stages.
 const stagedBefore = git('diff', '--cached', '--name-only').split('\n').filter(Boolean);
 
 checkMarkers();
@@ -385,14 +397,17 @@ if (!existsSync('GLOSSARY.md')) put('GLOSSARY.md', shipped('templates/glossary.m
 writeIgnore();
 writeGithub(config);
 writeGitlab(config);
-writeHook(config);
+const bit = writeHook(config);
 seedAllowlist(existing);
 reportShadows();
 describeHarnesses(config);
 
 const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
-if (check.status === 0) commitSetup(stagedBefore);
-else if (written.size) notes.push('the validator check failed, so setup committed nothing');
+if (check.status === 0) commitSetup(stagedBefore, bit);
+else if (written.size) {
+  notes.push('the validator check failed, so setup committed nothing'
+    + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : ''));
+}
 for (const note of notes) console.log(`note: ${note}`);
 console.log(changed ? `loom-init: ${changed} change(s)` : 'loom-init: nothing to change');
 if (check.status !== 0) {
