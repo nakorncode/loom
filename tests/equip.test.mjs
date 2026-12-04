@@ -75,6 +75,109 @@ test('inspect never reports a skill without readable frontmatter as safe', (t) =
   assert.doesNotMatch(out.stdout, /requested permissions/);
 });
 
+const SKILL = '---\nname: mine\ndescription: Mine. Use when testing.\n---\nbody\n';
+
+test('sync copies to Kiro and Claude Code folders when both are configured', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["claude-code","kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  const out = run(dir, 'sync', 'mine');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.ok(existsSync(join(dir, '.kiro/skills/mine/SKILL.md')));
+  assert.ok(existsSync(join(dir, '.claude/skills/mine/SKILL.md')));
+});
+
+test('sync copies only to Kiro folder when only Kiro is configured', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  const out = run(dir, 'sync', 'mine');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.ok(existsSync(join(dir, '.kiro/skills/mine/SKILL.md')));
+  assert.ok(!existsSync(join(dir, '.claude/skills/mine')));
+});
+
+test('sync says nothing to copy when neither Kiro nor Claude Code is configured', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["codex"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  const out = run(dir, 'sync', 'mine');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /nothing to copy/);
+  assert.ok(!existsSync(join(dir, '.kiro/skills')));
+  assert.ok(!existsSync(join(dir, '.claude/skills')));
+});
+
+test('check reports a missing Kiro copy', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  const out = run(dir, 'check');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /mine: no copy for Kiro in \.kiro\/skills; fix it with equip\.mjs sync mine/);
+});
+
+test('check reports a Kiro copy whose content differs', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  write(dir, '.kiro/skills/mine/SKILL.md', SKILL.replace('body', 'edited'));
+  const out = run(dir, 'check');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /mine: copy for Kiro in \.kiro\/skills differs/);
+});
+
+test('check reports a Kiro copy with an extra file', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  write(dir, '.kiro/skills/mine/SKILL.md', SKILL);
+  write(dir, '.kiro/skills/mine/extra.txt', 'extra\n');
+  const out = run(dir, 'check');
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /mine: copy for Kiro in \.kiro\/skills differs/);
+});
+
+test('check accepts a Kiro copy that differs only in line endings or metadata.json', (t) => {
+  const dir = repo(t);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  write(dir, '.agents/skills/mine/metadata.json', '{"a":1}\n');
+  write(dir, '.kiro/skills/mine/SKILL.md', SKILL.replace(/\n/g, '\r\n'));
+  const out = run(dir, 'check');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /skills ok/);
+});
+
+test('check warns when a personal Kiro skill has the same name', (t) => {
+  const dir = repo(t);
+  const home = folder(t);
+  write(home, '.kiro/skills/mine/SKILL.md', SKILL);
+  write(dir, '.loom/config.json', '{"harnesses":["kiro"]}\n');
+  write(dir, '.agents/skills/mine/SKILL.md', SKILL);
+  write(dir, '.kiro/skills/mine/SKILL.md', SKILL);
+  const out = spawnSync(process.execPath, [equip, 'check'], {
+    cwd: dir,
+    encoding: 'utf8',
+    env: { ...process.env, HOME: home, USERPROFILE: home },
+  });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /warning: mine is also in ~\/\.kiro\/skills/);
+});
+
+test('shadows reports a personal Kiro skill of the same name', (t) => {
+  const dir = repo(t);
+  const home = folder(t);
+  write(home, '.kiro/skills/mine/SKILL.md', SKILL);
+  const out = spawnSync(process.execPath, [equip, 'shadows', 'mine'], {
+    cwd: dir,
+    encoding: 'utf8',
+    env: { ...process.env, HOME: home, USERPROFILE: home },
+  });
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout, /shadow: .*\.kiro[\\/]skills[\\/]mine/);
+});
+
 test('check runs no Git program planted in the repository', { skip: process.platform !== 'win32' }, (t) => {
   const dir = repo(t);
   copyFileSync(process.execPath, join(dir, 'git.exe'));
