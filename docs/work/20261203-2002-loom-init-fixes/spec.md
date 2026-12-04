@@ -50,6 +50,9 @@ pushed. The review is a fixed part of loom-implement that an owner cannot run on
 | P6 | loom-autopilot requires the finish value `commit-branch-merge` and keeps a fast-forward-only merge. A conflict or a moved base is a hard stop there | Autopilot runs without a person, so it must not resolve conflicts | proposed |
 | P7 | This repository's saved finish value is changed by hand to `commit-branch-merge`, the same conversion setup makes, and its profiles key is dropped | The repository's own setup must use the new vocabulary | proposed |
 | P8 | loom-equip names the Kiro agent flag as a configured harness | Equip installs into the harnesses the repository configures | proposed |
+| P9 | Most setup tests use a stand-in package runner; a few keep the real skills CLI | The test file ran for minutes, and the owner asked for the long waits to be fixed | proposed |
+| P10 | The model option and the saved `model` key are removed. This replaces the part of P7 that keeps this repository's other values, for that key only | The option only filled the removed profiles (D8) | proposed |
+| P11 | With other changes staged, setup stages nothing, not even the hook's executable bit; its note gives the command | An owner's staged set must not gain setup's file (D9) | proposed |
 
 Withdrawn: keeping `branch` and `merge` as the saved values with new labels (interview Q2, option A);
 keeping a separate OpenCode advice file (interview Q3, option B); a welcome message also written to a
@@ -96,6 +99,9 @@ file (interview Q1, option C); setup committing every change in the working tree
       Check: `node scripts/sync-skills.mjs && node .loom/validate.mjs check && node --test tests/*.test.mjs`
 - [ ] A setup run in a scratch repository with Kiro writes the Kiro skills and commits only its own
       paths. Check: the run's output, reported in the final report; see the risks below if it cannot run
+- [ ] Setup refuses a model option, saves no model, and stages nothing when other changes are staged.
+      Check: `node --test tests/init.test.mjs`
+- [ ] The setup tests that do not check the skills CLI run without the package runner. Check: reading the test file
 
 ## Out of scope
 
