@@ -1,6 +1,6 @@
 ---
 id: 05
-status: open
+status: done
 blocked_by: []
 owns: [skills/loom-equip, docs/research]
 verify: node -e "const s=require('fs').readFileSync('skills/loom-equip/SKILL.md','utf8');for(const w of ['explicit','implicit','never globally'])if(!s.includes(w))process.exit(1)"
@@ -14,14 +14,19 @@ A skill created through loom-equip is implicit or explicit as the owner chose, a
 
 ## Acceptance
 
-- [ ] A research record states how each of the four harnesses marks a skill explicit-only, each finding
+- [x] A research record states how each of the four harnesses marks a skill explicit-only, each finding
       verified from official documentation or marked unverified.
-- [ ] create asks for the choice and applies it for the harnesses with a verified way, and says which
+- [x] create asks for the choice and applies it for the harnesses with a verified way, and says which
       configured harness has none.
-- [ ] The skill states that it installs in the repository and never globally.
+- [x] The skill states that it installs in the repository and never globally.
 
 ## Notes
 
 Decisions S9 and S14. One short research pass; stop at the official documentation.
 
 ## Evidence
+
+```
+$ node -e "const s=require('fs').readFileSync('skills/loom-equip/SKILL.md','utf8');for(const w of ['explicit','implicit','never globally'])if(!s.includes(w))process.exit(1)"
+exit 0
+```
