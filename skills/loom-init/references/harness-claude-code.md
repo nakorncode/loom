@@ -1,7 +1,7 @@
 # Claude Code
 
-- **Received:** skills in `.claude/skills/` (copies of `.agents/skills/`), `CLAUDE.md` importing
-  `AGENTS.md`, and `.claude/agents/loom-*.md` when profiles are on.
+- **Received:** skills in `.claude/skills/` (copies of `.agents/skills/`) and `CLAUDE.md` importing
+  `AGENTS.md`.
 - **Prepare:** open the repository and accept the workspace trust dialog. A personal skill of the
   same name beats the repository's, so remove or rename the ones reported.
 - **Use:** type `/loom-roadmap`, `/loom-interview`, `/loom-spec`, `/loom-implement` or

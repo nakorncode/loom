@@ -1,6 +1,6 @@
 ---
 id: 02
-status: open
+status: done
 blocked_by: [01]
 owns: [skills/loom-init/SKILL.md, skills/loom-init/references]
 verify: node -e "const f=require('fs');const s=f.readFileSync('skills/loom-init/SKILL.md','utf8');for(const w of ['chore: set up loom','commit-branch-merge','loom-roadmap','loom-interview','Kiro'])if(!s.includes(w))process.exit(1);if(s.includes('--profiles'))process.exit(1);if(f.existsSync('skills/loom-init/references/harness-opencode.md')||!f.existsSync('skills/loom-init/references/harness-kiro.md'))process.exit(1)"
@@ -16,26 +16,26 @@ welcome message in chat only.
 
 ## Acceptance
 
-- [ ] The questions use the block layout of the interview skill: one numbered block per question, options on
+- [x] The questions use the block layout of the interview skill: one numbered block per question, options on
       their own lines, and a recommendation on each.
-- [ ] The CI provider question comes first and offers off, github and gitlab. The extras question offers only
+- [x] The CI provider question comes first and offers off, github and gitlab. The extras question offers only
       the local commit hook.
-- [ ] The finish question offers the four modes, each with a plain label and a sentence on what it does.
+- [x] The finish question offers the four modes, each with a plain label and a sentence on what it does.
       commit-branch is marked as the default.
-- [ ] The harness question offers Claude Code, Codex, OpenCode and Kiro.
-- [ ] The run line uses the harness values, the finish values and the options that still exist. It has no
+- [x] The harness question offers Claude Code, Codex, OpenCode and Kiro.
+- [x] The run line uses the harness values, the finish values and the options that still exist. It has no
       profile option.
-- [ ] For each harness line the script prints, the skill reads that harness's advice file and gives its
+- [x] For each harness line the script prints, the skill reads that harness's advice file and gives its
       setup advice. The Codex advice also says that OpenCode reads the same folder. The Claude Code advice no
       longer mentions profiles. The Kiro advice file exists and covers Kiro's folder, its reading of the
       instructions file, and its skill-loading note.
-- [ ] The protection reference uses commit-branch where it names a finish value.
-- [ ] After the script succeeds, the skill shows git status and the setup commit the script made, or says that
+- [x] The protection reference uses commit-branch where it names a finish value.
+- [x] After the script succeeds, the skill shows git status and the setup commit the script made, or says that
       it made none. Then it gives the welcome message in chat only. The message says what setup did, recommends
       loom-interview and loom-roadmap, and leaves the owner to choose the order.
-- [ ] The closing next-step block names loom-interview as the recommended command and loom-roadmap as the alternative.
-- [ ] The skill files hold no Thai text and name no search tool.
-- [ ] The advice file for OpenCode is deleted, and the advice file for Kiro is added.
+- [x] The closing next-step block names loom-interview as the recommended command and loom-roadmap as the alternative.
+- [x] The skill files hold no Thai text and name no search tool.
+- [x] The advice file for OpenCode is deleted, and the advice file for Kiro is added.
 
 ## Notes
 
@@ -53,4 +53,9 @@ Decisions D1, D4, D5, D7, D8 and D9 of the spec.
   commit itself.
 
 ## Evidence
+
+```
+$ node -e "const f=require('fs');const s=f.readFileSync('skills/loom-init/SKILL.md','utf8');for(const w of ['chore: set up loom','commit-branch-merge','loom-roadmap','loom-interview','Kiro'])if(!s.includes(w))process.exit(1);if(s.includes('--profiles'))process.exit(1);if(f.existsSync('skills/loom-init/references/harness-opencode.md')||!f.existsSync('skills/loom-init/references/harness-kiro.md'))process.exit(1)"
+exit 0
+```
 

@@ -3,7 +3,7 @@
 Read this only when CI is on. The local hook runs only in clones that enabled it, and an agent can
 edit the allowlist. Advise the repository owner; change nothing on the hosting service yourself.
 
-A repository that requires pull requests should keep `finish` as `branch`, since a merge made locally
+A repository that requires pull requests should keep `finish` as `commit-branch`, since a merge made locally
 cannot be pushed to a protected default branch.
 
 ## GitHub
