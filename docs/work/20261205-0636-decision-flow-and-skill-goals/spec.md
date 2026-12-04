@@ -40,24 +40,24 @@ Withdrawn: a separate skill for full autopilot; keeping the one-row-at-a-time di
 
 ## Acceptance
 
-- [ ] The spec and implement skills ask unsure choices in an S-numbered plain round, record sure ones
+- [x] The spec and implement skills ask unsure choices in an S-numbered plain round, record sure ones
       with the source assistant, and write no proposed row. Check: reading them
-- [ ] The review skill for proposed decisions shows every open row in one plain summary numbered S1
+- [x] The review skill for proposed decisions shows every open row in one plain summary numbered S1
       onward, with what happened, why, the effect and a recommendation, and accepts loose replies.
       Check: reading it
-- [ ] A kept or changed row does not appear in the next review, with or without a question index.
+- [x] A kept or changed row does not appear in the next review, with or without a question index.
       Check: reading the skill
-- [ ] Autopilot marks proposed only when unsure, has a full mode that marks nothing, says so when it
+- [x] Autopilot marks proposed only when unsure, has a full mode that marks nothing, says so when it
       starts, stops on serious matters, and lists every remaining row when none is named.
       Check: reading it
-- [ ] The implement, research, interview and autopilot skills choose sub-agents by the recorded order.
+- [x] The implement, research, interview and autopilot skills choose sub-agents by the recorded order.
       Check: reading them
-- [ ] The interview skill may run research and link the record. Check: reading it
-- [ ] The skill helper asks implicit or explicit for a created skill and installs nothing globally.
+- [x] The interview skill may run research and link the record. Check: reading it
+- [x] The skill helper asks implicit or explicit for a created skill and installs nothing globally.
       Check: reading it
-- [ ] A first setup run creates the four document folders. Check: `node --test tests/init.test.mjs`
-- [ ] The rows named in S6 no longer count as proposed. Check: the verify command of task 07
-- [ ] The installed copies match their sources and the checks pass.
+- [x] A first setup run creates the four document folders. Check: `node --test tests/init.test.mjs`
+- [x] The rows named in S6 no longer count as proposed. Check: the verify command of task 07
+- [x] The installed copies match their sources and the checks pass.
       Check: `node scripts/check.mjs main`
 
 ## Out of scope
