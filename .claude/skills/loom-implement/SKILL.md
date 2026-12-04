@@ -62,7 +62,8 @@ continue at step 3 with that task. A `blocked` task needs its blocker resolved f
 
 - Open tasks remain: go to step 3.
 - Every task is `done` or `dropped` and `review.md` is missing or not `pass`: go to step 4.
-- Every task is `done` or `dropped` and the review passed: go to step 5.
+- Every task is `done` or `dropped` and the review passed: go to step 5. When the spec is still `active`
+  then, because loom-review ran on its own, first close it as the pass case of step 4 does.
 - Nothing can start: report what blocks what, recommend a next step, and stop.
 
 ## 3. Work it
@@ -80,7 +81,8 @@ Every command in the steps below runs with the worktree folder `.loom/worktrees/
 4. On success, tick the acceptance items, and under `## Evidence` add one fenced block: the line
    `$ <verify command>`, the output as printed (trim long output to the lines that show the result),
    and the line `exit 0`. Record only what a command actually printed. Set `status: done`.
-5. Run `node .loom/validate.mjs check`, then commit the change and the task file as one commit.
+5. Run `node .loom/validate.mjs check`, then commit the change and the task file as one commit. In a
+   `do-nothing` run make no commit: leave both uncommitted in the worktree folder and go on.
 6. After two failed attempts, set `status: blocked`, write what failed under `## Notes`,
    recommend a next step, and stop.
 
@@ -88,20 +90,27 @@ Return to step 2.
 
 ## 4. Review
 
-Run loom-review in a sub-agent, with the work item id as its input. Use the `loom-reviewer` profile in
-its place when it is present, as the Agents section says. loom-review reviews the diff from the branch
-point against the spec (every acceptance item, checked by running or reading, and ticked when it holds)
-and against the repository's written rules, writes the review file `review.md` of this work item in the
-fields `work_item`, `created`, `base` and `verdict`, in the shape of `templates/review.md` beside this file,
-and reports the verdict. When `docs/ROADMAP.md`
-exists, run `node .loom/validate.mjs roadmap` first. Then act on the verdict:
+Run loom-review in a sub-agent. Give it the work item id, say that loom-implement is calling it, and name
+the finish value of this run. The sub-agent must be able to change files, because loom-review fixes what
+it finds: use the `loom-reviewer` profile for it only when that profile is present and may change files,
+and a general sub-agent otherwise.
 
-- `pass`: set the spec `status: done`, run the validator, commit the review file with that change, and
-  go to step 5. In `do-nothing` they stay uncommitted (section 5).
+loom-review reviews the diff from the branch point against the spec (every acceptance item, checked by
+running or reading, and ticked when it holds) and against the repository's written rules. It commits each
+of its fixes, writes the review file `review.md` of this work item with the fields `work_item`, `created`,
+`base` and `verdict`, in the shape of `templates/review.md` beside this file, and reports the verdict. It
+leaves the review file and the spec ticks uncommitted for you. When `docs/ROADMAP.md` exists, run
+`node .loom/validate.mjs roadmap` first. Then act on the verdict:
+
+- `pass`: set the spec `status: done`, refresh the roadmap when there is one, run the validator, and
+  commit the review file, the spec and the roadmap as one commit. This is the commit that records the
+  passing verdict. Go to step 5.
 - A blocking finding remains after loom-review's fix rounds: write it as a new task file in the same
-  shape as the others, with the next number; the review file records `changes-required`; return to
-  step 2. Commit the review file and the task file as in the pass case, unless the finish value is
-  `do-nothing`.
+  shape as the others, with the next number, and name that task as the finding's resolution in the review
+  file, which records `changes-required`. Commit the review file, the spec ticks and the task file as
+  one commit, and return to step 2.
+
+In a `do-nothing` run neither case commits anything (section 5).
 
 ## 5. Hand over
 
@@ -118,9 +127,10 @@ mode from an unknown value.
 
 ### do-nothing
 
-Leave the finished code, the review file, the review fixes and the spec status change uncommitted in the
-worktree folder `.loom/worktrees/<id>`. Merge nothing, delete nothing and push nothing; keep the branch
-and the worktree. The report names the worktree folder and every uncommitted path, and it states that
+Leave the finished code, the task files, the review file, the review fixes and the spec status change
+uncommitted in the worktree folder `.loom/worktrees/<id>`. The only commit of such a run is the one of the
+work item's documents when its branch is created (section 1). Merge nothing, delete nothing and push
+nothing; keep the branch and the worktree. The report names the worktree folder and every uncommitted path, and it states that
 this run is the exception to one commit per task. Then stop; the owner commits or merges by hand.
 
 ### commit-branch
@@ -137,14 +147,34 @@ Merge without asking. The default branch is the one the remote's head names, oth
 so stop and ask, when any of these holds:
 
 - the fetch fails, or the local default branch is behind its remote branch;
-- `loom/<id>` holds a commit after the one that recorded the passing verdict;
+- `loom/<id>` holds, after the commit that recorded the passing verdict, a commit that changes anything
+  outside `docs/work/<id>/` and `docs/ROADMAP.md`;
 - `git log <default>..loom/<id>` lists a commit this work item did not make.
 
 A tip of the default branch that is not the `base` in `review.md` does not stop this mode. It means the
 default branch has moved, and the rebase rule below applies.
 
-Rebase rule, after step a and before step b, inside the worktree folder `.loom/worktrees/<id>`. Use it
-only when the tip of the default branch is not the `base` in `review.md`:
+After a stop for an unsafe merge the only ways on are to leave the branch, or to bring it up to date as
+the user asks and review it again (step 4). Never merge unreviewed commits and never make a merge commit.
+
+When the merge is safe, run these steps in the main checkout, in order. Going on stops at the first
+failing step, but step e still runs on every exit after step a:
+a. Create the lock file `.loom/merge.lock` exclusively (it must not exist), writing the work item id and
+   the current time into it. If it already exists, stop, name the file, and tell the owner to remove it
+   after checking that no merge is running.
+b. When the default branch has moved, apply the rebase rule below first. Then run `git switch <default>`,
+   `git merge --ff-only loom/<id>` and `node .loom/validate.mjs check`.
+c. Remove the worktree folder `.loom/worktrees/<id>` with a plain `git worktree remove` (never forced).
+   If git refuses because it is not clean, stop and ask; the merge is already in place, say so. Then go to step e.
+d. Run `git branch -d loom/<id>`. Git refuses to delete a branch a worktree still holds, which is why
+   step c comes first.
+e. Delete the lock file `.loom/merge.lock` on every exit after step a, whether the merge succeeded or a
+   later step stopped. Do this before the failure is reported. A stop at step a does not delete it,
+   because that lock belongs to another run. Never delete a lock that another run created before this
+   one started.
+
+Rebase rule, used in step b only when the tip of the default branch is not the `base` in `review.md`.
+It works inside the worktree folder `.loom/worktrees/<id>`:
 
 1. Run `git rebase <default>` in the worktree folder.
 2. Resolve a conflict only when it is a text conflict in which the two sides change different lines or
@@ -157,22 +187,8 @@ only when the tip of the default branch is not the `base` in `review.md`:
 4. A rebase changes the commit hashes of the work branch. The review is not run again, and no merge
    commit is made; step b then fast-forwards the default branch.
 
-Otherwise run the following steps in the main checkout, in order. Going on stops at the first failing step, but step e still runs on every exit after step a:
-a. Create the lock file `.loom/merge.lock` exclusively (it must not exist), writing the work item id and
-   the current time into it. If it already exists, stop, name the file, and tell the owner to remove it
-   after checking that no merge is running.
-b. Run `git switch <default>`, then `git merge --ff-only loom/<id>`, then `node .loom/validate.mjs check`.
-c. Remove the worktree folder `.loom/worktrees/<id>` with a plain `git worktree remove` (never forced).
-   If git refuses because it is not clean, stop and ask; the merge is already in place, say so. Then go to step e.
-d. Run `git branch -d loom/<id>`. Git refuses to delete a branch a worktree still holds, which is why
-   step c comes first.
-e. Delete the lock file `.loom/merge.lock` on every exit after step a, whether the merge succeeded or a
-   later step stopped. Do this before the failure is reported. A stop at step a does not delete it,
-   because that lock belongs to another run. Never delete a lock that another run created before this
-   one started.
-
-After such a stop the only ways on are to leave the branch, or to bring it up to date as the user
-asks and review it again (step 4). Never merge unreviewed commits and never make a merge commit.
+A stop inside the rebase rule still ends with step e. The lock file it deletes is `.loom/merge.lock` of
+the main checkout, not a path inside the worktree folder.
 
 When a step fails, first do step e if the lock was taken; then quote the failure, say which branch holds
 the work, including that the default branch already holds it once the merge has run, and stop. If the
@@ -184,16 +200,19 @@ ask nothing. Report the commits now on the default branch.
 ### commit-branch-merge-push
 
 The same as commit-branch-merge, with its stops, its rebase rule and its steps a to e. Before any merge,
-it stops with the reason when there is no remote. After the merge has succeeded and step e has run, it
+it also stops with the reason when there is no remote, or when `git log <remote>/<default>..<default>`
+lists a commit after the fetch, because the push would publish work this item did not review. Name those
+commits; the owner pushes or removes them, or chooses commit-branch-merge for this run. After the merge has succeeded and step e has run, it
 pushes the default branch without asking, in the main checkout: `git push <remote> <default>`. A failed
 check, a conflict that remains or a failed push stops the run with the reason. Report the commits now on
 the remote default branch.
 
 ## Agents
 
-When `loom-implementer` or `loom-reviewer` profiles exist you may delegate step 3 or step 4 to them.
-Status changes, evidence and commits stay with you, and you check their result by running the
-commands.
+When `loom-implementer` or `loom-reviewer` profiles exist you may delegate step 3 or step 4 to them, with
+the condition step 4 sets for a reviewer. Status changes, evidence and commits stay with you; the one
+exception is the fix commits that loom-review makes inside step 4. You check their result by running the
+commands. A sub-agent starts no further sub-agent.
 
 ## Next step
 

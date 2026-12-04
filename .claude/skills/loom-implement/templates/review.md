@@ -16,7 +16,7 @@ verdict: <pass | changes-required>
 
 | # | Finding | Severity | Resolution |
 |---|---|---|---|
-| F1 | <what is wrong, where> | <blocking | minor> | <fix task NN, accepted debt, or fixed in commit> |
+| F1 | <what is wrong, where> | <blocking | minor> | <fixed in commit hash; fixed, uncommitted; fix task NN; proposal; open; or accepted debt> |
 
 ## Accepted debt
 

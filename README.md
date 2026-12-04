@@ -70,10 +70,11 @@ You need Git, Node 22.20 or later, and network access.
 npx skills@1.10.0 add nakorncode/loom -g
 ```
 
-2. Open a git repository with your agent and run `loom-init`. It asks three questions, then adds
-   the other skills, a document checker and the shared instructions. The commit check is on by
-   default. A CI job for GitHub or GitLab is optional.
-3. Commit the result. Everyone who clones the repository gets the skills with no setup. Each clone
+2. Open a git repository with your agent and run `loom-init`. It asks four questions, then adds
+   the other skills, a document checker and the shared instructions, and commits them as
+   `chore: set up loom`. With other changes already staged it commits nothing and names the paths. The
+   commit check is on by default. A CI job for GitHub or GitLab is optional.
+3. Share that commit. Everyone who clones the repository gets the skills with no setup. Each clone
    turns on the commit check once:
 
 ```bash
@@ -95,14 +96,16 @@ Settle one change, then build it. In Claude Code, the shortest path is:
 - `/loom-spec-and-implement <id>` writes the spec and does the work in one run. The alternative is
   `/loom-spec`, then `/loom-implement <id>`.
 
-Codex writes skill names as `$name`, and OpenCode writes them as `@name`.
+Codex writes skill names as `$name`, and OpenCode writes them as `@name`. In Kiro, ask for the skill by
+its name.
 
 Each skill ends by recommending the next command to type. A run stops and asks you when:
 
 - a question is undecided, or a task is blocked;
 - a claimed task may be your own, or a change falls outside a task's paths;
 - a path that must change already has uncommitted changes you did not make;
-- a merge is not safe, or before anything is pushed or a pull request is opened.
+- a merge is not safe, or before anything is pushed or a pull request is opened. The one exception is
+  the `commit-branch-merge-push` mode below, which pushes the default branch without asking.
 
 ### How finished work ends
 
@@ -117,7 +120,8 @@ Setup saves the choice as `finish` in `.loom/config.json`:
   each task's verify command run. Any other conflict or a failed check stops the run and asks. Nothing
   is pushed.
 - `commit-branch-merge-push`: as `commit-branch-merge`, and then the default branch is pushed without
-  asking. The run stops with the reason when there is no remote, a check fails or a conflict remains.
+  asking. The run stops with the reason when there is no remote, the default branch holds commits that
+  were never pushed, a check fails or a conflict remains.
 
 Saying otherwise in a run changes it for that run.
 

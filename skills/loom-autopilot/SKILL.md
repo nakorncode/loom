@@ -60,7 +60,7 @@ Do these for each named row, one row at a time, in the given order.
 4. Set the row's Work in `docs/ROADMAP.md` to the work item id, and run `node .loom/validate.mjs roadmap`.
 5. Follow `../loom-implement/SKILL.md`: its section 1 to open the item, section 2 to pick tasks, section 3
    to work each task, section 4 to review, and section 5 to merge, with the overrides above. Use
-   `loom-implementer` for step 3 and `loom-reviewer` for step 4, as section 4 says.
+   `loom-implementer` for step 3, and for step 4 the review subagent that its section 4 describes.
 6. Write `questions.md` in the item folder, as section 6 describes, before the item is committed.
 7. Merge the item, under the merge rules of `../loom-implement/SKILL.md` section 5, before the next row
    starts. A fast-forward merge only. A conflict, or a default branch that has moved since the review
@@ -69,9 +69,10 @@ Do these for each named row, one row at a time, in the given order.
 
 ## 4. Subagents
 
-Task implementation goes to `loom-implementer` and review goes to `loom-reviewer`, one task at a time.
-The lead runs the status changes, the evidence, the commits and the verify commands itself, and checks
-each subagent result by running the command again.
+Task implementation goes to `loom-implementer`, one task at a time, and review goes to the subagent that
+section 4 of `../loom-implement/SKILL.md` describes. The lead runs the status changes, the evidence, the
+commits and the verify commands itself, except the fix commits that loom-review makes, and checks each
+subagent result by running the command again.
 
 No subagent starts another subagent. The lead writes the spec, makes every decision and makes the
 merge. A subagent never does these.
@@ -94,8 +95,8 @@ status `open`. The spec's decision table stays the record; this file is only the
 
 After the merge, add a line that starts with `Commits:`, followed by the item's commit hashes, oldest
 first, separated by spaces. The list runs from the review `base` in `review.md` to the new tip of the
-default branch. A fast-forward merge with the base check of the merge rules makes that range exactly the
-item's commits, code commits included, not only the folder's commits. Then run
+default branch. Autopilot merges only by fast-forward from a default branch that has not moved (section 3 step 7), so
+that range is exactly the item's commits, code commits included, not only the folder's commits. Then run
 `node .loom/validate.mjs check` and commit this file on the default branch as one docs commit. That
 commit is not listed in its own `Commits:` line.
 

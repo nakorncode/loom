@@ -17,7 +17,7 @@ Adapted from mattpocock/skills (MIT).
 Take one of these inputs:
 
 - A branch or a diff named by the owner. The base is the merge base of the reviewed head with the default branch, unless the owner names another commit; that commit is the base.
-- A work item id. The head is the branch `loom/<id>`, read from its worktree folder `.loom/worktrees/<id>` when that folder exists. The base is the merge base with the default branch.
+- A work item id. The head is the branch `loom/<id>`, and every read, check, fix and commit of the run happens in its worktree folder `.loom/worktrees/<id>`. When that folder is missing and the branch exists, add it with `git worktree add .loom/worktrees/<id> loom/<id>`; at the end of a direct run, remove a folder this run added with a plain `git worktree remove`, never forced. When the branch no longer exists, report in chat only, and ask before writing or committing anything. The base is the merge base with the default branch.
 - Nothing named. Review the current branch against its merge base.
 
 The default branch is the one the remote's head names, otherwise the local `main` or `master`. Ask when neither or both exist.
@@ -28,7 +28,9 @@ When the input is a work item id, read its spec, the rows of its decision table 
 
 ## 2. Review in one pass
 
-A direct run makes one pass that covers both headings below. When loom-implement calls this skill, run the same pass in a sub-agent and return its report to loom-implement. Read the diff from the base to the head, and read whole files where a finding needs more context.
+A direct run makes one pass that covers both headings below. When loom-implement calls this skill, it has already started a sub-agent for the run: make the same pass there, start no other sub-agent, and return the report. Read the diff from the base to the head, and read whole files where a finding needs more context.
+
+In a `do-nothing` run of a work item the finished work is not committed. Read `git diff <base>` in the worktree folder, which covers committed and uncommitted changes, and read every untracked file that `git status --porcelain --untracked-files=all` lists.
 
 ### Standards
 
@@ -45,10 +47,10 @@ Give each finding a number (F1, F2 and so on), say what is wrong and where, and 
 ## 3. Fix rounds
 
 - Fix every finding within the spec, in at most two fix rounds. A round fixes the open in-spec findings and then checks them. Findings still open after the second round stay open.
-- Check each fix with the verify command of the task it touches, and with `node .loom/validate.mjs check`. A fix that fails either check is undone, and its finding stays open.
-- A fix that passes its checks is one commit on the reviewed branch, with an English message that names the finding. A fix that needs a path no task owns is beyond the spec.
+- Check each fix with the verify command of the task it touches, and with `node .loom/validate.mjs check`. A fix that fails either check is undone, and its finding stays open. Undo only the edits of that fix; never restore a whole file with Git, which would drop uncommitted work.
+- A fix that passes its checks is one commit on the reviewed branch, with an English message that names the finding. Commit only on that branch: when no checkout is on it, do not switch and do not commit elsewhere, but report the findings and ask where to fix them. A fix that needs a path no task owns is beyond the spec.
 - When the input is an uncommitted diff, no fix is committed; the report says so.
-- When a work item is in the run, read the `finish` value in `.loom/config.json`. A missing file or key means `commit-branch`. When the value is `do-nothing`, every fix and the review file stay uncommitted in the worktree folder `.loom/worktrees/<id>`, and the report names that folder and every uncommitted path. When the value is not one of the four known values, stop before any commit and ask.
+- When a work item is in the run, take the finish value that the caller names, otherwise read the `finish` value in `.loom/config.json`. A missing file or key means `commit-branch`. When the value is `do-nothing`, every fix and the review file stay uncommitted in the worktree folder `.loom/worktrees/<id>`, and the report names that folder and every uncommitted path. When the value is not one of the four known values, stop before any commit and ask.
 - A change beyond the spec is never applied. Write it as a proposal with its finding number and the reason it lies beyond the spec.
 
 ## 4. Verdict
@@ -67,9 +69,9 @@ With a work item id, write `docs/work/<id>/review.md` with this frontmatter:
 - `base`: the commit the reviewed diff starts from.
 - `verdict`: `pass` or `changes-required`.
 
-The body has `# Review: <work item title>`, then `## Checked` with a Spec line and a Standards line, then `## Findings` as a table with the columns `#`, `Finding`, `Severity` and `Resolution`. A resolution is `fixed in commit <hash>`, `proposal`, `open` or `accepted debt`. Last comes `## Accepted debt`, listing each item left on purpose and its reason, or `none`.
+The body has `# Review: <work item title>`, then `## Checked` with a Spec line and a Standards line, then `## Findings` as a table with the columns `#`, `Finding`, `Severity` and `Resolution`. A resolution is `fixed in commit <hash>`, `fixed, uncommitted`, `fix task NN`, `proposal`, `open` or `accepted debt`. Last comes `## Accepted debt`, listing each item left on purpose and its reason, or `none`.
 
-Then run `node .loom/validate.mjs check`. Commit the review file as one commit, `docs: record review of <id>`, unless the finish value is `do-nothing`. Do not change the spec status here; loom-implement sets it after a pass.
+Then run `node .loom/validate.mjs check`. In a direct run, commit the review file together with the spec ticks as one commit, `docs: record review of <id>`. When loom-implement called this run, commit neither: loom-implement commits them with the status change or the new task. In `do-nothing` nothing is committed. Do not change the spec status here; loom-implement sets it after a pass.
 
 Without a work item id, print the report in chat only: the verdict, what was checked, the findings table and the proposals. Write no file.
 
