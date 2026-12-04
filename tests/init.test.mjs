@@ -138,6 +138,12 @@ const run = (dir, ...args) => new Promise((resolve) => {
   execFile(process.execPath, [init, '--source', root, ...args], options,
     (error, stdout, stderr) => resolve({ status: error ? error.code : 0, stdout, stderr }));
 });
+// Setup reads personal folders from the home directory, so a case points both home variables at its own folder.
+const runWithHome = (dir, home, ...args) => new Promise((resolve) => {
+  const env = withStandIn({ ...process.env, HOME: home, USERPROFILE: home });
+  execFile(process.execPath, [init, '--source', root, ...args], { cwd: dir, encoding: 'utf8', env },
+    (error, stdout, stderr) => resolve({ status: error ? error.code : 0, stdout, stderr }));
+});
 // The few cases that check the real package runner keep the real npx, with the file's own cache.
 // They stay synchronous, so two of them never use that cache at the same time.
 const runReal = (dir, ...args) => spawnSync(process.execPath, [init, '--source', root, ...args], { cwd: dir, encoding: 'utf8', env: npxEnv });
@@ -290,6 +296,90 @@ test('a committed hook recorded as 100644 is set to 100755 by the setup commit, 
   assert.match(again.stdout, /nothing to change/);
   assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '3');
   assert.equal(git(dir, 'status', '--porcelain'), '');
+});
+
+test('paths Git ignores are left out of the setup commit, named in a note, and the rest is committed', async (t) => {
+  const dir = setup(t, { '.gitignore': 'GLOSSARY.md\n' });
+  commit(dir, 'ignore');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: Git ignores GLOSSARY\.md, so setup left it out/);
+  assert.equal(git(dir, 'log', '-1', '--format=%s').trim(), 'chore: set up loom');
+  const shown = git(dir, 'show', '--name-only', '--format=', 'HEAD');
+  assert.match(shown, /^AGENTS\.md$/m);
+  assert.doesNotMatch(shown, /GLOSSARY/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.equal(git(dir, 'status', '--porcelain'), '');
+  assert.ok(existsSync(join(dir, 'GLOSSARY.md')));
+});
+
+test('an ignored skill folder fails the check, and the note names it and the paths to commit', async (t) => {
+  const dir = setup(t, { '.gitignore': '.claude/\n' });
+  commit(dir, 'ignore');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 1, out.stdout + out.stderr);
+  assert.match(out.stdout,
+    /note: the validator check failed.*commit these paths by hand: .*AGENTS\.md.*Git ignores .*\.claude\/skills\/loom-spec.*remove such a rule/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+});
+
+test('with other changes staged, the note to commit by hand does not list an ignored path', async (t) => {
+  const dir = setup(t, { '.gitignore': 'GLOSSARY.md\n', 'a.txt': 'a\n' });
+  commit(dir, 'init');
+  write(dir, 'b.txt', 'b\n');
+  git(dir, 'add', 'b.txt');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  const byHand = out.stdout.match(/Commit these paths by hand: (.*)/);
+  assert.ok(byHand, out.stdout);
+  assert.match(byHand[1], /AGENTS\.md/);
+  assert.doesNotMatch(byHand[1], /GLOSSARY/);
+  assert.match(out.stdout, /note: Git ignores GLOSSARY\.md/);
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), 'b.txt\n');
+});
+
+test('an ignored hook is neither staged nor marked executable', async (t) => {
+  const dir = setup(t, { '.gitignore': '.loom/hooks/\n' });
+  commit(dir, 'ignore');
+  const out = await run(dir, ...ALL);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /note: Git ignores .*\.loom\/hooks\/pre-commit/);
+  assert.doesNotMatch(out.stdout, /chmod/);
+  assert.equal(git(dir, 'ls-files', '--', HOOK_PATH), '');
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+  assert.equal(git(dir, 'rev-list', '--count', 'HEAD').trim(), '2');
+});
+
+test('a rerun after a run that committed nothing does not commit the untracked hook alone', async (t) => {
+  // The first run fails the validator, so it commits nothing and leaves the hook untracked.
+  const dir = setup(t, { '.loom/allow': '' });
+  write(dir, 'docs/research/notes.md', '# notes\n');
+  assert.equal((await run(dir, ...ALL)).status, 1);
+  rmSync(join(dir, 'docs/research/notes.md'));
+  const out = await run(dir, ...ALL);
+  assert.doesNotMatch(out.stdout, /committed: chore: set up loom/, out.stdout + out.stderr);
+  assert.equal(git(dir, 'ls-files', '--', HOOK_PATH), '');
+  assert.equal(git(dir, 'diff', '--cached', '--name-only'), '');
+});
+
+test('a tracked hook without the executable bit is a changed path on a rerun', async (t) => {
+  const dir = setup(t);
+  assert.equal((await run(dir, ...ALL)).status, 0);
+  git(dir, 'config', 'core.filemode', 'false');
+  git(dir, 'update-index', '--chmod=-x', '--', HOOK_PATH);
+  git(dir, 'commit', '-qm', 'hook not executable');
+  const out = await run(dir);
+  assert.match(out.stdout, /marked \.loom\/hooks\/pre-commit for the setup commit/);
+  assert.match(git(dir, 'ls-files', '--stage', '--', HOOK_PATH), /^100755/);
+});
+
+test('the report of personal copies names the personal Kiro skill folder', async (t) => {
+  const home = folder(t, 'loom-home-');
+  write(home, '.kiro/skills/loom-spec/SKILL.md', '---\nname: loom-spec\n---\n');
+  const dir = setup(t);
+  const out = await runWithHome(dir, home, ...ALL, '--harnesses', 'claude-code');
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.ok(out.stdout.includes(`Personal copy may shadow this repository's: ${join(home, '.kiro/skills/loom-spec')}`), out.stdout);
 });
 
 test('extras can be switched off, and the config has no model', async (t) => {

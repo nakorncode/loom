@@ -55,7 +55,7 @@ pushed. The review is a fixed part of loom-implement that an owner cannot run on
 | P11 | With other changes staged, setup stages nothing, not even the hook's executable bit; its note gives the command | An owner's staged set must not gain setup's file (D9) | proposed |
 | P12 | `commit-branch-merge-push` stops before merging when the local default branch holds commits the remote lacks | Pushing them would publish work that no review of this item saw; this adds one stop to D13 | proposed |
 | P13 | A review run called by loom-implement leaves the review record to loom-implement, which commits it with the status change. A later commit stops a merge only when it changes something outside the work item's folder and the roadmap | Two commits for one verdict made every passing run unsafe to merge | proposed |
-| P14 | Setup leaves ignored paths out of its commit and names them | Ignoring a harness folder is common, and setup must still finish (D9) | proposed |
+| P14 | Setup leaves ignored paths out of its commit and names them. An ignored skill folder that the validator requires still fails the check, and the note names it with the paths to commit | Ignoring a harness folder is common, and setup must still finish (D9) | proposed |
 | P15 | In `do-nothing`, loom-implement makes no task commit, and loom-review reads the uncommitted work of the worktree. The work item's documents are still committed when its branch is created | D11 leaves the finished code uncommitted, and the worktree needs the spec and tasks | proposed |
 
 Withdrawn: keeping `branch` and `merge` as the saved values with new labels (interview Q2, option A);
@@ -106,7 +106,7 @@ file (interview Q1, option C); setup committing every change in the working tree
 - [ ] Setup refuses a model option, saves no model, and stages nothing when other changes are staged.
       Check: `node --test tests/init.test.mjs`
 - [ ] The setup tests that do not check the skills CLI run without the package runner. Check: reading the test file
-- [ ] Setup finishes and commits its other paths when Git ignores some of them. Check: `node --test tests/init.test.mjs`
+- [ ] Setup finishes and commits its other paths when Git ignores some that the validator does not require. Check: `node --test tests/init.test.mjs`
 
 ## Out of scope
 

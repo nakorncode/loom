@@ -299,8 +299,10 @@ function writeHook(config) {
   }
   put(path, '#!/bin/sh\nexec node .loom/validate.mjs check --staged\n');
   // Windows cannot express the executable bit on disk, so the index records it; this step stages nothing.
-  const bit = !git('ls-files', '--stage', path).startsWith('100755');
-  if (bit && !written.has(path)) {
+  // The bit is needed for a hook setup wrote now, or one the index tracks without it; an ignored hook is never staged.
+  const entry = git('ls-files', '--stage', '--', path);
+  const bit = !ignored(path) && (entry ? !entry.startsWith('100755') : written.has(path));
+  if (entry && bit && !written.has(path)) {
     written.add(path);
     changed += 1;
     console.log(`marked ${path} for the setup commit`);
@@ -347,7 +349,7 @@ function seedAllowlist(existing) {
 }
 
 function reportShadows() {
-  const homes = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills'];
+  const homes = ['.claude/skills', '.agents/skills', '.codex/skills', '.config/opencode/skills', '.kiro/skills'];
   const mine = new Set(SKILLS);
   for (const home of homes) {
     const dir = join(homedir(), home);
@@ -357,24 +359,37 @@ function reportShadows() {
   }
 }
 
-/** Commit exactly the paths setup wrote. Changes staged before setup began are left for the owner. */
+/** True when Git ignores a path that exists; a removed path is never ignored, so its removal is still staged. */
+function ignored(path) {
+  if (!existsSync(path)) return false;
+  return spawnSync('git', ['check-ignore', '-q', '--', path], { encoding: 'utf8' }).status === 0;
+}
+
+/** Commit exactly the paths setup wrote that Git does not ignore. Changes staged before setup began are left for the owner. */
 function commitSetup(stagedBefore, bit) {
   const paths = [...written].sort();
-  if (!paths.length) return;
+  const left = paths.filter((path) => ignored(path));
+  const stage = paths.filter((path) => !left.includes(path));
+  if (left.length) {
+    notes.push(`Git ignores ${left.join(' ')}, so setup left ${left.length === 1 ? 'it' : 'them'} out of the setup commit`);
+  }
+  if (!stage.length) return;
+  const mark = bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : '';
   if (stagedBefore.length) {
-    notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${paths.join(' ')}`
-      + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : ''));
+    notes.push(`other changes were already staged, so setup committed nothing. Commit these paths by hand: ${stage.join(' ')}${mark}`);
     return;
   }
-  for (const path of paths) {
+  for (const path of stage) {
     const step = existsSync(path)
       ? spawnSync('git', ['add', '-A', '--', path], { encoding: 'utf8' })
       : spawnSync('git', ['rm', '-q', '--cached', '--ignore-unmatch', '-r', '--', path], { encoding: 'utf8' });
     if (step.status !== 0) fail(`could not stage ${path}\n${step.stderr}`);
   }
-  if (bit) {
+  if (bit && stage.includes(HOOK_PATH)) {
     const step = spawnSync('git', ['add', '--chmod=+x', '--', HOOK_PATH], { encoding: 'utf8' });
     if (step.status !== 0) fail(`could not mark ${HOOK_PATH} executable\n${step.stderr}`);
+  } else if (bit) {
+    notes.push(`${HOOK_PATH} is not in the setup commit; mark it executable with: ${CHMOD_COMMAND}`);
   }
   if (spawnSync('git', ['diff', '--cached', '--quiet'], { encoding: 'utf8' }).status === 0) return;
   const commit = spawnSync('git', ['commit', '-q', '-m', COMMIT_MESSAGE], { encoding: 'utf8' });
@@ -405,8 +420,13 @@ describeHarnesses(config);
 const check = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { encoding: 'utf8' });
 if (check.status === 0) commitSetup(stagedBefore, bit);
 else if (written.size) {
+  // A rerun after the fix rewrites little, so the owner needs the whole list now.
+  const left = [...written].filter((path) => ignored(path)).sort();
+  const rest = [...written].filter((path) => !left.includes(path)).sort();
   notes.push('the validator check failed, so setup committed nothing'
-    + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : ''));
+    + (bit ? `. Mark the hook executable with: ${CHMOD_COMMAND}` : '')
+    + (rest.length ? `. After fixing the problems below, commit these paths by hand: ${rest.join(' ')}` : '')
+    + (left.length ? `. Git ignores ${left.join(' ')}; the check cannot see an ignored skill folder, so remove such a rule` : ''));
 }
 for (const note of notes) console.log(`note: ${note}`);
 console.log(changed ? `loom-init: ${changed} change(s)` : 'loom-init: nothing to change');
