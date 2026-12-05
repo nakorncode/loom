@@ -184,6 +184,8 @@ test('a work item may hold questions.md, at its top level and beside a spec only
   r.remove(`${WORK}/tasks/questions.md`);
   r.write('docs/work/20260106-0900-next/questions.md', questions);
   r.refuses(/20260106-0900-next: work item has no spec\.md/);
+  r.write('docs/work/20260106-0900-next/interview.md', '---\nwork_item: 20260106-0900-next\ncreated: 2026-01-06\n---\n\nfree text\n');
+  r.refuses(/20260106-0900-next: work item has no spec\.md/);
 });
 
 test('a superseded decision needs a successor', (t) => {
