@@ -22,7 +22,7 @@ leaves the decision to start to the person.
 | N2 | An item whose work item is open or active is recommended before the first row whose Work is `none`. | Work already begun finishes before new work starts. | interview round 1, Q2 = A |
 | N3 | When nothing is open or active and no row has Work `none`, the answer says nothing is ready, lists the deferred rows and offers to add a row, asking before any write. | The person sees the state and the next move. | interview round 2, Q3 = A |
 | N4 | An open or active item recommends `loom-interview <id>` while it has no `spec.md`, and `loom-implement <id>` once it has a spec with status `open` or `active`. | An interview has no spec to implement. | interview round 2, Q4 = A |
-| N5 | An interviewing item counts as open or active for N2 and N4. | Q4 names interviewing as a stage, so it must be reachable. | proposed |
+| N5 | An interviewing item counts as open or active for N2 and N4. | Q4 names interviewing as a stage, so it must be reachable. | reviewed by the user, 2026-12-05 |
 | N6 | `loom-roadmap <id>` starts an item exactly as "Start one" does now. | Starting keeps its current behaviour. | interview round 1, Q1 = A |
 
 Withdrawn: starting an item when no item is named; changing the Show section.

@@ -30,13 +30,13 @@ pushed pull request, and adds little for a team whose agents already run the che
 | L8 | For GitLab, setup writes its own job file and creates the pipeline file that includes it only when the repository has none. | An existing pipeline is never edited. | interview Q11 |
 | L9 | Branch protection advice is given only when CI is on, and states that private repositories on GitHub Free cannot use it and that a lone maintainer cannot approve their own pull request. | Advice nobody can follow is noise. | interview Q9; research 20261203-1015-loom-init-project-fit |
 | L10 | There are no setup presets. | There are too few switches to bundle. | interview Q12 |
-| L11 | Checks tied to the kept ones stay: duplicate task numbers, blockers that name no task, tasks finished before their blockers or under a spec not started, list-shaped `blocked_by` and `owns`, review verdict values, and records naming a missing work item. The fact-state check of interviews is dropped. | The first group guards status and frontmatter; the last is content shape. | proposed |
-| L12 | Only Markdown files are judged inside loom's folders. | Images and data kept beside a record are not documents. | proposed |
-| L13 | A saved or passed CI value of on means GitHub, so earlier setups keep their CI. | A rerun must not silently drop a check. | proposed |
-| L14 | The GitHub job names the default branch found at setup: the remote's head, else the branch already written, else a local main or master, else the current branch. | The workflow filter cannot ask the host for it, and a rerun on another branch must not change it. | proposed |
-| L15 | The change warning also covers the GitLab files, though only the GitHub job prints it. | The list of controls stays complete. | proposed |
-| L16 | The first build work item is annotated where this work changes what it promised. | An active spec must not ask for behaviour that was withdrawn. | proposed |
-| L17 | Switching away never removes a GitLab job file that a pipeline still includes, setup names every CI file it keeps, and off is saved as false. | Removing an included file breaks the whole pipeline, and an earlier setup reads the word off as on. | proposed |
+| L11 | Checks tied to the kept ones stay: duplicate task numbers, blockers that name no task, tasks finished before their blockers or under a spec not started, list-shaped `blocked_by` and `owns`, review verdict values, and records naming a missing work item. The fact-state check of interviews is dropped. | The first group guards status and frontmatter; the last is content shape. | reviewed by the user, 2026-12-05 |
+| L12 | Only Markdown files are judged inside loom's folders. | Images and data kept beside a record are not documents. | reviewed by the user, 2026-12-05 |
+| L13 | A saved or passed CI value of on means GitHub, so earlier setups keep their CI. | A rerun must not silently drop a check. | reviewed by the user, 2026-12-05 |
+| L14 | The GitHub job names the default branch found at setup: the remote's head, else the branch already written, else a local main or master, else the current branch. | The workflow filter cannot ask the host for it, and a rerun on another branch must not change it. | reviewed by the user, 2026-12-05 |
+| L15 | The change warning also covers the GitLab files, though only the GitHub job prints it. | The list of controls stays complete. | reviewed by the user, 2026-12-05 |
+| L16 | The first build work item is annotated where this work changes what it promised. | An active spec must not ask for behaviour that was withdrawn. | reviewed by the user, 2026-12-05 |
+| L17 | Switching away never removes a GitLab job file that a pipeline still includes, setup names every CI file it keeps, and off is saved as false. | Removing an included file breaks the whole pipeline, and an earlier setup reads the word off as on. | reviewed by the user, 2026-12-05 |
 
 Withdrawn: allowlist packs for project shapes; checking all of `docs/`; setup presets; CI on by
 default; a warning-only scratch check.

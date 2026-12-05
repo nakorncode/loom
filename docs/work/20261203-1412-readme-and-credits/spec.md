@@ -24,10 +24,10 @@ covers.
 | D3 | Credits name Matt Pocock and the mattpocock/skills repository under MIT, list the five adapted loom skills, and name surveyed tools on a separate line. | Credit is specific and states only what the repository records. | interview round 1, Q3 |
 | D4 | The README is English only. | One document stays correct for everyone. | interview round 1, Q4 |
 | D5 | The README has a short Contributing section and one badge for the test workflow. | Enough for a first release. | interview round 1, Q5 |
-| D6 | The first run is: run loom-init, settle one change with loom-interview, then run loom-spec-and-implement. | It is the shortest path that shows the whole flow. | proposed |
-| D7 | The notes on what is checked and on the roadmap stay in short form, and the link to the design spec moves under Contributing. | A quick start still has to say what setup will enforce. | proposed |
-| D8 | The surveyed tools named are OpenSpec, spec-kit, BMAD-METHOD, microsoft/apm and vercel-labs/skills. | They are the tools the repository records as looked at. | proposed |
-| D9 | The badge points at the future public repository and shows nothing until it is published. | Publishing follows this work and owns no second edit for the badge. | proposed |
+| D6 | The first run is: run loom-init, settle one change with loom-interview, then run loom-spec-and-implement. | It is the shortest path that shows the whole flow. | reviewed by the user, 2026-12-05 |
+| D7 | The notes on what is checked and on the roadmap stay in short form, and the link to the design spec moves under Contributing. | A quick start still has to say what setup will enforce. | reviewed by the user, 2026-12-05 |
+| D8 | The surveyed tools named are OpenSpec, spec-kit, BMAD-METHOD, microsoft/apm and vercel-labs/skills. | They are the tools the repository records as looked at. | reviewed by the user, 2026-12-05 |
+| D9 | The badge points at the future public repository and shows nothing until it is published. | Publishing follows this work and owns no second edit for the badge. | reviewed by the user, 2026-12-05 |
 
 Withdrawn: a long showcase README; an image or diagram; a single credit line; a Thai README; a
 separate contributing file and issue templates.

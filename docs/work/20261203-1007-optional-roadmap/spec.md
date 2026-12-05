@@ -20,7 +20,7 @@ team may want to do, where a plan can be removed or recorded as not going to hap
 | N2 | A plan decided against moves to a Not doing phase, its reason goes to Notes, and it may move back. | Open plans stay easy to read and the reason is not lost. | D2 |
 | N3 | A row with no work item may be deleted on request; a line keeps the highest id used. | Noise can go without an id ever naming two plans. | D3 |
 | N4 | These rules replace the earlier roadmap decision record. | Later work must respect them. | decision record 20261203-1008-roadmap-as-optional-notebook |
-| N5 | The highest-id line is kept by the skill and is not checked by the validator. | The roadmap is a notebook; one more refusal would make it stricter. | proposed |
+| N5 | The highest-id line is kept by the skill and is not checked by the validator. | The roadmap is a notebook; one more refusal would make it stricter. | reviewed by the user, 2026-12-05 |
 
 Withdrawn: asking during setup whether to install the skill; keeping a rejected row in place;
 deleting rows that have a work item.

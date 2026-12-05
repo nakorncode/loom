@@ -34,15 +34,15 @@ made while writing or building, checked by the person who merges.
 | W7 | Installed copies stay real copies. One repository-only command refreshes both skill folders, the lock file and the installed validator from the source skills. | Links break on some Windows clones, and copies are what users get. | D3 |
 | W8 | All twelve review findings are fixed, each code fix with a test. | They were found before release, when fixing is cheapest. | D6 |
 | W9 | Trials in other harnesses are closed for now: the pending trial task of the build work item is dropped, its unproven acceptance line is withdrawn openly, and the trial becomes a deferred roadmap item. | There is no access to those harnesses now. | D5, D12 |
-| W10 | The sync command uses the `skills` CLI against the local repository, so the lock file keeps a local source while loom develops itself. | The lock hashes then come from the same tool users run. | proposed |
-| W11 | Setup copies a locked skill from the folder that has it into a configured folder that lacks it, and downloads only skills that are in neither. | A rerun must not overwrite local edits. | proposed |
-| W12 | Setup leaves the Git hook path alone when the clone has any active hook of its own, not only a pre-commit one. | Pointing Git elsewhere disables them all. | proposed |
-| W13 | An allowlisted skill folder is exempt from the drift check, locked or not. | A repository with existing edited skills must still pass after setup, and allowlist changes are flagged. | proposed |
-| W14 | The index command refuses to replace an index it did not generate. | A hand-written file belongs to its author. | proposed |
-| W15 | An existing roadmap file that is allowlisted is neither checked nor rewritten. | Setup must not break a repository that already has one. | proposed |
-| W16 | Setup keeps an existing pack skill that is missing from the lock file and reports it. | It may hold local work, and setup cannot tell. | proposed |
-| W17 | Two ownership entries that both hold wildcards are compared by their literal folders only. | Refusing a doubtful pair is safer than accepting it. | proposed |
-| W18 | The ending and sequential-work decision records name the roadmap start and the new skill name; the first was clarified in place before it was ever merged. | The rule must match what the skills do. | proposed |
+| W10 | The sync command uses the `skills` CLI against the local repository, so the lock file keeps a local source while loom develops itself. | The lock hashes then come from the same tool users run. | reviewed by the user, 2026-12-05 |
+| W11 | Setup copies a locked skill from the folder that has it into a configured folder that lacks it, and downloads only skills that are in neither. | A rerun must not overwrite local edits. | reviewed by the user, 2026-12-05 |
+| W12 | Setup leaves the Git hook path alone when the clone has any active hook of its own, not only a pre-commit one. | Pointing Git elsewhere disables them all. | reviewed by the user, 2026-12-05 |
+| W13 | An allowlisted skill folder is exempt from the drift check, locked or not. | A repository with existing edited skills must still pass after setup, and allowlist changes are flagged. | reviewed by the user, 2026-12-05 |
+| W14 | The index command refuses to replace an index it did not generate. | A hand-written file belongs to its author. | reviewed by the user, 2026-12-05 |
+| W15 | An existing roadmap file that is allowlisted is neither checked nor rewritten. | Setup must not break a repository that already has one. | reviewed by the user, 2026-12-05 |
+| W16 | Setup keeps an existing pack skill that is missing from the lock file and reports it. | It may hold local work, and setup cannot tell. | reviewed by the user, 2026-12-05 |
+| W17 | Two ownership entries that both hold wildcards are compared by their literal folders only. | Refusing a doubtful pair is safer than accepting it. | reviewed by the user, 2026-12-05 |
+| W18 | The ending and sequential-work decision records name the roadmap start and the new skill name; the first was clarified in place before it was ever merged. | The rule must match what the skills do. | reviewed by the user, 2026-12-05 |
 
 Withdrawn: symbolic links for installed copies; a hand-ticked roadmap; one file per roadmap item;
 the lettered choice and the bare reply that started the next skill; the roadmap running several items
