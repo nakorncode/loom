@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-test('package.json names the public scoped package at version 1.0.0 under MIT', () => {
+test('package.json names the public scoped package at version 1.1.0 under MIT', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.name, '@nakorncode/loom');
-  assert.equal(pkg.version, '1.0.0');
+  assert.equal(pkg.version, '1.1.0');
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.publishConfig.access, 'public');
