@@ -18,9 +18,9 @@ English.
 | run named roadmap rows unattended, marking only unsure choices proposed (none in full mode) | `loom-autopilot` |
 | review the proposed decisions an autopilot run left | `loom-review-proposed` |
 
-- Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`),
-  `docs/decisions/`, `docs/research/`, `docs/handoff/`, `docs/ROADMAP.md`, `GLOSSARY.md`. `<id>` is
-  `YYYYMMDD-HHmm-<slug>`.
+- Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`,
+  `questions.md`), `docs/decisions/`, `docs/research/`, `docs/handoff/`, `docs/ROADMAP.md`,
+  `GLOSSARY.md`. `<id>` is `YYYYMMDD-HHmm-<slug>`.
 - Create only the files the current task needs, and keep loom's notes inside the work item. Leave
   documents and folders of other tools alone.
 - loom checks `docs/work/`, `docs/decisions/`, `docs/research/`, `docs/handoff/` and

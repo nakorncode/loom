@@ -16,8 +16,8 @@ English.
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
 
-- Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`),
-  `docs/decisions/`, `docs/research/`, `docs/handoff/`, `GLOSSARY.md`. `<id>` is
+- Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`,
+  `questions.md`), `docs/decisions/`, `docs/research/`, `docs/handoff/`, `GLOSSARY.md`. `<id>` is
   `YYYYMMDD-HHmm-<slug>`.
 - Create only the files the current task needs. A new Markdown file elsewhere needs a line in
   `.loom/allow`, added with the user's agreement.

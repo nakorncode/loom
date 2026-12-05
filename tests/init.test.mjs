@@ -498,6 +498,17 @@ test('a rerun upgrades an older validator and keeps a newer one', async (t) => {
   assert.equal(read(dir, '.loom/validate.mjs'), withVersion('0.10.0'));
 });
 
+test('a freshly set up repository accepts a work item with questions.md', async (t) => {
+  const dir = setup(t);
+  assert.equal((await run(dir, ...ALL)).status, 0);
+  const id = '20260101-0000-demo';
+  write(dir, `docs/work/${id}/spec.md`, `---\nid: ${id}\nstatus: open\ncreated: 2026-01-01\n---\n\n# Demo\n`);
+  write(dir, `docs/work/${id}/questions.md`,
+    `| Decision | Work | Status |\n|---|---|---|\n| A name | ${id} | open |\n\nCommits: 0000000\n`);
+  const out = spawnSync(process.execPath, ['.loom/validate.mjs', 'check'], { cwd: dir, encoding: 'utf8' });
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+});
+
 test('setup names what each harness received and where its advice is', async (t) => {
   const out = (await run(setup(t), ...ALL)).stdout;
   // OpenCode is covered by the Codex advice, which shares its folder, so its line names that file.

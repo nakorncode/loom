@@ -172,6 +172,20 @@ test('a work item folder with only an interview is accepted, with only tasks ref
   r.refuses(/has no spec\.md/);
 });
 
+test('a work item may hold questions.md, at its top level and beside a spec only', (t) => {
+  const r = repo(t);
+  const questions = '| Decision | Work | Status |\n|---|---|---|\n| names | greeting | open |\n\nCommits: 0000000\n';
+  r.write(`${WORK}/questions.md`, questions);
+  r.passes();
+  r.stage();
+  r.passes('--staged');
+  r.write(`${WORK}/tasks/questions.md`, questions);
+  r.refuses(/tasks\/questions\.md: a work item holds only/);
+  r.remove(`${WORK}/tasks/questions.md`);
+  r.write('docs/work/20260106-0900-next/questions.md', questions);
+  r.refuses(/20260106-0900-next: work item has no spec\.md/);
+});
+
 test('a superseded decision needs a successor', (t) => {
   const r = repo(t);
   r.edit(OLD, 'superseded_by: 20260105-0930-names-from-a-flag', 'superseded_by: none');

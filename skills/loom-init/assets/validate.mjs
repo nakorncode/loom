@@ -13,7 +13,7 @@ import { join } from 'node:path';
 // The check runs inside a repository: Windows must not take a program from its folder.
 process.env.NoDefaultCurrentDirectoryInExePath = '1';
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 const CONTROLS = ['.loom', '.github/workflows/loom.yml', '.github/CODEOWNERS', '.gitlab/loom.yml', '.gitlab-ci.yml'];
 const ALLOW_FILE = '.loom/allow';
 const CONFIG_FILE = '.loom/config.json';
@@ -295,8 +295,8 @@ function inspect(files) {
       const [, id, rest] = item;
       const task = rest.startsWith('tasks/') && TASK_FILE.test(rest.slice(6));
       if (!STAMPED.test(id)) report(path, 'work item folder must be named YYYYMMDD-HHmm-slug');
-      else if (!task && !['spec.md', 'interview.md', 'review.md'].includes(rest))
-        report(path, 'a work item holds only spec.md, interview.md, review.md and tasks/NN-slug.md');
+      else if (!task && !['spec.md', 'interview.md', 'review.md', 'questions.md'].includes(rest))
+        report(path, 'a work item holds only spec.md, interview.md, review.md, questions.md and tasks/NN-slug.md');
       else {
         if (!work.has(id)) work.set(id, new Map());
         work.get(id).set(rest, path);
