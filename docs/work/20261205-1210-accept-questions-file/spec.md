@@ -1,6 +1,6 @@
 ---
 id: 20261205-1210-accept-questions-file
-status: active
+status: done
 created: 2026-12-05T12:10:00+07:00
 kind: fix
 ---
@@ -30,16 +30,16 @@ keeping the commit list in the review record instead, because it reopens the aut
 
 ## Acceptance
 
-- [ ] In a repository freshly set up by `loom-init`, the check passes with a `questions.md` that holds
+- [x] In a repository freshly set up by `loom-init`, the check passes with a `questions.md` that holds
       the decision table and the commit line. Check: `node --test tests/init.test.mjs`
-- [ ] The check accepts the file in the working tree and staged, and still refuses it in a subfolder of
+- [x] The check accepts the file in the working tree and staged, and still refuses it in a subfolder of
       a work item and in a work item that holds no spec or interview alone. A test fails without the fix.
       Check: `node --test tests/validate.test.mjs`
-- [ ] The validator reports version 0.3.1, so that rerunning setup replaces an installed 0.3.0.
+- [x] The validator reports version 0.3.1, so that rerunning setup replaces an installed 0.3.0.
       Check: `node .loom/validate.mjs version`
-- [ ] This repository's validator copy and agent instructions match their sources. Check:
+- [x] This repository's validator copy and agent instructions match their sources. Check:
       `node --test tests/skills.test.mjs`
-- [ ] `node scripts/check.mjs main` passes.
+- [x] `node scripts/check.mjs main` passes.
 
 ## Out of scope
 
