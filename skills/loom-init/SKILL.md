@@ -16,7 +16,8 @@ repository.
 
 Work from the root of the target repository. Read its `AGENTS.md` for a loom block (between
 `<!-- loom:start` and `<!-- loom:end -->`) and the line `Finish mode:` in it: that is the current
-setup, and it becomes your recommendation. Look at which of `.claude/skills/`, `.agents/skills/` and
+setup, and it becomes your recommendation. When `skills-lock.json` records a local path as the source of
+the loom skills, install from that path again unless the owner says otherwise. Look at which of `.claude/skills/`, `.agents/skills/` and
 `.kiro/skills/` already hold loom skills. Without a block, recommend the harnesses whose folders or
 instruction files the repository already has, or all three when there is no sign.
 
