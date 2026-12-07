@@ -19,6 +19,10 @@ document formats. Nothing is tagged or published.
 
 - The upgrade from 2.x in `loom-init` and the README.
 
+### Fixed
+
+- The `GLOSSARY.md` that `loom-init` writes no longer says a task closes with evidence.
+
 ## [0.1.0-alpha.1] - 2026-12-07
 
 ### Changed
