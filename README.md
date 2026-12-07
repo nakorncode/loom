@@ -84,38 +84,32 @@ The install command and setup both take the skills from the default branch. Chan
 Name the command that checks a change in your repository (for example its test command) in your
 `AGENTS.md`. loom runs no check of its own, and the review step runs that command.
 
-## Upgrade
+## Update
 
-To move an installed repository to the newest skills, run the install command from step 1 again, then run
-`loom-init` in the repository. Setup updates the loom skills it installed. A skill
-you edited in the repository is overwritten by the skills CLI: setup warns you first, and keeps your
-edit when you ask.
+To refresh the skills of a repository, run `loom-init` in it again. A skill you edited in the repository is
+overwritten by the skills CLI: setup warns you first, and keeps your edit when you ask.
 
-### Upgrading from 2.x
+## Try changes from a local clone
 
-Release 3.0 installs no script, so a repository set up with 2.x holds files it no longer needs.
-`loom-init` lists them, asks about each group before it installs, and commits the new copies and the
-agreed removals as one commit, `chore: upgrade loom to 3.0`:
+While loom is an alpha, work on it from a clone and use that clone directly, in Claude Code:
 
-- the `.loom/` folder (validator, hook, config, allowlist, worktrees and merge lock), and the setting
-  `core.hooksPath` when it points to `.loom/hooks`; each worktree is removed with
-  `git worktree remove <path>` once its work is merged or abandoned, then `git worktree prune` runs;
-- the line `node .loom/validate.mjs check --staged`, if you added it to a pre-commit hook of your own;
-- the CI check (`.github/workflows/loom.yml`, or the GitLab job and its include) and the two `.gitignore`
-  lines for `.loom/`;
-- the generated pages `docs/work/INDEX.md` and `docs/decisions/INDEX.md`;
-- the sentence in `docs/ROADMAP.md` that names the removed validator, which is replaced;
-- old copies the install does not replace: a `loom-init` inside the repository, and the loom skills of a
-  harness you no longer choose.
+1. Remove a `loom-init` that the skills CLI installed for you:
 
-A run counts as a 2.x upgrade when the repository has `.loom/`, the `core.hooksPath` setting that points
-into it, or a loom CI file. Saved `suite` and `typecheck` commands can be moved into `AGENTS.md`, and a CI
-check you keep fails once the validator or a generated page is gone.
+```bash
+npx skills@1.10.0 remove loom-init -g -y
+```
 
-The saved `finish` value becomes the line `Finish mode:` in the loom block of `AGENTS.md`;
-`commit-branch-merge-push` becomes `commit-branch-merge`, because a push now always waits for you. Closed work
-items keep their reports, and an old `evidence/` folder may stay. Worktrees are no longer used: a work item
-runs on its branch in the checkout, one task at a time.
+2. In the clone, link every skill into `~/.claude/skills/`:
+
+```bash
+node scripts/link-skills.mjs
+```
+
+3. In a test repository, run `/loom-init` and tell it to install from the path of the clone.
+
+The links point at `skills/` in the clone, so an edit or a `git pull` there applies to every project with
+no further step. Claude Code prefers your personal skills over a repository's copies of the same name.
+Run the script again after a skill is added, renamed or removed, and add `--remove` to undo the links.
 
 ## First run
 

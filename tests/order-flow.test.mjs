@@ -81,7 +81,7 @@ test('the README stop list says what an interview-less run decides', () => {
 
 test('the README layout and skills table cover the new files and every shipped skill', () => {
   const readme = text('README.md');
-  for (const file of ['report.md', 'evidence/', 'questions.md', 'INDEX.md'])
+  for (const file of ['report.md', 'questions.md'])
     assert.ok(readme.includes(file), file);
   for (const name of skillNames) assert.ok(readme.includes(`\`${name}\``), `${name} is missing from the README`);
 });

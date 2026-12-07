@@ -12,7 +12,9 @@ work_item: none
 
 The version starts again at `0.1.0-alpha.1`. loom makes no tag, GitHub release or npm publish, and the
 package is `private`. The install command and `loom-init` install from the default branch of the
-repository. A change a user can notice still gets an entry under Unreleased in `CHANGELOG.md`.
+repository. A change a user can notice still gets an entry under Unreleased in `CHANGELOG.md`. The owner
+tries changes from a local clone, linked into their own skills folder. No path upgrades a repository set up
+by an earlier release.
 
 ## Why
 

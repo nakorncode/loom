@@ -10,6 +10,15 @@ document formats. Nothing is tagged or published.
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/link-skills.mjs` links the skills of a clone into your Claude Code skills folder, and
+  `loom-init` can install from a local clone.
+
+### Removed
+
+- The upgrade from 2.x in `loom-init` and the README.
+
 ## [0.1.0-alpha.1] - 2026-12-07
 
 ### Changed
