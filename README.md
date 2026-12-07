@@ -1,0 +1,277 @@
+# loom
+
+[![test](https://github.com/nakorncode/loom/actions/workflows/test.yml/badge.svg)](https://github.com/nakorncode/loom/actions/workflows/test.yml)
+
+loom is a small spec-driven workflow for coding agents. It gives a repository fixed-format
+documents and a full decision history, and the same skills for every contributor, whichever agent
+they use. It is Markdown only: no script, hook or CI check is installed into your repository.
+
+**Status: experimental alpha.** The author is testing it on their own machine, anything may change
+without notice, and nothing is released or published. It has been tried in Claude Code. Support for the
+other harnesses follows their documentation and has not yet been run with a model.
+
+## Why
+
+When several people work on one repository, each with a different agent, files appear that nobody
+asked for. The reasons behind a change are lost with the chat that made it. loom gives each kind of
+record a fixed place and shape, and the agent follows the instructions of the skills; you set the
+bounds in your repository's instruction file and fix a mistake with Git.
+
+## Before and after
+
+Before loom, a repository often collects loose files. This tree is an example, not a real
+repository:
+
+```text
+repo/
+├── TODO.md
+├── PLAN-v2.md
+├── notes/
+│   └── ideas.md
+└── spec-scratch.md
+```
+
+With loom, plans and decisions have fixed places. This is the layout with Claude Code and Agents
+selected:
+
+```text
+repo/
+├── AGENTS.md
+├── CLAUDE.md
+├── GLOSSARY.md
+├── skills-lock.json
+├── .agents/skills/
+├── .claude/skills/
+└── docs/
+    ├── ROADMAP.md
+    ├── work/
+    │   └── <id>/
+    │       ├── interview.md
+    │       ├── spec.md
+    │       ├── tasks/
+    │       │   └── NN-slug.md
+    │       ├── review.md
+    │       ├── questions.md
+    │       └── report.md
+    ├── decisions/
+    ├── research/
+    └── handoff/
+```
+
+Setup creates the empty document folders, and documents appear only when a piece of work needs them.
+loom never moves or deletes files that a repository already has.
+
+## Install
+
+You need Git, and Node 22.20 or later with network access on the machine that installs the skills.
+The repository itself, and every contributor, needs no Node.
+
+1. Install `loom-init`, the only skill the pack lists, for your own agent:
+
+```bash
+npx skills@1.10.0 add nakorncode/loom -g
+```
+
+2. Open a git repository with your agent and run `loom-init`. It asks two questions (how finished
+   work ends, and which harnesses you use), installs the other skills as copies with the skills CLI,
+   writes the loom block into `AGENTS.md`, and commits them as `chore: set up loom`. With other
+   changes already staged it commits nothing and names the paths.
+3. Share that commit. Everyone who clones the repository gets the skills with no setup.
+
+The install command and setup both take the skills from the default branch. Changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
+
+Name the command that checks a change in your repository (for example its test command) in your
+`AGENTS.md`. loom runs no check of its own, and the review step runs that command.
+
+## Upgrade
+
+To move an installed repository to the newest skills, run the install command from step 1 again, then run
+`loom-init` in the repository. Setup updates the loom skills it installed. A skill
+you edited in the repository is overwritten by the skills CLI: setup warns you first, and keeps your
+edit when you ask.
+
+### Upgrading from 2.x
+
+Release 3.0 installs no script, so a repository set up with 2.x holds files it no longer needs.
+`loom-init` lists them, asks about each group before it installs, and commits the new copies and the
+agreed removals as one commit, `chore: upgrade loom to 3.0`:
+
+- the `.loom/` folder (validator, hook, config, allowlist, worktrees and merge lock), and the setting
+  `core.hooksPath` when it points to `.loom/hooks`; each worktree is removed with
+  `git worktree remove <path>` once its work is merged or abandoned, then `git worktree prune` runs;
+- the line `node .loom/validate.mjs check --staged`, if you added it to a pre-commit hook of your own;
+- the CI check (`.github/workflows/loom.yml`, or the GitLab job and its include) and the two `.gitignore`
+  lines for `.loom/`;
+- the generated pages `docs/work/INDEX.md` and `docs/decisions/INDEX.md`;
+- the sentence in `docs/ROADMAP.md` that names the removed validator, which is replaced;
+- old copies the install does not replace: a `loom-init` inside the repository, and the loom skills of a
+  harness you no longer choose.
+
+A run counts as a 2.x upgrade when the repository has `.loom/`, the `core.hooksPath` setting that points
+into it, or a loom CI file. Saved `suite` and `typecheck` commands can be moved into `AGENTS.md`, and a CI
+check you keep fails once the validator or a generated page is gone.
+
+The saved `finish` value becomes the line `Finish mode:` in the loom block of `AGENTS.md`;
+`commit-branch-merge-push` becomes `commit-branch-merge`, because a push now always waits for you. Closed work
+items keep their reports, and an old `evidence/` folder may stay. Worktrees are no longer used: a work item
+runs on its branch in the checkout, one task at a time.
+
+## First run
+
+Settle one change, then build it. The interview is optional. An owner who stays can run, in Claude Code:
+
+```text
+/loom-init
+/loom-interview
+/loom-implement <id>
+```
+
+- `/loom-init` runs once per repository.
+- `/loom-interview` settles the open decisions for one change. Skip it and the model settles them.
+- `/loom-implement <id>` writes the spec when the work item has none, then does the work. The
+  alternative is `/loom-spec`, then `/loom-implement <id>`. `/loom-guide` says which skill to run now.
+
+An owner who leaves gives the order and waits:
+
+```text
+/loom-autopilot <a plain sentence>
+```
+
+Codex writes skill names as `$name`, and OpenCode writes them as `@name`. In Kiro, ask for the skill by
+its name.
+
+Each skill ends by recommending the next command to type. Without an interview, the model settles each
+open choice and marks an unsure one `proposed`, so the run goes on. Serious matters still stop it. A run
+stops and asks you when:
+
+- a question is undecided in a work item with an interview, or a task is blocked;
+- a claimed task may be your own, or a change falls outside a task's paths;
+- a path that must change already has uncommitted changes you did not make;
+- a merge is not safe, or before anything is pushed or a pull request is opened.
+
+An unattended run differs: it asks about no open choice, sets a blocked item aside and never pushes.
+
+### Giving an order
+
+`loom-autopilot` takes one of these, and runs it unattended:
+
+- a plain sentence, which becomes one new roadmap row under `## Orders`;
+- roadmap row ids, such as `R3 R4`;
+- a work item id.
+
+Arguments that are all row or work item ids are read as ids; anything else is one order. One order runs
+under any finish mode. Several rows or ids need `commit-branch-merge`, because each is merged before the
+next starts. The run never pushes: it prints the push command and the commits it would publish.
+
+A blocked item does not end the run. Its work branch is kept unmerged, a `Set aside:` note is written in
+the roadmap, and the run goes on with the rows that do not depend on it. To resume, run the same
+command again when it named row or work item ids; after a plain sentence, run it with the row id the
+report names, because the same sentence would add a second row. Each row continues from its stage.
+Advice for keeping a run going in Claude Code, Codex, OpenCode and Kiro is in
+[skills/loom-autopilot/references/long-runs.md](skills/loom-autopilot/references/long-runs.md). None of
+that advice has been tried in this repository.
+
+### Reading the result
+
+A finished work item has a `report.md` with seven headings: Result, Try it, Checked, Unsure choices,
+Undo, Needs you and Lessons. Its Checked list gives each acceptance item one label:
+
+- `ran`: a run showed it;
+- `read`: it was checked by reading only;
+- `person`: a person still has to check it.
+
+A closed work item with `proposed` decisions also has a `questions.md`, under every finish mode that
+commits. Review those decisions with `/loom-review-proposed`, which reverts a work item only on your yes.
+
+### How finished work ends
+
+The loom block of `AGENTS.md` has one line, `Finish mode:`, chosen at setup:
+
+- `do-nothing`: the finished code stays uncommitted on the work branch, so you can look at it before any
+  commit.
+- `commit-branch` (the default): the work is committed on its branch for a person to merge. loom asks
+  before pushing or opening a pull request.
+- `commit-branch-merge`: after a passing review, the work branch is fast-forwarded into the default
+  branch and deleted, without asking. When the default branch has moved, the work branch is rebased;
+  any conflict that is not plain document text stops the run and asks. Nothing is pushed.
+
+Saying otherwise in a run changes it for that run.
+
+### The roadmap is optional
+
+The roadmap is a notebook of what may come next, including what will not be done and why. It lives
+in `docs/ROADMAP.md`. This repository's roadmap is [docs/ROADMAP.md](docs/ROADMAP.md). The skill that
+changes a row's Work writes its Status by hand. Naming an item, as `loom-roadmap <Rn>`, writes nothing
+and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-interview <Rn>`.
+
+## Skills
+
+| Skill | Job |
+|---|---|
+| `loom-init` | Sets up a repository; the only skill listed when installing the pack |
+| `loom-roadmap` | Optional notebook of plans; recommends how to start one item |
+| `loom-interview` | Interviews you until the open decisions are settled; optional |
+| `loom-spec` | Turns settled decisions into a spec and its tasks |
+| `loom-implement` | Writes the spec when there is none, then works one task at a time, with one commit per task |
+| `loom-review` | Reviews finished work against the standards, a smell baseline and the spec, and fixes what the spec covers; a work item of several tasks, or one that touches auth, data, migrations or payments, gets two readers side by side |
+| `loom-guide` | Says which skill to run now, from the state of the repository; changes nothing |
+| `loom-prune-roadmap` | Removes finished rows, emptied sections and finished notes from `docs/ROADMAP.md`, and keeps every open idea |
+| `loom-autopilot` | Runs an order, roadmap rows or a work item unattended, for an owner who leaves |
+| `loom-review-proposed` | Reviews the decisions an unattended run marked `proposed`, and reverts one on your yes |
+| `loom-research` | Investigates one question against primary sources, in a background sub-agent when the harness can |
+| `loom-handoff` | Records a session so another one can continue it, with a Recheck list that the next session runs before it starts |
+| `loom-equip` | Manages the skills a repository shares with its contributors |
+
+loom targets three choices at setup: Claude Code (`.claude/skills/`), Agents (`.agents/skills/`, read by
+Codex, Antigravity, OpenCode, Hermes, GitHub Copilot, Gemini CLI, Kilo Code, Warp, Windsurf, Qwen Code,
+Mistral Vibe and, unverified, Cursor) and Kiro (`.kiro/skills/`).
+
+### What is not checked
+
+loom has no checker. The skills tell the agent how to write each document, and the review reads the
+result against the spec and your repository's own rules. A spec, a task, a review, a decision and a
+report follow the headings of their templates and stay short (a spec of at most 2,500 words, a task
+1,200, a review 1,500 and a report 1,200); these are advice, not a rule. A record that a newer one
+replaces is deleted when the newer one is written. A closed work item keeps its spec and its report;
+closing deletes its interview, task files and review, and git history keeps them. You may add fields of
+your own to the frontmatter of your documents.
+
+## Contributing
+
+Changes are welcome as issues and pull requests. The skill sources are in `skills/`. Never edit the
+copies in `.agents/skills` and `.claude/skills` by hand. After changing a source, refresh the copies
+and the lock file:
+
+```bash
+node scripts/sync-skills.mjs
+```
+
+Then run the tests:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+Every change a user of the pack can notice gets an entry under Unreleased in
+[CHANGELOG.md](CHANGELOG.md).
+
+The design of loom is recorded in this repository's decisions under `docs/decisions/`.
+
+## Credits
+
+Parts of loom are adapted from the
+[mattpocock/skills](https://github.com/mattpocock/skills) repository by Matt Pocock, under the MIT
+licence. The adapted skills are `loom-interview`, `loom-spec`, `loom-implement`, `loom-research` and
+`loom-handoff`. Each adapted file keeps the line "Adapted from mattpocock/skills (MIT)."
+
+Also looked at while designing loom, with no material taken as adapted:
+[OpenSpec](https://github.com/Fission-AI/OpenSpec), [spec-kit](https://github.com/github/spec-kit),
+[BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) and
+[microsoft/apm](https://github.com/microsoft/apm).
+
+loom is installed with [vercel-labs/skills](https://github.com/vercel-labs/skills).
+
+## Licence
+
+[MIT](LICENSE)
