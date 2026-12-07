@@ -19,6 +19,10 @@ Highest id used: R37
 Write down each problem as it is met, in this file or in a work item. Count a work item only when it was
 real work, not a rehearsal.
 
+Met and fixed on 2026-12-07, running `loom-init` again in capslang: it asked both questions again,
+reused the first setup's commit subject and welcome, and advised removing the linked personal skills.
+Watch the next rerun to see that the fix holds.
+
 ### R36
 
 Start when all of these hold:

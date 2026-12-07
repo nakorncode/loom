@@ -22,6 +22,9 @@ document formats. Nothing is tagged or published.
 ### Fixed
 
 - The `GLOSSARY.md` that `loom-init` writes no longer says a task closes with evidence.
+- Running `loom-init` again keeps the saved answers without asking, commits as `chore: update loom` and
+  closes without the new-repository welcome.
+- The Claude Code advice no longer tells you to remove personal skills that link into a clone of loom.
 
 ## [0.1.0-alpha.1] - 2026-12-07
 

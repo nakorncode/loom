@@ -15,15 +15,23 @@ repository.
 ## 1. Look
 
 Work from the root of the target repository. Read its `AGENTS.md` for a loom block (between
-`<!-- loom:start` and `<!-- loom:end -->`) and the line `Finish mode:` in it: that is the current
-setup, and it becomes your recommendation. When `skills-lock.json` records a local path as the source of
-the loom skills, install from that path again unless the owner says otherwise. Look at which of `.claude/skills/`, `.agents/skills/` and
-`.kiro/skills/` already hold loom skills. Without a block, recommend the harnesses whose folders or
-instruction files the repository already has, or all three when there is no sign.
+`<!-- loom:start` and `<!-- loom:end -->`) and the line `Finish mode:` in it. A repository with that block
+is already set up, and this run is an update; without it, this run is a first setup. When
+`skills-lock.json` records a local path as the source of the loom skills, install from that path again
+unless the owner says otherwise. Look at which of `.claude/skills/`, `.agents/skills/` and
+`.kiro/skills/` already hold loom skills.
+
+An update keeps the saved answers and asks nothing: the finish mode is the one in the block
+(`commit-branch` when the line is missing), and the harnesses are those whose folders hold loom skills.
+Say both in one line, then go to section 3. Ask only the question the owner wants to change, or Q2 when no
+folder holds a loom skill.
+
+In a first setup, recommend the harnesses whose folders or instruction files the repository already has,
+or all three when there is no sign.
 
 ## 2. Ask
 
-Post both questions in one plain-text message, in the order below, then wait. Each question uses the
+In a first setup, post both questions in one plain-text message, in the order below, then wait. Each question uses the
 layout of the interview skill: a numbered title, one paragraph, the options on their own lines, and a
 recommendation.
 
@@ -101,20 +109,21 @@ Then write these files, creating only what is missing and leaving everything els
   an empty `.gitkeep`; leave a folder that already exists as it is. Create no roadmap: that notebook is
   optional.
 
-Commit the files you wrote, the installed skill folders and `skills-lock.json` as `chore: set up loom`.
-When other changes are already staged, commit nothing and name the paths to commit. Do not push.
+Commit the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom` in
+a first setup and `chore: update loom` in an update. When nothing changed, commit nothing and say that the
+repository is current. When other changes are already staged, commit nothing and name the paths to commit. Do not push.
 
 ## 4. Report
 
 For each harness, read its advice file in `references/` and give its setup advice:
-`harness-claude-code.md`, `harness-agents.md` or `harness-kiro.md`. Show `git status` and the setup
-commit. Mention that the repository's `AGENTS.md` should name the command that checks a change (for
+`harness-claude-code.md`, `harness-agents.md` or `harness-kiro.md`. Show `git status` and the commit. Mention that the repository's `AGENTS.md` should name the command that checks a change (for
 example its test command): loom runs no check of its own, and the review step uses that command.
 
 ## 5. Welcome
 
-After the install succeeds and the commit is reported, give the welcome message in chat only. Write no
-file for it. The message says:
+After the install succeeds and the commit is reported, give the closing message in chat only. Write no
+file for it. After an update, say in a few lines which files changed, the harnesses and the finish mode,
+and nothing about starting out. After a first setup, give the welcome, which says:
 
 - what setup did: the harnesses it configured, the skills it installed and the saved finish mode;
 - that a new repository has no plans yet, so the owner starts with one of two steps: `loom-interview`
@@ -128,7 +137,9 @@ written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name
 name the skill as its skill loading expects, as the Kiro advice file describes. Start none of them
 yourself.
 
-Recommended, for the first piece of work (shown for Claude Code):
+After an update, recommend `loom-guide`, which reads what the repository already holds.
+
+After a first setup, recommended for the first piece of work (shown for Claude Code):
 
 ```
 /loom-interview

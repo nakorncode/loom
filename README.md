@@ -86,7 +86,9 @@ Name the command that checks a change in your repository (for example its test c
 
 ## Update
 
-To refresh the skills of a repository, run `loom-init` in it again. A skill you edited in the repository is
+To refresh the skills of a repository, run `loom-init` in it again. It keeps the saved finish mode and
+harnesses without asking, and commits as `chore: update loom`; name a setting to change it. A skill you
+edited in the repository is
 overwritten by the skills CLI: setup warns you first, and keeps your edit when you ask.
 
 ## Try changes from a local clone
