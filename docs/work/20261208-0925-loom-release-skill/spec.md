@@ -1,6 +1,6 @@
 ---
 id: 20261208-0925-loom-release-skill
-status: active
+status: done
 created: 2026-12-08T09:25:00+07:00
 kind: feature
 ---
@@ -37,15 +37,15 @@ first run (the evidence in the repository settles most lines); releasing loom it
 
 ## Acceptance
 
-- [ ] `skills/loom-release/SKILL.md` and its guide template exist, and `node --test tests/skills.test.mjs` passes.
-- [ ] The skill states both modes, and the plan mode changes nothing but the release guide.
-- [ ] The skill states the bump rules, the pre-release stages and the early signs of D6 and D7.
-- [ ] The skill states that an existing release document and an existing scheme or release tool are kept.
-- [ ] The skill states the preconditions of a release run, that outward steps wait for a yes, and what `do-nothing` changes.
-- [ ] The guide template has a place for the scheme, stage, version locations, changelog, tag, local steps, outward steps, check and undo.
-- [ ] `loom-init` installs the skill, the managed block names it at a raised block version, and the copies match the sources.
-- [ ] The README lists the skill and `CHANGELOG.md` has an Unreleased entry.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `skills/loom-release/SKILL.md` and its guide template exist, and `node --test tests/skills.test.mjs` passes.
+- [x] The skill states both modes, and the plan mode changes nothing but the release guide.
+- [x] The skill states the bump rules, the pre-release stages and the early signs of D6 and D7.
+- [x] The skill states that an existing release document and an existing scheme or release tool are kept.
+- [x] The skill states the preconditions of a release run, that outward steps wait for a yes, and what `do-nothing` changes.
+- [x] The guide template has a place for the scheme, stage, version locations, changelog, tag, local steps, outward steps, check and undo.
+- [x] `loom-init` installs the skill, the managed block names it at a raised block version, and the copies match the sources.
+- [x] The README lists the skill and `CHANGELOG.md` has an Unreleased entry.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
