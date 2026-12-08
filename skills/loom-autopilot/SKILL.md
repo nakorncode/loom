@@ -59,8 +59,10 @@ Full mode differs in one thing: it marks no decision `proposed`. Every choice ge
 1. The main checkout must be on the default branch, found as `../loom-implement/SKILL.md` section 5
    says. Otherwise stop.
 2. Read `docs/ROADMAP.md` when it exists, and stop when a row's Work names a folder that is missing.
-3. Read the finish mode as `../loom-implement/SKILL.md` section 5 describes. Never change the loom
-   block of the instruction file. A single order or a single id runs under any of the three modes. For
+3. Read the finish mode as `../loom-implement/SKILL.md` section 5 describes. The loom block of the instruction
+   file changes only with consent: an order in plain words names it, or the row's notes hold the line
+   `Consent: the loom block of the instruction file may change.`, written by the owner. Without consent,
+   section 8 sets the task aside. A single order or a single id runs under any of the three modes. For
    several ids the mode must be `commit-branch-merge`. Otherwise name the mode and ask the user for a
    merging mode for this run, or for one id at a time. An unknown mode stops the run and asks, as
    loom-implement says.
@@ -177,7 +179,8 @@ Run-ending stops end the run in both modes. Report the state and start no furthe
 - a question that `../loom-implement/SKILL.md` asks the user and this skill does not decide.
 
 Set aside. A blocked item does not end the run. This covers a task blocked after two failed attempts, and
-a task that needs a change outside its owned paths, which the run marks blocked instead of asking. Then:
+a task that needs a change outside its owned paths, which the run marks blocked instead of asking. A task that needs the loom block of the instruction
+file without consent is set aside in the same way, with its reason in its notes. Then:
 
 1. On the work branch `loom/<id>`, commit the task file with its status `blocked` and its notes under
    `## Notes`. Partial work may be committed there as a work-in-progress commit. Keep the branch, switch
