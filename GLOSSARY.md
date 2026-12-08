@@ -9,5 +9,6 @@ One line per term, alphabetical, free of implementation detail.
 - **proposed decision**: a choice the assistant was unsure of in a delegated run, left open for the
   owner's review.
 - **roadmap**: the optional notebook of plans, whose item status follows work items.
+- **stack change**: a change of the language, the runtime or the main framework an application is built on; a library or tooling change inside one framework is not one.
 - **task**: one file under a work item that names what it changes, done once that change is checked.
 - **work item**: one folder under `docs/work/` holding a spec, its tasks and its review.

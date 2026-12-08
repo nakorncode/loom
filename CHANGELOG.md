@@ -12,6 +12,9 @@ document formats. Nothing is tagged or published.
 
 ### Added
 
+- `loom-retro` re-checks a whole project against its decisions and specs, and advises on whether a large
+  change of stack is worth its risk and cost. It writes one research record per judgment and changes
+  nothing else. Run `loom-init` again to install it.
 - `loom-release` works out how a project releases, records it in `docs/RELEASE.md`, recommends the next
   version (Semantic Versioning by default, with alpha, beta and rc for a young project) and performs a
   release, asking before anything leaves your machine. Run `loom-init` again to install it.

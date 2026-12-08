@@ -54,6 +54,12 @@
       "source": ".",
       "sourceType": "local"
     },
+    "loom-retro": {
+      "computedHash": "67314f4ec8aea785c49ba478b81b58dc3d5035dbd2467cc2b53af3375c02d9f1",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
     "loom-review": {
       "computedHash": "06ab57b67b828fa0ee4bd350348b7c9ec8b102360c75faafc29a596ea62b1d09",
       "installMode": "copy",
