@@ -1,6 +1,6 @@
 ---
 id: 20261208-2210-unanswered-round-proposed
-status: active
+status: done
 created: 2026-12-08T22:10:00+07:00
 kind: feature
 ---
@@ -27,13 +27,13 @@ Withdrawn: a change to loom-interview, since its round format does not decide an
 
 ## Acceptance
 
-- [ ] loom-spec, loom-implement and loom-autopilot say that a choice from an unanswered round gets a source
+- [x] loom-spec, loom-implement and loom-autopilot say that a choice from an unanswered round gets a source
   starting with `proposed`; proof: the delegated test passes.
-- [ ] The full mode text of loom-autopilot is unchanged; proof: the autopilot test passes.
-- [ ] The two installed copies of each of the three skills equal their source after the sync; proof: the hashes.
-- [ ] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The full mode text of loom-autopilot is unchanged; proof: the autopilot test passes.
+- [x] The two installed copies of each of the three skills equal their source after the sync; proof: the hashes.
+- [x] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
