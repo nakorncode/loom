@@ -41,6 +41,7 @@ test('a release run checks first, waits for a yes outward and respects do-nothin
   has(/on the default branch, with no uncommitted changes/,
     /its tag is unused/,
     /Run only what the user says yes to/,
+    /A command that pushes, publishes or uploads belongs to step 5/,
     /Under `do-nothing`, edit only/,
     /No other loom skill releases/);
 });

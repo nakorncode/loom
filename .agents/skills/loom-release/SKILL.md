@@ -92,13 +92,16 @@ asks or the guide says so.
 4. Write the version into every place the guide lists, and move the Unreleased entries of the changelog
    under the version and today's date. Commit in the repository's message style, or as
    `chore(release): <version>`. Run the guide's steps on this machine, then create an annotated tag in
-   the guide's format.
+   the guide's format, or none when the guide says no tags.
 5. List every step that leaves this machine: a push, a registry publish, a hosted release, an upload.
    Say which of them cannot be undone and which CI jobs a pushed tag starts, then ask. Run only what the
    user says yes to.
 
-A release tool does its own part: do not edit by hand what it owns. A failed step stops the run; say what
-was done and how to undo it.
+A release tool does its own part: do not edit by hand what it owns, and where it or CI makes the commit
+or the tag, make none yourself. A command that pushes, publishes or uploads belongs to step 5, wherever
+the guide lists it and whatever tool runs it. Run a tool in step 4 only with options that keep it on this
+machine; when it has none, it runs in step 5. A failed step stops the run; say what was done and how to
+undo it.
 
 The finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`, `commit-branch` when
 missing. Under `do-nothing`, edit only: commit and tag nothing, and print the commands that remain.

@@ -43,7 +43,7 @@
       "sourceType": "local"
     },
     "loom-release": {
-      "computedHash": "295320956b6597598b8bb7f42f709109e96ea639d27213ffe6e439f1bdc3f32e",
+      "computedHash": "a4e03f785b65d83714393638ede6f9e590da49296de826db8e0dd41cce6e5d29",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
