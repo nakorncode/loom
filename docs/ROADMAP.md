@@ -39,7 +39,7 @@ Highest id used: R47
 
 | ID | Item | Work | Status |
 |---|---|---|---|
-| R46 | A handoff names its target repository, and its receiver checks the claims it makes about loom skills | none | not started |
+| R46 | A handoff names its target repository, and its receiver checks the claims it makes about loom skills | 20261208-2048-handoff-names-target | in progress |
 
 ## Orders
 
