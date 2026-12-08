@@ -19,7 +19,7 @@ alternative.
 No skill waits for a separate approval of a spec. A run stops only for an undecided question, a blocked
 task or a claimed task that may be your own, a change outside a task's owned paths, uncommitted changes
 it did not make on those paths, a merge that is not safe, a serious matter as
-`20261205-1545-delegate-open-choices-when-the-interview-is-skipped` lists them, and before pushing or
+`20261208-2350-note-level-below-proposed` lists them, and before pushing or
 opening a pull request, except the push of the `commit-branch-merge-push` finish value. Choices the
 agent made itself are listed in the final report.
 

@@ -148,7 +148,7 @@ Codex writes skill names as `$name`, and OpenCode writes them as `@name`. In Kir
 its name.
 
 Each skill ends by recommending the next command to type. Without an interview, the model settles each
-open choice and marks an unsure one `proposed`, so the run goes on. Serious matters still stop it. A run
+open choice and marks an unsure one `proposed`, or `noted` when it binds nothing else, so the run goes on. Serious matters still stop it. A run
 stops and asks you when:
 
 - a question is undecided in a work item with an interview, or a task is blocked;
