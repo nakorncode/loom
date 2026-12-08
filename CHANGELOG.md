@@ -18,12 +18,19 @@ document formats. Nothing is tagged or published.
 - `scripts/link-skills.mjs` links the skills of a clone into your Claude Code skills folder, and
   `loom-init` can install from a local clone.
 
+### Changed
+
+- The README says that the repository's copies are the set that counts and only `loom-init` is installed
+  globally.
+
 ### Removed
 
 - The upgrade from 2.x in `loom-init` and the README.
 
 ### Fixed
 
+- `loom-init` no longer writes an older loom block and skill list over a newer repository; it changes
+  nothing and says how to update it. Update your `loom-init` once to get this check.
 - The `GLOSSARY.md` that `loom-init` writes no longer says a task closes with evidence.
 - Running `loom-init` again keeps the saved answers without asking, commits as `chore: update loom` and
   closes without the new-repository welcome.

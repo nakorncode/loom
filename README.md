@@ -87,6 +87,14 @@ Name the command that checks a change in your repository (for example its test c
 
 ## Update
 
+The copies committed in the repository are the set that counts. Install only `loom-init` globally, not the
+whole pack: Claude Code prefers a personal skill over the repository copy of the same name, so an old
+global set would stay in use. Update a repository when you start work in it.
+
+`loom-init` changes nothing in a repository whose loom block is newer than its own, and tells you to
+update it by running the install command again. A `loom-init` from before this check cannot tell, so
+update yours once.
+
 To refresh the skills of a repository, run `loom-init` in it again. It keeps the saved finish mode and
 harnesses without asking, and commits as `chore: update loom`; name a setting to change it. A skill you
 edited in the repository is
@@ -94,7 +102,8 @@ overwritten by the skills CLI: setup warns you first, and keeps your edit when y
 
 ## Try changes from a local clone
 
-While loom is an alpha, work on it from a clone and use that clone directly, in Claude Code:
+This is only for working on loom itself. While loom is an alpha, work on it from a clone and use that
+clone directly, in Claude Code:
 
 1. Remove a `loom-init` that the skills CLI installed for you:
 

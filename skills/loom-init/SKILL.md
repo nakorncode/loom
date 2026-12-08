@@ -21,6 +21,15 @@ is already set up, and this run is an update; without it, this run is a first se
 unless the owner says otherwise. Look at which of `.claude/skills/`, `.agents/skills/` and
 `.kiro/skills/` already hold loom skills.
 
+When the repository has a loom block, compare the number in its marker with the number in
+`templates/agents-block.md` (`v:N` in both), before anything else. A marker without a number counts as
+older. When the repository's number is higher, this `loom-init` is older than the repository: install
+nothing, write nothing and commit nothing, and ask no question. Give both numbers, say that running would
+take the repository backwards, and tell the owner to update `loom-init` and run it again. A copy installed
+by the skills CLI is updated with `npx skills@1.10.0 add nakorncode/loom -g`; a copy linked from a clone
+of loom is updated with `git pull` in that clone. Then end the run, recommending `loom-init` after the
+update.
+
 An update keeps the saved answers and asks nothing: the finish mode is the one in the block
 (`commit-branch` when the line is missing), and the harnesses are those whose folders hold loom skills.
 Say both in one line, then go to section 3. Ask only the question the owner wants to change, or Q2 when no
