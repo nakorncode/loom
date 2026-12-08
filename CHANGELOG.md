@@ -33,6 +33,9 @@ document formats. Nothing is tagged or published.
   the research record as the source of the choice.
 - A less sure choice that binds nothing else is recorded as `noted`, and the other less sure choices stay
   `proposed`. The review skill does not review a `noted` choice.
+- A handoff record names its target repository in its frontmatter, and its receiver stops before running any
+  check when the name differs from its own checkout. The receiver also reads each loom skill that a claim in the
+  record names, as it is now, before it trusts the claim.
 
 ### Removed
 
