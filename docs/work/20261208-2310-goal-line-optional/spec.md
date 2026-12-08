@@ -1,6 +1,6 @@
 ---
 id: 20261208-2310-goal-line-optional
-status: active
+status: done
 created: 2026-12-08T23:10:00+07:00
 kind: chore
 ---
@@ -27,15 +27,15 @@ Withdrawn: removing the goal line; changing the bound.
 
 ## Acceptance
 
-- [ ] The autopilot's start section says the goal line is optional, and that a run resumes when the same command runs
+- [x] The autopilot's start section says the goal line is optional, and that a run resumes when the same command runs
   again; proof: the autopilot test passes.
-- [ ] The goal line text and the N rule are unchanged; proof: the autopilot test passes.
-- [ ] The keep-going line of the Claude Code harness in the reference says the goal line is optional; proof: the
+- [x] The goal line text and the N rule are unchanged; proof: the autopilot test passes.
+- [x] The keep-going line of the Claude Code harness in the reference says the goal line is optional; proof: the
   autopilot test passes.
-- [ ] The two installed copies of the autopilot skill equal its source after the sync; proof: the hashes.
-- [ ] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The two installed copies of the autopilot skill equal its source after the sync; proof: the hashes.
+- [x] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
