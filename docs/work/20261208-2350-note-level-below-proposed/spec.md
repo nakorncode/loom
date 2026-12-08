@@ -1,6 +1,6 @@
 ---
 id: 20261208-2350-note-level-below-proposed
-status: active
+status: done
 created: 2026-12-08T23:50:00+07:00
 kind: feature
 ---
@@ -30,18 +30,18 @@ anything; a change to the managed block.
 
 ## Acceptance
 
-- [ ] loom-spec, loom-implement and the autopilot default mode say that a less sure choice that binds nothing else gets a
+- [x] loom-spec, loom-implement and the autopilot default mode say that a less sure choice that binds nothing else gets a
   source starting with `noted`, and that any other keeps `proposed`; proof: the delegated and autopilot tests pass.
-- [ ] Full mode and the unanswered-round rule keep their wording; proof: the tests that pin them pass.
-- [ ] loom-review-proposed says that a `noted` choice is not reviewed there; proof: the reporting test passes.
-- [ ] The successor decision exists with this work item in its frontmatter, the replaced record is gone, and the record that
+- [x] Full mode and the unanswered-round rule keep their wording; proof: the tests that pin them pass.
+- [x] loom-review-proposed says that a `noted` choice is not reviewed there; proof: the reporting test passes.
+- [x] The successor decision exists with this work item in its frontmatter, the replaced record is gone, and the record that
   cited it names the successor; proof: read, and the change lists the three files.
-- [ ] The README sentence about unsure choices names `noted` as well, and its test passes; proof: the order-flow test passes.
-- [ ] The managed block is unchanged; proof: the skills test, which checks the block, passes.
-- [ ] The installed copies of the four skills equal their source after the sync; proof: the hashes.
-- [ ] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The README sentence about unsure choices names `noted` as well, and its test passes; proof: the order-flow test passes.
+- [x] The managed block is unchanged; proof: the skills test, which checks the block, passes.
+- [x] The installed copies of the four skills equal their source after the sync; proof: the hashes.
+- [x] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
