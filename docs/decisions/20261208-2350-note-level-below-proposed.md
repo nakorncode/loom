@@ -21,6 +21,9 @@ needs no later review. What happens to a choice it is less sure of depends on th
 - A choice from a round the owner has not answered is recorded as `proposed` in any run that decides it, whatever it
   binds.
 
+A work item without an interview stays delegated while it is implemented: its open choices are settled by the run
+under the rule above.
+
 Serious matters stop every run: loss that reverting cannot restore, spending money, secrets or credentials, sending
 anything outside the machine, and changing files outside the repository.
 
