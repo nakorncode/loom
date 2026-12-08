@@ -26,7 +26,7 @@ time, and the same change judged later costs more.
 | D7 | A stack change is a change of the language, the runtime or the main framework the application is built on; a library or tooling change inside one framework is not one. | It matches the owner's examples and keeps judgments to changes worth a research record. | assistant: interview Q7, recommendation A, decided by the run. |
 | D8 | A verdict needs every decisive claim verified; otherwise the record says "not judged" and names what would settle the claim. | The handoff's own risk is advice read as a decision, and a verdict on an unverified claim is that harm. | assistant: the threshold was not asked in any round; decided by the run. |
 | D9 | Outside queries carry no project or personal names. | The handoff assumed the research skill has this rule; it does not, so the new skill states it. | Handoff 20261208-1947-loom-retro-idea, Risks. |
-| D10 | The routing table of the agents block stays as it is, so the skill is found by name and through the README table. | A routing row changes the block, which every repository then has to update through `loom-init`; that is a decision of its own. | proposed by assistant: the row helps the owner, but it forces a block update everywhere. |
+| D10 | The managed block names the skill in its routing table, and its block number rises by one in the template and in the instruction file. | The repository check requires every pack skill to be named in the block, and a changed block takes a new number so that `loom-init` installs it. The autopilot rule forbids changing the block, so task 04 waits for the owner's yes. | The managed-block check of the repository's skill tests, and decision 20261208-0950-loom-init-never-downgrades; the owner's yes is pending. |
 
 Withdrawn: a skill kept only in the loom repository; a whole-project mode of the review skill; a roadmap
 row or a draft decision written by the skill; a reading of the decisions and specs alone, or of the code
@@ -49,7 +49,7 @@ languages, or one that includes every dependency.
 ## Out of scope
 
 - A version number, a tag or a release; the release skill owns them.
-- Any change to the loom guide, to the routing table of the agents block, or to its block number.
+- Any change to the loom guide.
 - The read-only report script of R38.
 - A judgment of any repository other than loom: the skill is written here and not run on another project.
 - Any script, hook or generated file in a repository that loom sets up.
@@ -69,7 +69,8 @@ as the other skills. Its tests go in one new test file.
   The skill itself must research each claim for each judgment.
 - The fivehearts facts in the handoff were checked on 2026-12-08 at commit ff90f0e. They are context, and
   no acceptance item depends on them.
-- No question is undecided. Decisions D4 and D10 are `proposed` and wait for the owner's review.
+- No question is undecided. Decision D4 is `proposed` and waits for the owner's review. Decision D10 waits
+  for the owner's yes, which task 04 needs, because the autopilot rule forbids changing the loom block.
 
 ## Provenance
 
