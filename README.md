@@ -227,6 +227,7 @@ and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-i
 | `loom-review-proposed` | Reviews the decisions an unattended run marked `proposed`, and reverts one on your yes |
 | `loom-release` | Works out how the project releases and records it in `docs/RELEASE.md`, recommends the next version (Semantic Versioning by default, with alpha, beta and rc for a young project) and performs a release, asking before anything leaves your machine |
 | `loom-research` | Investigates one question against primary sources, in a background sub-agent when the harness can |
+| `loom-retro` | Re-checks the whole project against its decisions and specs and advises on large stack changes; writes research records only |
 | `loom-handoff` | Records a session so another one can continue it, with a Recheck list that the next session runs before it starts |
 | `loom-equip` | Manages the skills a repository shares with its contributors |
 

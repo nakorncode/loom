@@ -85,7 +85,7 @@ Run this from the target repository. It needs Node 22.20 or later and network ac
 repository itself needs neither afterwards.
 
 ```bash
-DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release -a codex claude-code kiro-cli --copy -y
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
 Adjust the `-a` list to the answers: `codex` always (it writes the shared `.agents/skills/` folder),
@@ -97,10 +97,10 @@ first:
 
 ```powershell
 $env:DO_NOT_TRACK = '1'
-npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release -a codex claude-code kiro-cli --copy -y
+npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
-The list names the thirteen skills of the pack other than `loom-init`, which the owner installs for
+The list names the fourteen skills of the pack other than `loom-init`, which the owner installs for
 their own agent and which never goes into the repository. A rerun updates the copies; the CLI overwrites a copy that
 was edited in the repository, so tell the owner which copies differ (`git status`) before running it,
 and keep their edit when they ask.
