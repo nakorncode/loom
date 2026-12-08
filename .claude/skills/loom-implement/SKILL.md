@@ -82,7 +82,8 @@ blocker resolved first.
    ask it in a plain chat round numbered `S1`, `S2` and wait. A choice from an unanswered round, an earlier round the owner has not answered, takes a
    source starting with `proposed`, not `assistant`. Less sure, and there is no
    `interview.md`: record it as a row with a source starting with `proposed` in the same table, and go
-   on, unless it is a serious matter of section 1, which stops the run. Editing that table is always
+   on, unless it is a serious matter of section 1, which stops the run. A choice that binds nothing else may take a source starting with `noted` instead, as the
+   spec skill says. Editing that table is always
    allowed. A change outside every task, such as a documentation pass, is not part of this run: ask
    whether to make it a task, or record it under `## Notes` of the work item.
 3. Run the checks that the repository's instruction file names for the paths you changed, the narrowest
