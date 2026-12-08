@@ -41,8 +41,9 @@ with `proposed`, such as `proposed by assistant`, never `assistant`: the owner d
 
 Without an `interview.md`, the interview is optional, and skipping it hands the choices to you. Ask
 nothing. When you are at least 75 percent sure of your recommendation, decide it and give it the
-source `assistant`. When you are less sure, decide it with your recommendation and give it a source
-that starts with `proposed`, such as `proposed by assistant`. Do not send the user to `loom-interview`,
+source `assistant`. When you are less sure, decide it with your recommendation. A choice that binds nothing else, one that no
+other row, task, decision or work item reads, gets a source that starts with `noted`, such as `noted by
+assistant`. Any other gets a source that starts with `proposed`, such as `proposed by assistant`. Do not send the user to `loom-interview`,
 and do not stop: the run goes on. The Why column of a `proposed` row says why the choice was unsure and
 what it costs if it is wrong.
 

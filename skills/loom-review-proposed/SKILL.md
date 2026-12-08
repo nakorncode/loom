@@ -8,7 +8,9 @@ metadata:
 
 # loom-review-proposed
 
-A `proposed` decision is one that an unattended run chose while it was less than 75 percent sure. It
+A `proposed` decision is one that an unattended run chose while it was less than 75 percent sure and that
+binds something else. A choice that binds nothing else is recorded as `noted` instead, and is not reviewed
+here. It
 stays in the decision table of the work item's `spec.md` as the record. The user confirms, changes or
 reverts it here. Chat in the user's language; every file this skill writes is English.
 
