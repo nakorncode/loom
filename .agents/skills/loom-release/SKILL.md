@@ -104,7 +104,8 @@ machine; when it has none, it runs in step 5. A failed step stops the run; say w
 undo it.
 
 The finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`, `commit-branch` when
-missing. Under `do-nothing`, edit only: commit and tag nothing, and print the commands that remain.
+missing. Under `do-nothing`, edit only: after step 3, write the version and the changelog and stop there.
+Commit and tag nothing, run no step of step 4 or 5, and print the commands that remain.
 
 ## Next step
 
