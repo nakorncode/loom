@@ -1,6 +1,6 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
 owns: [skills/loom-spec/SKILL.md]
 ---
@@ -14,12 +14,12 @@ know, and cites the record as the source.
 
 ## Acceptance
 
-- [ ] One paragraph in section 1 of the spec step, placed after the paragraph that starts "Weigh each choice the user
+- [x] One paragraph in section 1 of the spec step, placed after the paragraph that starts "Weigh each choice the user
   has not made" and before the paragraph that starts "With an `interview.md`". It says: when a choice rests on facts
   you do not reliably know, such as how an outside tool behaves today or how the options compare, run
   `../loom-research/SKILL.md` for it without being asked, and cite its record as the source of the choice, as
   `../loom-interview/SKILL.md` does. The phrase `rests on facts you do not reliably know` appears in it.
-- [ ] Nothing else in the file changes.
+- [x] Nothing else in the file changes.
 
 ## Notes
 
