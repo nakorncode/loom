@@ -26,7 +26,7 @@ Highest id used: R47
 | R41 | Check the registration points of a change while writing the spec, before any task runs | 20261208-2130-registration-points-in-spec | done |
 | R42 | Mark the decisions of an unanswered interview round as proposed, not assistant | 20261208-2210-unanswered-round-proposed | done |
 | R43 | Make the /goal line optional, since the owner has to type it | 20261208-2310-goal-line-optional | done |
-| R47 | Run research for the facts a decision rests on, as the interview does | none | not started |
+| R47 | Run research for the facts a decision rests on, as the interview does | 20261208-2340-research-for-decision-facts | in progress |
 
 ## Lighter verification
 
