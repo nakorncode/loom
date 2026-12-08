@@ -78,7 +78,11 @@ test('a work item with an interview and no spec is run by writing the spec from 
 test('one order runs under any finish mode, and several ids need commit-branch-merge', () => {
   assert.match(preflight, /A single order or a single id runs under any of the three modes/);
   assert.match(preflight, /For several ids the mode must be `commit-branch-merge`/);
-  assert.match(preflight, /Never change the loom block of the instruction file/);
+});
+
+test('the preflight states the consent rule and the consent line', () => {
+  assert.match(preflight, /changes only with consent/);
+  assert.match(preflight, /Consent: the loom block of the instruction file may change\./);
 });
 
 test('no sentence still makes commit-branch-merge the value for every run', () => {
@@ -157,6 +161,10 @@ test('stops no longer include a blocked task or a change outside owned paths', (
   assert.match(stops, /a serious matter, which the run never decides by itself/);
   assert.match(stops, /any push, pull request or remote creation/);
   assert.match(stops, /a merge that is not safe under the merge rules/);
+});
+
+test('section 8 sets aside a task that needs the loom block without consent', () => {
+  assert.match(setAside, /loom block of the instruction\s+file without consent is set aside/);
 });
 
 test('a blocked item is set aside on its branch and recorded in the roadmap, not a stop', () => {

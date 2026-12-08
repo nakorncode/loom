@@ -1,6 +1,6 @@
 ---
 id: 02
-status: open
+status: done
 blocked_by: [1]
 owns: [tests/autopilot.test.mjs]
 ---
@@ -13,12 +13,12 @@ The autopilot test file pins the new consent wording and the set-aside of a task
 
 ## Acceptance
 
-- [ ] The assertion that pinned "Never change the loom block of the instruction file" now pins the new consent
+- [x] The assertion that pinned "Never change the loom block of the instruction file" now pins the new consent
   sentence of section 2, step 3.
-- [ ] One new test asserts that the consent line text `Consent: the loom block of the instruction file may
+- [x] One new test asserts that the consent line text `Consent: the loom block of the instruction file may
   change.` appears in the preflight section.
-- [ ] One new test asserts that section 8 says a task needing the loom block without consent is set aside.
-- [ ] `node --test tests/autopilot.test.mjs` passes.
+- [x] One new test asserts that section 8 says a task needing the loom block without consent is set aside.
+- [x] `node --test tests/autopilot.test.mjs` passes.
 
 ## Notes
 
