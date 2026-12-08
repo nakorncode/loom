@@ -2,7 +2,7 @@
 
 Optional notes on what may come next. Status follows each row's Work and is written by hand.
 
-Highest id used: R38
+Highest id used: R39
 
 ## Alpha to release
 
@@ -17,6 +17,12 @@ Highest id used: R38
 | ID | Item | Work | Status |
 |---|---|---|---|
 | R38 | Report which repositories are behind with a read-only script in loom | none | not started |
+
+## Orders
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R39 | Build the loom-retro skill from the retro handoff | none | not started |
 
 ## Notes
 
