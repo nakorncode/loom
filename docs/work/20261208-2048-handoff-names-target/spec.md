@@ -1,6 +1,6 @@
 ---
 id: 20261208-2048-handoff-names-target
-status: active
+status: done
 created: 2026-12-08T20:48:00+07:00
 kind: feature
 ---
@@ -30,21 +30,21 @@ a hard failure in place of stop-and-report.
 
 ## Acceptance
 
-- [ ] The template's frontmatter has a `target_repository` line that asks for a name and never a path; proof:
+- [x] The template's frontmatter has a `target_repository` line that asks for a name and never a path; proof:
   `node --test tests/handoff.test.mjs` passes.
-- [ ] The writing step of loom-handoff sets the field to the folder name of the checkout and never to a path; proof:
+- [x] The writing step of loom-handoff sets the field to the folder name of the checkout and never to a path; proof:
   the handoff test passes.
-- [ ] The picking-up step compares the field with the folder name of this checkout and, when they differ, stops
+- [x] The picking-up step compares the field with the folder name of this checkout and, when they differ, stops
   before any Recheck line and names the repository the record is for; proof: the handoff test passes.
-- [ ] A claim about a loom skill names its `SKILL.md` path in Recheck, and the reader reads that file as it is now
+- [x] A claim about a loom skill names its `SKILL.md` path in Recheck, and the reader reads that file as it is now
   before it trusts the claim; proof: the handoff test passes.
-- [ ] The Recheck sentence pinned by the lean-skills test keeps its words; proof:
+- [x] The Recheck sentence pinned by the lean-skills test keeps its words; proof:
   `node --test tests/lean-skills.test.mjs` passes.
-- [ ] The Unreleased section of the changelog holds an entry for this change; proof:
+- [x] The Unreleased section of the changelog holds an entry for this change; proof:
   `node --test tests/changelog.test.mjs` passes.
-- [ ] The installed copies and the lock file match the sources after the sync; proof:
+- [x] The installed copies and the lock file match the sources after the sync; proof:
   `node --test tests/sync.test.mjs` passes.
-- [ ] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure.
+- [x] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure.
 
 ## Out of scope
 
