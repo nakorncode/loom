@@ -44,6 +44,7 @@ repo/
 ├── .claude/skills/
 └── docs/
     ├── ROADMAP.md
+    ├── RELEASE.md
     ├── work/
     │   └── <id>/
     │       ├── interview.md
@@ -215,6 +216,7 @@ and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-i
 | `loom-prune-roadmap` | Removes finished rows, emptied sections and finished notes from `docs/ROADMAP.md`, and keeps every open idea |
 | `loom-autopilot` | Runs an order, roadmap rows or a work item unattended, for an owner who leaves |
 | `loom-review-proposed` | Reviews the decisions an unattended run marked `proposed`, and reverts one on your yes |
+| `loom-release` | Works out how the project releases and records it in `docs/RELEASE.md`, recommends the next version (Semantic Versioning by default, with alpha, beta and rc for a young project) and performs a release, asking before anything leaves your machine |
 | `loom-research` | Investigates one question against primary sources, in a background sub-agent when the harness can |
 | `loom-handoff` | Records a session so another one can continue it, with a Recheck list that the next session runs before it starts |
 | `loom-equip` | Manages the skills a repository shares with its contributors |

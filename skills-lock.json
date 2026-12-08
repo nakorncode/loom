@@ -13,7 +13,7 @@
       "sourceType": "local"
     },
     "loom-guide": {
-      "computedHash": "af0dd972268dcb217770bcdbb5e8dc1904412cc805638847a47bfcb005860295",
+      "computedHash": "7ba74a0fb69aca0808a701e7d967eaffce77fd47a0fd759fac803991e1f0aacb",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -38,6 +38,12 @@
     },
     "loom-prune-roadmap": {
       "computedHash": "06e23b5f2b9763e6d9b897e446c095bca9e71195f75b3d91c4d775bedafb828a",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "loom-release": {
+      "computedHash": "aafbe5af0df244dffb7cc5787f24643cca3d847b8d63eed70a16d285a606a756",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

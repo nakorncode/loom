@@ -2,7 +2,7 @@
 id: 02
 status: open
 blocked_by: [01]
-owns: [README.md, CHANGELOG.md]
+owns: [CHANGELOG.md]
 ---
 
 # Users can read about loom-release

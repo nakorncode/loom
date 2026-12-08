@@ -30,7 +30,7 @@ test('no skill mentions reports_since, and no skill tells the agent to mark a re
 
 test('the managed block describes the leaner records', () => {
   const block = text('skills/loom-init/templates/agents-block.md').replace(/\s+/g, ' ');
-  assert.match(block, /loom:start v:8/);
+  assert.match(block, /loom:start v:9/);
   assert.match(block, /closing deletes its interview, task files and review/);
 });
 

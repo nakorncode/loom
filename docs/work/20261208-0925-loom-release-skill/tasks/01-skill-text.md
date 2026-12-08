@@ -1,8 +1,8 @@
 ---
 id: 01
-status: open
+status: done
 blocked_by: []
-owns: [skills/loom-release/, skills/loom-init/SKILL.md, skills/loom-init/templates/agents-block.md, skills/loom-guide/SKILL.md, AGENTS.md, .agents/skills/, .claude/skills/, skills-lock.json, tests/release.test.mjs, tests/lean-skills.test.mjs]
+owns: [skills/loom-release/, skills/loom-init/SKILL.md, skills/loom-init/templates/agents-block.md, skills/loom-guide/SKILL.md, AGENTS.md, .agents/skills/, .claude/skills/, skills-lock.json, tests/release.test.mjs, tests/lean-skills.test.mjs, README.md]
 ---
 
 # The loom-release skill exists, is installed with the pack and is pinned by tests
@@ -13,10 +13,10 @@ owns: [skills/loom-release/, skills/loom-init/SKILL.md, skills/loom-init/templat
 
 ## Acceptance
 
-- [ ] `tests/release.test.mjs` was written first, failed, and now passes.
-- [ ] The skill holds every rule under Notes, and its guide template has all the headings listed.
-- [ ] The install list, the managed block (v:9) and `AGENTS.md` name the skill; copies are synced.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `tests/release.test.mjs` was written first, failed, and now passes.
+- [x] The skill holds every rule under Notes, and its guide template has all the headings listed.
+- [x] The install list, the managed block (v:9) and `AGENTS.md` name the skill; copies are synced.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Notes
 
@@ -77,3 +77,7 @@ block row `| release a version, or see how to and which number comes next | loom
 backticks), add `docs/RELEASE.md` to the block's Documents line, bump to `v:9`, update the assertion in
 `tests/lean-skills.test.mjs`, and copy the block into `AGENTS.md` keeping its finish mode line. In
 `loom-guide` add `loom-release` to the useful alternatives only. Then run `node scripts/sync-skills.mjs`.
+
+Ran: `node --test tests/release.test.mjs` failed before the skill existed; `node --test tests/*.test.mjs`
+then passed 146 of 146. `README.md` moved here from task 02 because the suite requires every shipped
+skill in it.
