@@ -88,12 +88,13 @@ asks or the guide says so.
 ## Release run
 
 1. Before writing anything, stop and give the reason unless the checkout is on the default branch, with no
-   uncommitted changes.
+   uncommitted changes. The default branch is the one the remote's head names, otherwise the only local
+   `main` or `master`; ask when it is neither or both. With a remote, fetch its tags first.
 2. Without a guide, do steps 1 to 3 of the plan run; the guide written here does not count as an
    uncommitted change. When the request named no version, work it out as step 4 of the plan run does and
    say which one you will release. When nothing needs releasing, say so and stop.
 3. Stop and give the reason unless the version is newer than the last one, its tag is unused and the
-   guide's check passes.
+   guide's check passes. When the guide names no check, say so and go on.
 4. Write the version into every place the guide lists, and move the Unreleased entries of the changelog
    under the version and today's date. Commit in the repository's message style, or as
    `chore(release): <version>`. Run the guide's steps on this machine, then create an annotated tag in
