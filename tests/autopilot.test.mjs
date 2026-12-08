@@ -127,6 +127,12 @@ test('a size rule for the spec follows loom-spec rather than copying it', () => 
   assert.match(perItem, /Size them to the order, as its section 2 and section 3 say/);
 });
 
+test('the goal line is optional, and a stopped run resumes by running the same command again', () => {
+  assert.match(start, /It is optional: type it as `\/goal`/);
+  assert.match(start, /The run does not need it/);
+  assert.match(start, /resumes when the same command runs again/);
+});
+
 test('the goal line is bounded by 40 turns for each row and points to the reference for other harnesses', () => {
   assert.match(start, /\/goal every named row is done or blocked, or the status line shows a stop, or stop after <N> turns/);
   assert.match(start, /N is 40 times the number of rows: `N = 40 x rows`/);

@@ -28,6 +28,7 @@ document formats. Nothing is tagged or published.
   change must also touch, before its tasks are written.
 - A choice from an interview round the owner has not answered is recorded as `proposed`, not `assistant`,
   because the owner did not see it decided.
+- The goal line of the autopilot is optional. A stopped run resumes when the same command runs again.
 
 ### Removed
 
