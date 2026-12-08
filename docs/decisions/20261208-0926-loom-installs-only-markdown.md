@@ -1,9 +1,9 @@
 ---
-id: 20261207-1210-loom-installs-only-markdown
+id: 20261208-0926-loom-installs-only-markdown
 status: in-force
 superseded_by: none
-created: 2026-12-07T12:10:00+07:00
-work_item: none
+created: 2026-12-08T09:26:00+07:00
+work_item: 20261208-0925-loom-release-skill
 ---
 
 # loom installs only Markdown, judges no document, and finishes work in one of three modes
@@ -16,9 +16,11 @@ validator, commit hook, CI check, config file, allowlist or generated page, and 
 repository. No tool judges loom's documents; the skills carry the rules as instructions.
 
 The skills read and write loom's own places: `docs/work/`, `docs/decisions/`, `docs/research/`,
-`docs/handoff/`, `docs/ROADMAP.md` and `GLOSSARY.md`. They leave every other file alone, and stray
-planning files elsewhere are discouraged by instructions only. The instruction file names the check for
-the repository's own code, and the review runs it.
+`docs/handoff/`, `docs/ROADMAP.md`, `docs/RELEASE.md` and `GLOSSARY.md`. They leave every other file
+alone, and stray planning files elsewhere are discouraged by instructions only. The one addition is a
+release run of `loom-release`, which also changes the files its release guide names, such as a version
+field or a changelog, and creates the tag. The instruction file names the check for the repository's own
+code, and the review runs it.
 
 `loom-implement` works one task at a time, with one commit per task, on the branch `loom/<id>` in the
 checkout; there are no worktrees and no parallel task runs. A task keeps to the paths in its `owns`.
@@ -42,5 +44,5 @@ downloads, and a validator that needs no Node.
 
 Nothing enforces a rule against a contributor who ignores it; review and the owner do. Later work must
 not add a script, hook or generated file to a repository without a new decision. Three finish modes are
-read by setup, autopilot, implement and review, and any other value stops the run. A report keeps its
-headings and labels each acceptance item `ran`, `read` or `person`, with no evidence folder.
+read by setup, autopilot, implement, review and release, and any other value stops the run. A report
+keeps its headings and labels each acceptance item `ran`, `read` or `person`, with no evidence folder.
