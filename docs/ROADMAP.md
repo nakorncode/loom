@@ -33,7 +33,7 @@ Highest id used: R47
 | ID | Item | Work | Status |
 |---|---|---|---|
 | R44 | Keep the structural checks, drop the wording tests, and replace the test-command rule in AGENTS.md by a decision | none | not started |
-| R45 | Add a note level below proposed for choices that bind nothing else | none | not started |
+| R45 | Add a note level below proposed for choices that bind nothing else | 20261208-2350-note-level-below-proposed | in progress |
 
 ## Handoff
 
