@@ -73,7 +73,7 @@
       "sourceType": "local"
     },
     "loom-spec": {
-      "computedHash": "2dccee0477057e96b488f05a67e1c10cc7ab335e9709316ed7eef108ff8a8f5f",
+      "computedHash": "4b0d55efecbe0963c3b5bb739c491bc044af4b8806dcbf56523d49deaec40fb3",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

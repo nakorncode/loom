@@ -25,6 +25,10 @@ choice to weigh as below, and a settled term is written into the file at once.
 Weigh each choice the user has not made. The rule depends on whether the work item has an
 `interview.md`.
 
+When a choice rests on facts you do not reliably know, such as how an outside tool behaves today or how the
+options compare, run `../loom-research/SKILL.md` for it without being asked, and cite its record as the source of
+the choice, as `../loom-interview/SKILL.md` does.
+
 With an `interview.md`, the owner settles the toss-ups. When you are at least 75 percent sure of your
 recommendation, decide it and give it the source `assistant`; it needs no later review. When you are
 less sure, ask it: put every such choice into one round of plain chat text, in the round format of
