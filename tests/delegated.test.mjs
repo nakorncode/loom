@@ -27,6 +27,12 @@ const serious = [
   /changing files outside the repository/,
 ];
 
+test('a less sure choice that binds nothing else is noted in loom-spec, loom-implement and the autopilot default mode', () => {
+  assert.match(gather, /binds nothing else/);
+  assert.match(implement, /binds nothing else may take a source starting with `noted` instead/);
+  assert.match(text('loom-autopilot'), /or a source starting with `noted` when it binds nothing else/);
+});
+
 test('a choice from an unanswered round is proposed in loom-spec, loom-implement and the autopilot default mode', () => {
   const autopilot = text('loom-autopilot');
   for (const skill of [spec, implement, autopilot]) assert.match(skill, /unanswered round/);

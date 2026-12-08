@@ -117,6 +117,10 @@ test('a questions file with the proposed rows and their Commits line is written 
   assert.match(implement, /the line `Commits:` followed by the commits of this work item from `git log`/);
 });
 
+test('loom-review-proposed says that a noted choice is not reviewed there', () => {
+  assert.match(proposed, /A choice that binds nothing else is recorded as `noted` instead, and is not reviewed\s+here/);
+});
+
 test('the review of proposed decisions says that loom-implement writes the questions file and that it still does not', () => {
   assert.match(proposed, /It does not create `questions\.md`: loom-implement writes it when a work item with `proposed` rows closes, under autopilot too\./);
 });
