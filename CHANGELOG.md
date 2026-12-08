@@ -22,6 +22,8 @@ document formats. Nothing is tagged or published.
 
 - The README says that the repository's copies are the set that counts and only `loom-init` is installed
   globally.
+- The autopilot changes the loom block of the instruction file only with the owner's consent, given in an
+  order or by a `Consent:` line in the row's notes. Without consent, it sets the task aside.
 
 ### Removed
 
