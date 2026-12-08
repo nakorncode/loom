@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: done
 blocked_by: [2]
 owns: [.agents/skills/loom-spec/, .claude/skills/loom-spec/, skills-lock.json]
 ---
@@ -13,9 +13,9 @@ The two installed copies of loom-spec equal its source after the sync.
 
 ## Acceptance
 
-- [ ] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; the three
+- [x] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; the three
   files of loom-spec share one hash.
-- [ ] `node --test tests/sync.test.mjs` passes.
+- [x] `node --test tests/sync.test.mjs` passes.
 
 ## Notes
 
