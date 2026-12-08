@@ -1,6 +1,6 @@
 ---
 id: 20261208-2130-registration-points-in-spec
-status: active
+status: done
 created: 2026-12-08T21:30:00+07:00
 kind: feature
 ---
@@ -29,13 +29,13 @@ loom-spec instructions and the record's section 4 applies only to choices that o
 
 ## Acceptance
 
-- [ ] loom-spec says that the spec names its registration points before the tasks are written, and that each
+- [x] loom-spec says that the spec names its registration points before the tasks are written, and that each
   point is owned by a task or marked not touched; proof: the lean-skills test passes.
-- [ ] The spec template holds a `## Registration points` section; proof: the same test.
-- [ ] The two installed copies of loom-spec equal its source after the sync; proof: the hashes of the three files.
-- [ ] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The spec template holds a `## Registration points` section; proof: the same test.
+- [x] The two installed copies of loom-spec equal its source after the sync; proof: the hashes of the three files.
+- [x] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
