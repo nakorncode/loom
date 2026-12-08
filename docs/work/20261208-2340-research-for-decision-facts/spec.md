@@ -1,6 +1,6 @@
 ---
 id: 20261208-2340-research-for-decision-facts
-status: active
+status: done
 created: 2026-12-08T23:40:00+07:00
 kind: feature
 ---
@@ -26,13 +26,13 @@ Withdrawn: a new source type for research; a research step for facts the writer 
 
 ## Acceptance
 
-- [ ] The gather section of the spec step says that a choice resting on a fact the writer does not reliably know is
+- [x] The gather section of the spec step says that a choice resting on a fact the writer does not reliably know is
   checked with loom-research, and that its record is cited as the source; proof: the delegated test passes.
-- [ ] The autopilot's text is unchanged; proof: the autopilot test passes.
-- [ ] The two installed copies of the spec step equal its source after the sync; proof: the hashes of the three files.
-- [ ] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The autopilot's text is unchanged; proof: the autopilot test passes.
+- [x] The two installed copies of the spec step equal its source after the sync; proof: the hashes of the three files.
+- [x] The changelog names the change under Unreleased, in Changed; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
