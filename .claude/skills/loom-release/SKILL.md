@@ -11,7 +11,8 @@ metadata:
 Chat in the user's language; the release guide, the changelog and commit messages are English. No other
 loom skill releases.
 
-A version number or a plain request to release is a release run. Anything else is a plan run.
+A version number or a plain request to release is a release run. Anything else is a plan run, and so is a
+question, even one that names a version.
 
 In either run, the finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`,
 `commit-branch` when missing. It is `do-nothing`, `commit-branch` or `commit-branch-merge`; any other

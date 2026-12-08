@@ -13,6 +13,7 @@ const has = (...patterns) => {
 test('a version or a request to release performs it, and a plan run changes only the guide', () => {
   has(/A version number or a plain request to release is a release run/,
     /Anything else is a plan run/,
+    /question, even one that names a version/,
     /Change no other file/);
 });
 
