@@ -12,6 +12,9 @@ document formats. Nothing is tagged or published.
 
 ### Added
 
+- `loom-release` works out how a project releases, records it in `docs/RELEASE.md`, recommends the next
+  version (Semantic Versioning by default, with alpha, beta and rc for a young project) and performs a
+  release, asking before anything leaves your machine. Run `loom-init` again to install it.
 - `scripts/link-skills.mjs` links the skills of a clone into your Claude Code skills folder, and
   `loom-init` can install from a local clone.
 
