@@ -2,7 +2,7 @@
 
 Optional notes on what may come next. Status follows each row's Work and is written by hand.
 
-Highest id used: R37
+Highest id used: R38
 
 ## Alpha to release
 
@@ -12,7 +12,18 @@ Highest id used: R37
 | R36 | Cut a first beta | none | not started |
 | R37 | Release the first stable version | none | not started |
 
+## Later
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R38 | Report which repositories are behind with a read-only script in loom | none | not started |
+
 ## Notes
+
+### R38
+
+Start when several repositories use loom. The script stays in loom, is installed nowhere and changes no
+repository; updating one is still a `loom-init` run when work starts there.
 
 ### R35
 
