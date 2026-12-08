@@ -49,6 +49,13 @@ test('a release run checks first, waits for a yes outward and respects do-nothin
     /No other loom skill releases/);
 });
 
+test('a release run refuses a stale branch, tags before a tag-versioned build and can resume', () => {
+  has(/stop when the fetch fails or the default branch is behind its remote/,
+    /When the build reads its version from the tag, create the tag before those steps/,
+    /A release is unfinished, not new/,
+    /only the outward steps not yet done/);
+});
+
 test('the guide template has every part of a release method', () => {
   const headings = [...raw('skills/loom-release/templates/release.md').matchAll(/^## (.+)$/gm)].map((m) => m[1]);
   assert.deepEqual(headings, ['Scheme', 'Stage', 'Version lives in', 'Changelog', 'Tag', 'Steps on this machine',

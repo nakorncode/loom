@@ -89,16 +89,21 @@ asks or the guide says so.
 
 1. Before writing anything, stop and give the reason unless the checkout is on the default branch, with no
    uncommitted changes. The default branch is the one the remote's head names, otherwise the only local
-   `main` or `master`; ask when it is neither or both. With a remote, fetch its tags first.
+   `main` or `master`; ask when it is neither or both. With a remote, fetch it and its tags first, and stop
+   when the fetch fails or the default branch is behind its remote.
 2. Without a guide, do steps 1 to 3 of the plan run; the guide written here does not count as an
    uncommitted change. When the request named no version, work it out as step 4 of the plan run does and
    say which one you will release. When nothing needs releasing, say so and stop.
 3. Stop and give the reason unless the version is newer than the last one, its tag is unused and the
-   guide's check passes. When the guide names no check, say so and go on.
+   guide's check passes. When the guide names no check, say so and go on. A release is unfinished, not new,
+   when the tag of the requested version points at the checked-out commit, or, where there are no tags,
+   that commit is the version's release commit. Then run the check and the guide's steps on this machine
+   again, keep the commit and the tag, and go on at step 5 with only the outward steps not yet done.
 4. Write the version into every place the guide lists, and move the Unreleased entries of the changelog
    under the version and today's date. Commit in the repository's message style, or as
    `chore(release): <version>`. Run the guide's steps on this machine, then create an annotated tag in
-   the guide's format, or none when the guide says no tags.
+   the guide's format, or none when the guide says no tags. When the build reads its version from the tag,
+   create the tag before those steps.
 5. List every step that leaves this machine: a push, a registry publish, a hosted release, an upload.
    Say which of them cannot be undone and which CI jobs a pushed tag starts, then ask. Run only what the
    user says yes to.
