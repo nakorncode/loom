@@ -1,6 +1,6 @@
 ---
 id: 20261208-0950-init-version-guard
-status: active
+status: done
 created: 2026-12-08T09:50:00+07:00
 kind: fix
 ---
@@ -31,11 +31,11 @@ needs the source history.
 
 ## Acceptance
 
-- [ ] `skills/loom-init/SKILL.md` states the comparison before the install step, and that a higher number in the repository ends the run with nothing changed.
-- [ ] A model run of the new `loom-init` on a repository whose block number is higher leaves it untouched and says why.
-- [ ] The README states the four points of D3.
-- [ ] The roadmap has a row for the report script with its trigger.
-- [ ] `CHANGELOG.md` has an entry under Unreleased, and `node --test tests/*.test.mjs` passes.
+- [x] `skills/loom-init/SKILL.md` states the comparison before the install step, and that a higher number in the repository ends the run with nothing changed.
+- [x] A model run of the new `loom-init` on a repository whose block number is higher leaves it untouched and says why.
+- [x] The README states the four points of D3.
+- [x] The roadmap has a row for the report script with its trigger.
+- [x] `CHANGELOG.md` has an entry under Unreleased, and `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
