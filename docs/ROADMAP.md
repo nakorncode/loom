@@ -45,7 +45,7 @@ Highest id used: R47
 
 | ID | Item | Work | Status |
 |---|---|---|---|
-| R39 | Build the loom-retro skill from the retro handoff | none | not started |
+| R39 | Build the loom-retro skill from the retro handoff | 20261208-1953-loom-retro-skill | in progress |
 
 ## Notes
 
