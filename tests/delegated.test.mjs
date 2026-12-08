@@ -27,6 +27,13 @@ const serious = [
   /changing files outside the repository/,
 ];
 
+test('a choice from an unanswered round is proposed in loom-spec, loom-implement and the autopilot default mode', () => {
+  const autopilot = text('loom-autopilot');
+  for (const skill of [spec, implement, autopilot]) assert.match(skill, /unanswered round/);
+  assert.match(autopilot, /In the default mode, a choice from an unanswered round gets a source starting with `proposed`/);
+  assert.match(autopilot, /Full mode differs in one thing: it marks no decision `proposed`/);
+});
+
 test('without an interview the spec step asks nothing and does not send the user to loom-interview', () => {
   assert.match(gather, /Without an `interview\.md`, the interview is optional/);
   const before = withoutInterview.slice(0, withoutInterview.indexOf('Serious matters'));

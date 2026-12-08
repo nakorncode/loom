@@ -26,6 +26,8 @@ document formats. Nothing is tagged or published.
   order or by a `Consent:` line in the row's notes. Without consent, it sets the task aside.
 - loom-spec asks the spec to name the registration points of a change, the places outside the code that the
   change must also touch, before its tasks are written.
+- A choice from an interview round the owner has not answered is recorded as `proposed`, not `assistant`,
+  because the owner did not see it decided.
 
 ### Removed
 
