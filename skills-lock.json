@@ -1,7 +1,7 @@
 {
   "skills": {
     "loom-autopilot": {
-      "computedHash": "dde4f59c8a187f1622a6716d2821a34311152e8a993d6ece831444319aa30eff",
+      "computedHash": "b93b9ed82c7f8e82ab78efbf47c939dfb9a81d67c95073d0c29376faf3d338ef",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -25,7 +25,7 @@
       "sourceType": "local"
     },
     "loom-implement": {
-      "computedHash": "204a9ad808d80d6d673aa8b02926846bf90d18aaac8f7e735a48051d2aa5c1c7",
+      "computedHash": "8a907bba06340e729da1ee6a0631c65bb3e02c7ae9c039a2f28cff97da0dc869",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -73,7 +73,7 @@
       "sourceType": "local"
     },
     "loom-spec": {
-      "computedHash": "e4e0b2188c498e6537a8f0d73f675d834b7ae111975d82aaa6069a2b375d3ab2",
+      "computedHash": "2dccee0477057e96b488f05a67e1c10cc7ab335e9709316ed7eef108ff8a8f5f",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

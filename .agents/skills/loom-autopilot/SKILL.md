@@ -105,6 +105,8 @@ depend on a set-aside row (section 8).
      an `undecided:` line, because `loom-implement` stops on that line.
    - In the default mode, a choice the run is at least 75 percent sure of gets the source `assistant`.
      A less sure one, a real toss-up between options, gets a source starting with `proposed`.
+   - In the default mode, a choice from an unanswered round gets a source starting with `proposed`, whatever
+     the run's certainty.
    - In full mode, every choice gets the source `assistant`.
    - The finish mode is the one checked in section 2. The run does not rebase a moved default branch,
      except as section 9 allows.

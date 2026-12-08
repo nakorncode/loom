@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: done
 blocked_by: [2]
 owns: [.agents/skills/loom-spec/, .claude/skills/loom-spec/, .agents/skills/loom-implement/, .claude/skills/loom-implement/, .agents/skills/loom-autopilot/, .claude/skills/loom-autopilot/, skills-lock.json]
 ---
@@ -13,9 +13,9 @@ The installed copies of loom-spec, loom-implement and loom-autopilot equal their
 
 ## Acceptance
 
-- [ ] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; each
+- [x] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; each
   skill's three files share one hash.
-- [ ] `node --test tests/sync.test.mjs` passes.
+- [x] `node --test tests/sync.test.mjs` passes.
 
 ## Notes
 

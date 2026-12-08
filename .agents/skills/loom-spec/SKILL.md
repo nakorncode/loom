@@ -32,6 +32,9 @@ less sure, ask it: put every such choice into one round of plain chat text, in t
 turn and wait. Record each answer with the user's words and the date as its source. Send the user to
 `loom-interview` instead when the choices form a tree.
 
+A choice taken from an unanswered round, one the owner was asked and has not answered, gets a source starting
+with `proposed`, such as `proposed by assistant`, never `assistant`: the owner did not see it decided.
+
 Without an `interview.md`, the interview is optional, and skipping it hands the choices to you. Ask
 nothing. When you are at least 75 percent sure of your recommendation, decide it and give it the
 source `assistant`. When you are less sure, decide it with your recommendation and give it a source
