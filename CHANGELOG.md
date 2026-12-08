@@ -24,6 +24,8 @@ document formats. Nothing is tagged or published.
   globally.
 - The autopilot changes the loom block of the instruction file only with the owner's consent, given in an
   order or by a `Consent:` line in the row's notes. Without consent, it sets the task aside.
+- loom-spec asks the spec to name the registration points of a change, the places outside the code that the
+  change must also touch, before its tasks are written.
 
 ### Removed
 

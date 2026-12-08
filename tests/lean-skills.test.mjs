@@ -41,6 +41,11 @@ test('a handoff has a Recheck section that the next session runs, and research m
   const research = text('skills/loom-research/SKILL.md').replace(/\s+/g, ' ');
 });
 
+test('the spec names its registration points before the tasks, and the template holds the section', () => {
+  assert.match(text('skills/loom-spec/templates/spec.md'), /^## Registration points$/m);
+  assert.match(text('skills/loom-spec/SKILL.md'), /Registration\s+points/);
+});
+
 test('loom-prune-roadmap removes done and dropped rows, keeps ids and open ideas, and the router offers it', () => {
   const prune = text('skills/loom-prune-roadmap/SKILL.md').replace(/\s+/g, ' ');
   assert.match(prune, /Remove each row whose Status is `done` or `dropped`\. A row of any other status stays/);
