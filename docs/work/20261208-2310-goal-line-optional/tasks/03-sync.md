@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: done
 blocked_by: [2]
 owns: [.agents/skills/loom-autopilot/, .claude/skills/loom-autopilot/, skills-lock.json]
 ---
@@ -13,9 +13,9 @@ The two installed copies of loom-autopilot equal its source after the sync, refe
 
 ## Acceptance
 
-- [ ] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; the source and both
+- [x] `node scripts/sync-skills.mjs` has run; `git status` shows changes only under the owned paths; the source and both
   copies of the skill file share one hash, and the reference file too.
-- [ ] `node --test tests/sync.test.mjs` passes.
+- [x] `node --test tests/sync.test.mjs` passes.
 
 ## Notes
 

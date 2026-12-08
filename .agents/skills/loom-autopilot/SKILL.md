@@ -17,8 +17,9 @@ them. The overrides are in section 3, and the set-aside rule is in section 8.
 
 ## 0. Start
 
-Before the first row starts, print this goal line and tell the user to type it, so that the goal judge
-has a condition to read:
+Before the first row starts, print this goal line. It is optional: type it as `/goal` when the harness keeps
+a run going with a goal judge, so that the judge has a condition to read. The run does not need it: a run
+that stops early resumes when the same command runs again, from the files (section 9):
 
 `/goal every named row is done or blocked, or the status line shows a stop, or stop after <N> turns`
 
