@@ -79,7 +79,8 @@ blocker resolved first.
    When the work needs more, say so and ask before widening `owns`. Weigh a choice of your own as
    section 1 of `../loom-spec/SKILL.md` does: at least 75 percent sure, record it as a row with the
    source `assistant` in the spec's decision table; less sure, and the work item has an `interview.md`,
-   ask it in a plain chat round numbered `S1`, `S2` and wait. Less sure, and there is no
+   ask it in a plain chat round numbered `S1`, `S2` and wait. A choice from an unanswered round, an earlier round the owner has not answered, takes a
+   source starting with `proposed`, not `assistant`. Less sure, and there is no
    `interview.md`: record it as a row with a source starting with `proposed` in the same table, and go
    on, unless it is a serious matter of section 1, which stops the run. Editing that table is always
    allowed. A change outside every task, such as a documentation pass, is not part of this run: ask
