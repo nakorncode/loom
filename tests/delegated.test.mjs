@@ -34,6 +34,11 @@ test('a choice from an unanswered round is proposed in loom-spec, loom-implement
   assert.match(autopilot, /Full mode differs in one thing: it marks no decision `proposed`/);
 });
 
+test('the spec step runs loom-research for a fact a choice rests on, and cites the record', () => {
+  assert.match(gather, /rests on facts you do not reliably know/);
+  assert.match(gather, /run `..\/loom-research\/SKILL\.md`/);
+});
+
 test('without an interview the spec step asks nothing and does not send the user to loom-interview', () => {
   assert.match(gather, /Without an `interview\.md`, the interview is optional/);
   const before = withoutInterview.slice(0, withoutInterview.indexOf('Serious matters'));

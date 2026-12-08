@@ -29,6 +29,8 @@ document formats. Nothing is tagged or published.
 - A choice from an interview round the owner has not answered is recorded as `proposed`, not `assistant`,
   because the owner did not see it decided.
 - The goal line of the autopilot is optional. A stopped run resumes when the same command runs again.
+- loom-spec runs loom-research for a fact that a choice rests on and that the writer does not reliably know, and cites
+  the research record as the source of the choice.
 
 ### Removed
 
