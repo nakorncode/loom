@@ -92,8 +92,8 @@ whole pack: Claude Code prefers a personal skill over the repository copy of the
 global set would stay in use. Update a repository when you start work in it.
 
 `loom-init` changes nothing in a repository whose loom block is newer than its own, and tells you to
-update it by running the install command again. A `loom-init` from before this check cannot tell, so
-update yours once.
+update it: run the install command again, or `git pull` in the clone for a copy linked from one. A
+`loom-init` from before this check cannot tell, so update yours once.
 
 To refresh the skills of a repository, run `loom-init` in it again. It keeps the saved finish mode and
 harnesses without asking, and commits as `chore: update loom`; name a setting to change it. A skill you
