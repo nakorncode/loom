@@ -2,7 +2,7 @@
 
 Optional notes on what may come next. Status follows each row's Work and is written by hand.
 
-Highest id used: R39
+Highest id used: R47
 
 ## Alpha to release
 
@@ -18,6 +18,29 @@ Highest id used: R39
 |---|---|---|---|
 | R38 | Report which repositories are behind with a read-only script in loom | none | not started |
 
+## Autopilot first
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R40 | Let the owner's order grant consent to change the loom block, and ask only when it does not | none | not started |
+| R41 | Check the registration points of a change while writing the spec, before any task runs | none | not started |
+| R42 | Mark the decisions of an unanswered interview round as proposed, not assistant | none | not started |
+| R43 | Make the /goal line optional, since the owner has to type it | none | not started |
+| R47 | Run research for the facts a decision rests on, as the interview does | none | not started |
+
+## Lighter verification
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R44 | Keep the structural checks, drop the wording tests, and replace the test-command rule in AGENTS.md by a decision | none | not started |
+| R45 | Add a note level below proposed for choices that bind nothing else | none | not started |
+
+## Handoff
+
+| ID | Item | Work | Status |
+|---|---|---|---|
+| R46 | A handoff names its target repository, and its receiver checks the claims it makes about loom skills | none | not started |
+
 ## Orders
 
 | ID | Item | Work | Status |
@@ -29,6 +52,16 @@ Highest id used: R39
 ### R39
 
 Set aside: branch `loom/20261208-1953-loom-retro-skill` holds tasks 01 to 03 done; task 04 needs the owner's yes to change the loom block of AGENTS.md (a routing row and a higher block number), which autopilot may not change. The full suite fails only on the managed-block check until then.
+
+### R40
+
+Blocks R39: the set-aside item waits for this consent. Until it exists, each run that changes a block needs
+the owner's yes.
+
+### R44
+
+Needs its own decision before any test is removed. CI runs the suite on every push to main, so that
+decision should say what CI keeps.
 
 ### R38
 
