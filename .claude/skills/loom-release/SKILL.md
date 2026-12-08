@@ -13,6 +13,10 @@ loom skill releases.
 
 A version number or a plain request to release is a release run. Anything else is a plan run.
 
+In either run, the finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`,
+`commit-branch` when missing. It is `do-nothing`, `commit-branch` or `commit-branch-merge`; any other
+value stops the run before anything is written: name it and ask.
+
 ## Plan run
 
 ### 1. Find the guide
@@ -103,8 +107,7 @@ the guide lists it and whatever tool runs it. Run a tool in step 4 only with opt
 machine; when it has none, it runs in step 5. A failed step stops the run; say what was done and how to
 undo it.
 
-The finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`, `commit-branch` when
-missing. Under `do-nothing`, edit only: after step 3, write the version and the changelog and stop there.
+Under `do-nothing`, edit only: after step 3, write the version and the changelog and stop there.
 Commit and tag nothing, run no step of step 4 or 5, and print the commands that remain.
 
 ## Next step

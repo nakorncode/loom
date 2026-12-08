@@ -44,6 +44,7 @@ test('a release run checks first, waits for a yes outward and respects do-nothin
     /A command that pushes, publishes or uploads belongs to step 5/,
     /Under `do-nothing`, edit only/,
     /run no step of step 4 or 5/,
+    /any other value stops the run/,
     /No other loom skill releases/);
 });
 
