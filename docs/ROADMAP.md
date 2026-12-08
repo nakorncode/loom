@@ -22,7 +22,7 @@ Highest id used: R47
 
 | ID | Item | Work | Status |
 |---|---|---|---|
-| R40 | Let the owner's order grant consent to change the loom block, and ask only when it does not | 20261208-2028-owner-order-consent | in progress |
+| R40 | Let the owner's order grant consent to change the loom block, and ask only when it does not | 20261208-2028-owner-order-consent | done |
 | R41 | Check the registration points of a change while writing the spec, before any task runs | none | not started |
 | R42 | Mark the decisions of an unanswered interview round as proposed, not assistant | none | not started |
 | R43 | Make the /goal line optional, since the owner has to type it | none | not started |

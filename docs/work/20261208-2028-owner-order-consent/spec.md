@@ -1,6 +1,6 @@
 ---
 id: 20261208-2028-owner-order-consent
-status: active
+status: done
 created: 2026-12-08T20:30:00+07:00
 kind: feature
 ---
@@ -24,12 +24,12 @@ Withdrawn: asking the owner inside the run for consent (D2); a consent flag on t
 
 ## Acceptance
 
-- [ ] The autopilot text states the consent rule in its preflight and the set-aside of a task without consent in its stops; proof: the autopilot test file passes.
-- [ ] The two installed copies of the autopilot skill equal its source after the sync; proof: the hashes of the three files.
-- [ ] The decision record of D1 exists, with this work item in its frontmatter; proof: it is in the item's commits.
-- [ ] The changelog names the change under Unreleased; proof: the changelog test passes.
-- [ ] The full suite passes; proof: the tester's totals.
-- [ ] The review verdict is pass.
+- [x] The autopilot text states the consent rule in its preflight and the set-aside of a task without consent in its stops; proof: the autopilot test file passes.
+- [x] The two installed copies of the autopilot skill equal its source after the sync; proof: the hashes of the three files.
+- [x] The decision record of D1 exists, with this work item in its frontmatter; proof: it is in the item's commits.
+- [x] The changelog names the change under Unreleased; proof: the changelog test passes.
+- [x] The full suite passes; proof: the tester's totals.
+- [x] The review verdict is pass.
 
 ## Out of scope
 
