@@ -109,8 +109,9 @@ the guide lists it and whatever tool runs it. Run a tool in step 4 only with opt
 machine; when it has none, it runs in step 5. A failed step stops the run; say what was done and how to
 undo it.
 
-Under `do-nothing`, edit only: after step 3, write the version and the changelog and stop there.
-Commit and tag nothing, run no step of step 4 or 5, and print the commands that remain.
+Under `do-nothing`, edit only: after step 3, write the version and the changelog and stop there. Make no
+commit and no tag, run no command of the guide's steps on this machine or of those that leave it, and
+print the commands that remain.
 
 ## Next step
 
