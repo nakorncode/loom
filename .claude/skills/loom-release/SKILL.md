@@ -35,8 +35,8 @@ List packages that carry their own versions separately.
 ### 3. Write the guide when there is none
 
 Write `docs/RELEASE.md` from `templates/release.md` beside this file. Describe what the project does
-today, not a method it could adopt. Mark a line that no evidence supports as `assumed`. Commit it as
-`docs: add the release guide`, except under `do-nothing`.
+today, not a method it could adopt. Mark a line that no evidence supports as `assumed`. Commit that file
+alone as `docs: add the release guide`, except under `do-nothing`.
 
 Change an existing guide only when the user asks. Where it disagrees with what the project does, say so.
 Change no other file.
@@ -82,16 +82,18 @@ asks or the guide says so.
 
 ## Release run
 
-1. Without a guide, do steps 1 to 3 of the plan run first. When the request named no version, work it out
-   as step 4 does and say which one you will release.
-2. Stop and give the reason unless all of these hold: the checkout is on the default branch, with no
-   uncommitted changes; the version is newer than the last one and its tag is unused; the guide's check
-   passes.
-3. Write the version into every place the guide lists, and move the Unreleased entries of the changelog
+1. Before writing anything, stop and give the reason unless the checkout is on the default branch, with no
+   uncommitted changes.
+2. Without a guide, do steps 1 to 3 of the plan run; the guide written here does not count as an
+   uncommitted change. When the request named no version, work it out as step 4 of the plan run does and
+   say which one you will release. When nothing needs releasing, say so and stop.
+3. Stop and give the reason unless the version is newer than the last one, its tag is unused and the
+   guide's check passes.
+4. Write the version into every place the guide lists, and move the Unreleased entries of the changelog
    under the version and today's date. Commit in the repository's message style, or as
    `chore(release): <version>`. Run the guide's steps on this machine, then create an annotated tag in
    the guide's format.
-4. List every step that leaves this machine: a push, a registry publish, a hosted release, an upload.
+5. List every step that leaves this machine: a push, a registry publish, a hosted release, an upload.
    Say which of them cannot be undone and which CI jobs a pushed tag starts, then ask. Run only what the
    user says yes to.
 
