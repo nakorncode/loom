@@ -2,7 +2,7 @@
 
 Optional notes on what may come next. Status follows each row's Work and is written by hand.
 
-Highest id used: R47
+Highest id used: R48
 
 ## Alpha to release
 
@@ -46,6 +46,7 @@ Highest id used: R47
 | ID | Item | Work | Status |
 |---|---|---|---|
 | R39 | Build the loom-retro skill from the retro handoff | 20261208-1953-loom-retro-skill | done |
+| R48 | Write the questions file of a closed work item as the table that loom-review-proposed reads | 20261209-0820-questions-table-format | in progress |
 
 ## Notes
 
