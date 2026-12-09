@@ -117,6 +117,10 @@ test('a questions file with the proposed rows and their Commits line is written 
   assert.match(implement, /the line `Commits:` followed by the commits of this work item from `git log`/);
 });
 
+test('the questions file is one table with the columns Decision, Work and Status, and each row is open', () => {
+  assert.match(implement, /as one table with the columns `Decision \| Work \| Status`, one row for each such decision with the status `open`/);
+});
+
 test('loom-review-proposed says that a noted choice is not reviewed there', () => {
   assert.match(proposed, /A choice that binds nothing else is recorded as `noted` instead, and is not reviewed\s+here/);
 });
