@@ -16,7 +16,7 @@ The autopilot never changes the managed loom block of the instruction file. A ne
 | # | Decision | Why | Source |
 |---|---|---|---|
 | D1 | The run changes the loom block only with consent: the order's plain words name the loom block, or the row's notes hold a consent line that names it. | The owner's words are the consent the run needs, and a run that asks nothing still needs a way to be allowed. | Roadmap row R40, the owner's accepted plan of 2026-12-08; decision record 20261208-2045-consent-for-loom-block-change. |
-| D2 | Without consent, a task that needs the loom block is set aside with its reason, and the run goes on. | The run asks nothing about a choice, and the owner reads the set-aside in the report and grants consent in a later order. This departs from the item text of R40, which says ask. | proposed by assistant: asking would end a long run, and a set-aside keeps the other rows going. |
+| D2 | Without consent, a task that needs the loom block is set aside with its reason, and the run goes on. | The run asks nothing about a choice, and the owner reads the set-aside in the report and grants consent in a later order. This departs from the item text of R40, which says ask. | reviewed by the user, 2026-12-09 |
 | D3 | The consent line is `Consent: the loom block of the instruction file may change.` in the row's notes, written by the owner. | A note in the roadmap survives between runs, and order words do not. | assistant: the same reason as D1, in a form a later run can read. |
 | D4 | The wording the autopilot test pins moves with the new text, and one new test covers the consent rule and the set-aside. | The text is the rule, and the test keeps the rule from drifting. | assistant: the existing test pins this exact sentence. |
 
