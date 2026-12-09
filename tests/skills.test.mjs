@@ -37,21 +37,12 @@ for (const name of NAMES) {
   });
 }
 
-test('every skill ends by recommending commands, and none waits for a bare word', () => {
+test('every skill has the section that ends it', () => {
   for (const name of NAMES) {
     const text = read(join(skills, name, 'SKILL.md'));
     const heading = ENDINGS[name] ?? '\n## Next step\n';
-    const ending = text.slice(text.indexOf(heading)).replace(/\s+/g, ' ');
     assert.ok(text.includes(heading), `${name} has no ${heading.trim()} section`);
-    assert.match(ending, /one recommended command and at most two alternatives/, name);
-    assert.match(ending, /Start none of them yourself/, name);
-    assert.doesNotMatch(text, /`go`|`do it`|type \*\*go\*\*|this choice:|one next step/i, name);
-    // loom-equip still asks before installing third-party code.
-    if (name !== 'loom-equip') assert.doesNotMatch(text, /ask the user to approve|needs the user's approval|until they (do|approve)/i, name);
   }
-  assert.match(read(join(skills, 'loom-implement/SKILL.md')), /Being asked to work it is the approval/);
-  assert.match(read(join(skills, 'loom-implement/SKILL.md')), /ask whether to resume it/);
-  assert.doesNotMatch(read(join(skills, 'loom-init/templates/glossary.md')), /frontier/);
 });
 
 test('references to sibling skills resolve, and the managed block names every repository skill', () => {
@@ -67,10 +58,9 @@ test('references to sibling skills resolve, and the managed block names every re
     assert.ok(block.includes(`\`${name}\``), `${name} is missing from the block`);
 });
 
-test('skills need no search tool and hard-code no Thai text', () => {
+test('skills hard-code no Thai text', () => {
   for (const path of files(skills)) {
     const text = read(path);
-    assert.doesNotMatch(text, /\brg\b|ripgrep/, path);
     assert.doesNotMatch(text, /[\u0E00-\u0E7F]/, path);
   }
 });
@@ -102,23 +92,10 @@ test('no shipped file is empty or holds NUL bytes', () => {
   }
 });
 
-test('the roadmap is optional, records rejected plans and keeps ids from being reused', () => {
-  const text = read(join(skills, 'loom-roadmap/SKILL.md'));
-  assert.match(text, /The roadmap is optional/);
-  assert.match(text, /\*\*Not doing:\*\*[\s\S]*ask why/);
-  assert.match(text, /\*\*Delete:\*\* only when the user asks, and only a row with no work item/);
-  assert.match(text, /Highest id used/);
+test('the roadmap template has the Highest id line and the Not doing heading', () => {
   const template = read(join(skills, 'loom-roadmap/templates/roadmap.md'));
   assert.match(template, /^Highest id used: R\d+$/m);
   assert.match(template, /^## Not doing$/m);
-});
-
-test('the roadmap next mode recommends without starting or changing anything', () => {
-  const text = read(join(skills, 'loom-roadmap/SKILL.md'));
-  const escape = (phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  for (const phrase of ['## Next', 'open or active', 'interviewing', 'loom-interview <id>', 'loom-implement <id>',
-    'nothing is ready', 'Ask before writing anything', 'loom-roadmap <Rn>'])
-    assert.match(text, new RegExp(escape(phrase)), phrase);
 });
 
 test('this repository carries the managed block of the template', () => {

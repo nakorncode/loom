@@ -1,6 +1,6 @@
 ---
 id: 04
-status: open
+status: done
 blocked_by: [3]
 owns: [tests/lean-skills.test.mjs, tests/skills.test.mjs, tests/handoff.test.mjs]
 ---
@@ -13,10 +13,10 @@ Remove the tests that pin the wording of skills in `tests/lean-skills.test.mjs`,
 
 ## Acceptance
 
-- [ ] `tests/handoff.test.mjs` is deleted; proof: the file does not exist.
-- [ ] `tests/lean-skills.test.mjs` keeps exactly four tests, as listed below; proof: `node --test tests/lean-skills.test.mjs` passes with 4 tests.
-- [ ] `tests/skills.test.mjs` keeps exactly 37 tests, as listed below; proof: `node --test tests/skills.test.mjs` passes with 37 tests.
-- [ ] Every removed test is named in `## Notes`, and every kept test that lost an assertion names the removed line; proof: the notes.
+- [x] `tests/handoff.test.mjs` is deleted; proof: the file does not exist.
+- [x] `tests/lean-skills.test.mjs` keeps exactly four tests, as listed below; proof: `node --test tests/lean-skills.test.mjs` passes with 4 tests.
+- [x] `tests/skills.test.mjs` keeps exactly 37 tests, as listed below; proof: `node --test tests/skills.test.mjs` passes with 37 tests.
+- [x] Every removed test is named in `## Notes`, and every kept test that lost an assertion names the removed line; proof: the notes.
 
 ## What to do
 
@@ -55,3 +55,28 @@ Remove one test and change three. Keep the rest as it is: the 30 tests generated
 ## Notes
 
 Record here, under this heading, what each run showed. Then list each removed test by its exact name, each kept test by its new name, and the assertion lines removed from the partly kept tests.
+
+Runs (foreground, one file at a time):
+- `node --test tests/lean-skills.test.mjs`: tests 4, pass 4, fail 0.
+- `node --test tests/skills.test.mjs`: tests 37, pass 37, fail 0.
+- `tests/handoff.test.mjs` deleted; `ls` confirms it is gone.
+- Line numbers in the task matched the files as they were.
+
+Removed tests (exact names):
+- tests/lean-skills.test.mjs: `the report template asks for two lines of Lessons`; `loom-research and loom-handoff delete the older record they replace`; `no skill mentions reports_since, and no skill tells the agent to mark a record superseded`; `loom-prune-roadmap removes done and dropped rows, keeps ids and open ideas, and the router offers it`; `the guide reads docs/decisions/ and names loom-retro as an alternative only then, never as the recommendation`.
+- tests/handoff.test.mjs (whole file, 6 tests): `the template frontmatter names the target repository, and asks for a name rather than a path`; `the Recheck placeholder of the template names the skill file path of a claim about a loom skill`; `the writing step sets target_repository to the folder name of the checkout, never a path`; `the writing step says that a claim about a loom skill names the path of its SKILL.md on a line of its own`; `the picking-up step compares target_repository with the checkout and stops before any Recheck line`; `the picking-up step reads each loom skill file a claim names as it is now, and reports a claim the file no longer supports`.
+- tests/skills.test.mjs: `the roadmap next mode recommends without starting or changing anything`.
+
+Kept tests (new names):
+- tests/lean-skills.test.mjs: `the report template ends with Lessons` (name unchanged); `the managed block carries a version marker` (was `the managed block describes the leaner records`); `the handoff template has a Recheck section` (was `a handoff has a Recheck section that the next session runs, and research may read in the background`); `the spec template has a Registration points section` (was `the spec names its registration points before the tasks, and the template holds the section`).
+- tests/skills.test.mjs: `every skill has the section that ends it` (was `every skill ends by recommending commands, and none waits for a bare word`); `skills hard-code no Thai text` (was `skills need no search tool and hard-code no Thai text`); `the roadmap template has the Highest id line and the Not doing heading` (was `the roadmap is optional, records rejected plans and keeps ids from being reused`).
+- The 30 generated tests, `references to sibling skills resolve, and the managed block names every repository skill`, `listing the pack shows loom-init only`, `no shipped file is empty or holds NUL bytes` and `this repository carries the managed block of the template` are unchanged.
+
+Assertion and constant lines removed from the partly kept tests:
+- tests/lean-skills.test.mjs, managed block test: line 34 `assert.match(block, /closing deletes its interview, task files and review/);`.
+- tests/lean-skills.test.mjs, Recheck test: lines 38 (`const handoff = ...`), 39, and 41 (`const research = ...`) with the test's other lines.
+- tests/lean-skills.test.mjs, spec test: line 46 `assert.match(text('skills/loom-spec/SKILL.md'), /Registration\s+points/);`.
+- tests/lean-skills.test.mjs, constant: line 7 `const skills = [...]`, used only by the removed test at line 23.
+- tests/skills.test.mjs, ending test: line 44 (`ending`), lines 46 to 50, and lines 52 to 54 (the two `loom-implement` asserts and the glossary check).
+- tests/skills.test.mjs, Thai test: line 73 `assert.doesNotMatch(text, /\brg\b|ripgrep/, path);`.
+- tests/skills.test.mjs, roadmap template test: lines 106 to 110 and the `text` constant at line 106.
