@@ -1,6 +1,6 @@
 ---
 id: 20261209-0842-guide-suggests-retro
-status: active
+status: done
 created: 2026-12-09T08:42:00+07:00
 kind: feature
 ---
@@ -26,12 +26,12 @@ for a repository without any decision.
 
 ## Acceptance
 
-- [ ] The Read section of `loom-guide` has a step for `docs/decisions/`; proof: `node --test tests/lean-skills.test.mjs` passes.
-- [ ] `loom-guide` names `loom-retro` as an alternative only when `docs/decisions/` holds a record, and says that it is never the recommended command; proof: the same test passes.
-- [ ] The table of states is unchanged; proof: `node --test tests/lean-skills.test.mjs` passes, including the existing row pin.
-- [ ] The Unreleased section of the changelog has an entry for the change; proof: `node --test tests/changelog.test.mjs` passes.
-- [ ] The installed copies and the lock file match the sources after the sync; proof: `node --test tests/sync.test.mjs` passes.
-- [ ] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure.
+- [x] The Read section of `loom-guide` has a step for `docs/decisions/`; proof: `node --test tests/lean-skills.test.mjs` passes.
+- [x] `loom-guide` names `loom-retro` as an alternative only when `docs/decisions/` holds a record, and says that it is never the recommended command; proof: the same test passes.
+- [x] The table of states is unchanged; proof: `node --test tests/lean-skills.test.mjs` passes, including the existing row pin.
+- [x] The Unreleased section of the changelog has an entry for the change; proof: `node --test tests/changelog.test.mjs` passes.
+- [x] The installed copies and the lock file match the sources after the sync; proof: `node --test tests/sync.test.mjs` passes.
+- [x] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure: 170 pass, 0 fail.
 
 ## Out of scope
 

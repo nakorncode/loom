@@ -47,7 +47,7 @@ Highest id used: R49
 |---|---|---|---|
 | R39 | Build the loom-retro skill from the retro handoff | 20261208-1953-loom-retro-skill | done |
 | R48 | Write the questions file of a closed work item as the table that loom-review-proposed reads | 20261209-0820-questions-table-format | done |
-| R49 | Let loom-guide offer loom-retro as an alternative once the repository holds decisions | 20261209-0842-guide-suggests-retro | in progress |
+| R49 | Let loom-guide offer loom-retro as an alternative once the repository holds decisions | 20261209-0842-guide-suggests-retro | done |
 
 ## Notes
 
