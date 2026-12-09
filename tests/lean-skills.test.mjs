@@ -53,3 +53,9 @@ test('loom-prune-roadmap removes done and dropped rows, keeps ids and open ideas
   assert.match(prune, /Commit `docs\/ROADMAP\.md` as `docs: prune the roadmap`/);
   assert.match(text('skills/loom-guide/SKILL.md'), /\| a roadmap row whose Status is `done` \| `loom-prune-roadmap` \|/);
 });
+
+test('the guide reads docs/decisions/ and names loom-retro as an alternative only then, never as the recommendation', () => {
+  const guide = text('skills/loom-guide/SKILL.md');
+  assert.match(guide, /`docs\/decisions\/` holds a record/);
+  assert.match(guide, /`loom-retro` may be one of the alternatives, and it is never the recommended command/);
+});
