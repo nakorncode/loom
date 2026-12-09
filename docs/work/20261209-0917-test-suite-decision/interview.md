@@ -74,5 +74,5 @@ what the owner needs to know about CI. Choose B if you want `AGENTS.md` to hold 
 
 | # | Question | Chosen | Round |
 |---|---|---|---|
-| D1 | Q1: which wording tests go | undecided | 1 |
-| D2 | Q2: where the test-command rule lives | undecided | 1 |
+| D1 | Q1: remove the tests that pin wording and keep the structural tests (option A) | A, all recommended: "all recommended", 2026-12-09 | 1 |
+| D2 | Q2: keep the one-line test command in AGENTS.md and move its reason into a decision (option A) | A, all recommended: "all recommended", 2026-12-09 | 1 |
