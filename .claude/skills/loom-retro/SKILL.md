@@ -30,7 +30,7 @@ Read, in this order:
 3. The specs in `docs/work/*/spec.md`, and the reports where they exist.
 
 Reading the code of a project larger than a quick lookup goes to a sub-agent, picked as
-`../loom-research/SKILL.md` section 2 says. The sub-agent reads and changes nothing. Record each fact with
+`../loom-research/SKILL.md` step 2 says. The sub-agent reads and changes nothing. Record each fact with
 its path and line, or with the command that showed it.
 
 When there are no decision records and no specs, say so at the top of the report. Judge from the code
@@ -59,7 +59,7 @@ decisive claim is unverified, the verdict is "not judged", and the record names 
 Write one research record per candidate judgment, from the template of `../loom-research/templates/research.md`,
 saved as `docs/research/<YYYYMMDD-HHmm-slug>.md`. The question names the candidate change. The record holds
 the verdict or "not judged", its findings marked `verified` or `unverified`, and the thin-evidence note when
-section 2 applied. A record that replaces an older one follows `../loom-research/SKILL.md` section 4.
+section 2 applied. A record that replaces an older one follows `../loom-research/SKILL.md` step 4.
 
 Queries sent to outside services carry no project or personal names: use the names of the technologies only.
 
