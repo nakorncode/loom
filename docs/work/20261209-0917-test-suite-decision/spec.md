@@ -18,7 +18,7 @@ managed block, the changelog format and the sync script, catch real breakage and
 
 | # | Decision | Why | Source |
 |---|---|---|---|
-| D1 | In the seven files of acceptance item 1, a test that pins the wording of a skill, a template or a reference is removed. A test is wording when its assertions match a phrase, a sentence or a word in such text. A test that checks the shape of a document (its headings, its frontmatter keys, its table columns, the order of its sections), reads a copy, the managed block, the changelog or the roadmap, lists names, runs a command, or reads the file system stays. | The wording tests break on every edit of a sentence; the structural tests guard what a user notices. | Interview round 1, Q1, option A: the owner's words "all recommended", 2026-12-09. |
+| D1 | In the seven files of acceptance item 1, a test that pins the wording of a skill, a template or a reference is removed. A test is wording when its assertions match a phrase, a sentence or a word in such text. A test that checks the shape of a document (its headings, its frontmatter keys, its table columns, the order of its sections), reads a copy, the managed block, the changelog or the roadmap, lists names, runs a command, or reads the file system stays. A check of a character or markup rule over a file, such as no Thai text or no HTML comment, stays; a check of a word or a phrase is wording. A test that holds both kinds keeps its structural assertions only, and is renamed to say what remains. | The wording tests break on every edit of a sentence; the structural tests guard what a user notices. | Interview round 1, Q1, option A: the owner's words "all recommended", 2026-12-09. |
 | D2 | The remaining tests keep the same command, `node --test tests/*.test.mjs`, and CI runs it on every push to `main` and on every pull request, on Ubuntu with Node 22. | The check that CI keeps is the same command, on fewer tests. | Interview round 1, Q1, option A: the owner's words "all recommended", 2026-12-09. |
 | D3 | Line 21 of `AGENTS.md` keeps the command in one line and points to the decision record `docs/decisions/20261209-0951-test-command-and-ci.md`, which says what the tests are for and what CI keeps. | An agent reads `AGENTS.md` at the start of a session and needs the command there; the reason and the CI scope go in the decision. | Interview round 1, Q2, option A: the owner's words "all recommended", 2026-12-09. |
 | D4 | The changelog gets no entry, and the managed block is not changed. | The tests belong to the repository and are not installed by `loom-init`, so no user of the pack can notice the change. | assistant: the tests are not in the installed skills, and the block carries no test command. |
@@ -27,6 +27,25 @@ managed block, the changelog format and the sync script, catch real breakage and
 Withdrawn: removing only the largest wording files (interview option B); keeping every test and changing only the rule
 (option C); moving the whole command out of `AGENTS.md` (option B of Q2) and removing the rule altogether (option C of
 Q2).
+
+## Classification
+
+Each test of the seven files was read against D1 by the Explore agent and checked by the lead on the borderline cases.
+The result, per file, with the tests that stay:
+
+| File | Tests before | Kept | Kept with wording assertions removed | Removed |
+|---|---|---|---|---|
+| `tests/autopilot.test.mjs` | 40 | 0 | 2 | 38 |
+| `tests/reporting.test.mjs` | 24 | 3 | 2 | 19 |
+| `tests/delegated.test.mjs` | 15 | 0 | 1 | 14 |
+| `tests/order-flow.test.mjs` | 11 | 1 | 2 | 8 |
+| `tests/lean-skills.test.mjs` | 9 | 1 | 3 | 5 |
+| `tests/handoff.test.mjs` | 6 | 0 | 0 | 6 (the file is deleted) |
+| `tests/skills.test.mjs` | 38 | 34 | 3 | 1 |
+
+The suite goes from 170 tests to 79. The other eight test files keep their 27 tests. Task 02 names the tests of
+autopilot and reporting, task 03 those of delegated and order-flow, and task 04 those of lean-skills, handoff and
+skills.
 
 ## Acceptance
 

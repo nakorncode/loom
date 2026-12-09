@@ -19,7 +19,8 @@ acceptance list and the delivery order.
 - Every change a user of the pack can notice adds an entry under Unreleased in `CHANGELOG.md`, and the
   review checks it. The version numbers mean what that file says.
 - Check a change with `node --test tests/*.test.mjs`; run one test file while working and the whole
-  suite before a merge. CI runs the full suite on every push to `main`.
+  suite before a merge. CI runs the same command on every push to `main` and on every pull request; the reason is in
+  `docs/decisions/20261209-0951-test-command-and-ci.md`.
 
 <!-- loom:start v:10 -->
 ## Working with loom
