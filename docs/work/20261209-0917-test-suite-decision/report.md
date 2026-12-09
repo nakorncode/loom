@@ -66,4 +66,4 @@ git push origin main
 
 - The first automatic classification of the tests marked several wording tests as structural. Read each borderline test
   before the tasks are written, not after.
-- Create the work branch before the first commit of a item. The interview commit `faf5f54` landed on `main` directly.
+- Create the work branch before the first commit of an item. The interview commit `faf5f54` landed on `main` directly.
