@@ -1,6 +1,6 @@
 ---
 id: 20261209-0820-questions-table-format
-status: active
+status: done
 created: 2026-12-09T08:20:00+07:00
 kind: fix
 ---
@@ -26,16 +26,16 @@ Withdrawn: changing loom-review-proposed to read the line form; a second file fo
 
 ## Acceptance
 
-- [ ] The close step of loom-implement says that `questions.md` is one table with the columns `Decision | Work | Status`,
+- [x] The close step of loom-implement says that `questions.md` is one table with the columns `Decision | Work | Status`,
   and keeps the rule for when it is written and the `Commits:` line; proof: `node --test tests/reporting.test.mjs` passes,
   including a new test for the table.
-- [ ] The questions file of 20261208-2028-owner-order-consent is the table, with its one decision row at status `open`;
+- [x] The questions file of 20261208-2028-owner-order-consent is the table, with its one decision row at status `open`;
   proof: read, and `node --test tests/reporting.test.mjs` still passes.
-- [ ] The Unreleased section of the changelog has an entry for the change; proof: `node --test tests/changelog.test.mjs`
+- [x] The Unreleased section of the changelog has an entry for the change; proof: `node --test tests/changelog.test.mjs`
   passes.
-- [ ] The installed copies and the lock file match the sources after the sync; proof: `node --test tests/sync.test.mjs`
+- [x] The installed copies and the lock file match the sources after the sync; proof: `node --test tests/sync.test.mjs`
   passes.
-- [ ] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure.
+- [x] The full suite passes; proof: the tester runs `node --test tests/*.test.mjs` and reports no failure: 169 pass, 0 fail.
 
 ## Out of scope
 
