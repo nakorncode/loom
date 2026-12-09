@@ -21,7 +21,7 @@ acceptance list and the delivery order.
 - Check a change with `node --test tests/*.test.mjs`; run one test file while working and the whole
   suite before a merge. CI runs the full suite on every push to `main`.
 
-<!-- loom:start v:9 -->
+<!-- loom:start v:10 -->
 ## Working with loom
 
 Specs, tasks and decisions live in the repository. Chat in the user's language; write documents in
@@ -37,6 +37,7 @@ English.
 | see which skill to run now, from the state of the repository | `loom-guide` |
 | prune finished rows and emptied notes from the roadmap | `loom-prune-roadmap` |
 | release a version, or see how and which number comes next | `loom-release` |
+| re-check a whole project against its decisions and specs, and judge a large change of stack | `loom-retro` |
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
