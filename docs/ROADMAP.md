@@ -32,7 +32,7 @@ Highest id used: R49
 
 | ID | Item | Work | Status |
 |---|---|---|---|
-| R44 | Keep the structural checks, drop the wording tests, and replace the test-command rule in AGENTS.md by a decision | 20261209-0917-test-suite-decision | interviewing |
+| R44 | Keep the structural checks, drop the wording tests, and replace the test-command rule in AGENTS.md by a decision | 20261209-0917-test-suite-decision | in progress |
 | R45 | Add a note level below proposed for choices that bind nothing else | 20261208-2350-note-level-below-proposed | done |
 
 ## Handoff
