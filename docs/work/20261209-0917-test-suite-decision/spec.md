@@ -1,6 +1,6 @@
 ---
 id: 20261209-0917-test-suite-decision
-status: active
+status: done
 created: 2026-12-09T09:17:00+07:00
 kind: chore
 ---
@@ -49,14 +49,14 @@ skills.
 
 ## Acceptance
 
-- [ ] The wording tests of `tests/autopilot.test.mjs`, `tests/reporting.test.mjs`, `tests/delegated.test.mjs`,
+- [x] The wording tests of `tests/autopilot.test.mjs`, `tests/reporting.test.mjs`, `tests/delegated.test.mjs`,
   `tests/order-flow.test.mjs`, `tests/lean-skills.test.mjs`, `tests/handoff.test.mjs` and `tests/skills.test.mjs` are
   removed by the rule of D1, and each task's notes name them; proof: the notes of tasks 02, 03 and 04.
-- [ ] Every structural test of the suite still exists and passes; proof: the tester runs `node --test tests/*.test.mjs`
+- [x] Every structural test of the suite still exists and passes; proof: the tester runs `node --test tests/*.test.mjs`
   and reports no failure.
-- [ ] Line 21 of `AGENTS.md` keeps the command and points to the decision; proof: read.
-- [ ] The decision record exists with status `in-force` and this work item in its frontmatter; proof: read.
-- [ ] The review verdict is `pass`.
+- [x] Line 21 of `AGENTS.md` keeps the command and points to the decision; proof: read.
+- [x] The decision record exists with status `in-force` and this work item in its frontmatter; proof: read.
+- [x] The review verdict is `pass`.
 
 ## Out of scope
 
