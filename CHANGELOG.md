@@ -39,6 +39,8 @@ document formats. Nothing is tagged or published.
 - A handoff record names its target repository in its frontmatter, and its receiver stops before running any
   check when the name differs from its own checkout. The receiver also reads each loom skill that a claim in the
   record names, as it is now, before it trusts the claim.
+- The questions file of a work item with a proposed decision is one table, `Decision | Work | Status`, which is the
+  form the review of proposed decisions reads and updates.
 
 ### Removed
 

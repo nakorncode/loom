@@ -116,8 +116,9 @@ verdict:
   1. Write `docs/work/<id>/report.md` from `templates/report.md` beside this file, in plain words for an
      owner who does not read the code. The Checked list copies the review's labels.
   2. When the spec holds a decision row with a source starting with `proposed`, write
-     `docs/work/<id>/questions.md`: one line for each such row with its decision, and the line
-     `Commits:` followed by the commits of this work item from `git log`.
+     `docs/work/<id>/questions.md` as one table with the columns `Decision | Work | Status`, one row for
+     each such decision with the status `open`, and the line `Commits:` followed by the commits of this
+     work item from `git log`.
   3. Set the spec `status: done`, and when `docs/ROADMAP.md` has a row for this work item set the row's
      Work and Status by hand.
   4. Delete the interview, the task files and the review file. Git history keeps them.
