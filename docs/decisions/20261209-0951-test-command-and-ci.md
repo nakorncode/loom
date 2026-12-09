@@ -11,9 +11,9 @@ work_item: 20261209-0917-test-suite-decision
 ## Decision
 
 The repository checks a change with `node --test tests/*.test.mjs`, and CI runs that command on every push to `main`
-and on every pull request, on Ubuntu with Node 22. The suite keeps the tests that check what a user notices: that installed copies match their source, that
-the managed block names every skill, that the changelog and the sync script keep their format, and that the package and
-the fixtures are sound. It no longer keeps the tests that only pin the wording of a skill, a template or a reference.
+and on every pull request, on Ubuntu with Node 22. The suite keeps the tests that check what a user notices: that the sync script refreshes the copies
+from their source, that the managed block names every skill, that the changelog keeps its format, and that the package
+and the fixtures are sound. It no longer keeps the tests that only pin the wording of a skill, a template or a reference.
 
 ## Why
 
