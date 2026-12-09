@@ -62,8 +62,8 @@ the owner's yes.
 
 ### R44
 
-Needs its own decision before any test is removed. CI runs the suite on every push to main, so that
-decision should say what CI keeps.
+Decided and done. The decision is `docs/decisions/20261209-0951-test-command-and-ci.md`: it says which tests
+the suite keeps and what CI runs on every push to main and on every pull request.
 
 ### R38
 
