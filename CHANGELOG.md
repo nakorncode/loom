@@ -41,6 +41,8 @@ document formats. Nothing is tagged or published.
   record names, as it is now, before it trusts the claim.
 - The questions file of a work item with a proposed decision is one table, `Decision | Work | Status`, which is the
   form the review of proposed decisions reads and updates.
+- The guide may offer `loom-retro` as one of its alternatives once `docs/decisions/` holds a record, and never as the
+  recommended command.
 
 ### Removed
 

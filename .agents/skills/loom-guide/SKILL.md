@@ -18,6 +18,7 @@ starts no other skill.
 2. `docs/ROADMAP.md`: each row's Work and any `Set aside:` note under Notes.
 3. `docs/work/*/spec.md` and `interview.md`: the `status` of each work item, and an interview with no spec.
 4. `docs/work/*/questions.md`: any row whose status is `open`.
+5. `docs/decisions/`: whether it holds a record, which decides whether `loom-retro` may be offered.
 
 ## Choose
 
@@ -36,5 +37,5 @@ The first match wins:
 Say in one line which state matched. Then give one recommended command and at most two alternatives, each
 on its own line in a code block written for the harness in use: `/name` in Claude Code, `$name` in Codex,
 `@name` in OpenCode. Useful alternatives: `loom-autopilot <order>` for an owner who leaves,
-`loom-research` for one question that needs facts, `loom-release` to number and release finished work, and `loom-handoff` to stop and pass the work on.
+`loom-research` for one question that needs facts, `loom-release` to number and release finished work, and `loom-handoff` to stop and pass the work on. When `docs/decisions/` holds a record, `loom-retro` may be one of the alternatives, and it is never the recommended command.
 Start none of them yourself.
