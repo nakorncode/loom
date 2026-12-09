@@ -1,6 +1,6 @@
 ---
 id: 20261208-1953-loom-retro-skill
-status: active
+status: done
 created: 2026-12-08T20:06:00+07:00
 kind: feature
 ---
@@ -26,7 +26,7 @@ time, and the same change judged later costs more.
 | D7 | A stack change is a change of the language, the runtime or the main framework the application is built on; a library or tooling change inside one framework is not one. | It matches the owner's examples and keeps judgments to changes worth a research record. | assistant: interview Q7, recommendation A, decided by the run. |
 | D8 | A verdict needs every decisive claim verified; otherwise the record says "not judged" and names what would settle the claim. | The handoff's own risk is advice read as a decision, and a verdict on an unverified claim is that harm. | assistant: the threshold was not asked in any round; decided by the run. |
 | D9 | Outside queries carry no project or personal names. | The handoff assumed the research skill has this rule; it does not, so the new skill states it. | Handoff 20261208-1947-loom-retro-idea, Risks. |
-| D10 | The managed block names the skill in its routing table, and its block number rises by one in the template and in the instruction file. | The repository check requires every pack skill to be named in the block, and a changed block takes a new number so that `loom-init` installs it. The autopilot rule forbids changing the block, so task 04 waits for the owner's yes. | The managed-block check of the repository's skill tests, and decision 20261208-0950-loom-init-never-downgrades; the owner's yes is pending. |
+| D10 | The managed block names the skill in its routing table, and its block number rises by one in the template and in the instruction file. | The repository check requires every pack skill to be named in the block, and a changed block takes a new number so that `loom-init` installs it. The autopilot rule forbids changing the block, so task 04 waited for the owner's yes. | The managed-block check of the repository's skill tests, and decision 20261208-0950-loom-init-never-downgrades; the owner's yes was given in chat on 2026-12-09 and is recorded as the Consent line of R39 in the roadmap. |
 
 Withdrawn: a skill kept only in the loom repository; a whole-project mode of the review skill; a roadmap
 row or a draft decision written by the skill; a reading of the decisions and specs alone, or of the code
@@ -35,16 +35,16 @@ languages, or one that includes every dependency.
 
 ## Acceptance
 
-- [ ] The skill `loom-retro` has its instruction file, with the frontmatter of the other pack skills and
+- [x] The skill `loom-retro` has its instruction file, with the frontmatter of the other pack skills and
   the steps of decisions D3 to D9; proof: `node --test tests/skills.test.mjs` passes.
-- [ ] `loom-init` installs `loom-retro`: both install commands name it, and the README skills table has
+- [x] `loom-init` installs `loom-retro`: both install commands name it, and the README skills table has
   its row; proof: `node --test tests/retro.test.mjs` and `node --test tests/order-flow.test.mjs` pass.
-- [ ] The decision of D2 is a decision record with the id 20261208-2010-retro-advises-through-research-records
+- [x] The decision of D2 is a decision record with the id 20261208-2010-retro-advises-through-research-records
   and this work item in its frontmatter; proof: the record is in the item's commits.
-- [ ] The changelog names `loom-retro` under Unreleased; proof: `node --test tests/changelog.test.mjs` passes.
-- [ ] Running the sync script makes the copies of the skill for both harnesses, equal to its source, and
-  the full suite `node --test tests/*.test.mjs` passes; proof: the tester's totals.
-- [ ] The review verdict is `pass`.
+- [x] The changelog names `loom-retro` under Unreleased; proof: `node --test tests/changelog.test.mjs` passes.
+- [x] Running the sync script makes the copies of the skill for both harnesses, equal to its source, and
+  the full suite `node --test tests/*.test.mjs` passes; proof: the tester's totals, 168 pass and 0 fail.
+- [x] The review verdict is `pass`.
 
 ## Out of scope
 
