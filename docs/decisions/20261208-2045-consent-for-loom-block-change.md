@@ -26,6 +26,7 @@ consent flag on the command line, which a later run cannot read back.
 ## Consequences
 
 Later autopilot work keeps this rule. A change that lets a run alter the loom block without consent from
-the order or from the row's notes goes against this decision. The rule is pinned by
-`tests/autopilot.test.mjs`. A task set aside for want of consent waits for the owner to give it in a later
-order or in a note; the run never asks for it in the middle of a run.
+the order or from the row's notes goes against this decision. The rule was pinned by
+`tests/autopilot.test.mjs` until the wording tests of that file were removed by work item
+`20261209-0917-test-suite-decision`; the loom review checks it now. A task set aside for want of consent waits
+for the owner to give it in a later order or in a note; the run never asks for it in the middle of a run.
