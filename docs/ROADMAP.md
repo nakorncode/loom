@@ -51,8 +51,6 @@ Highest id used: R47
 
 ### R39
 
-Set aside: branch `loom/20261208-1953-loom-retro-skill` holds tasks 01 to 03 done; task 04 needs the owner's yes to change the loom block of AGENTS.md (a routing row and a higher block number), which autopilot may not change. The full suite fails only on the managed-block check until then.
-
 Consent: the loom block of the instruction file may change.
 
 ### R40
