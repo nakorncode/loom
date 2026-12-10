@@ -1,6 +1,6 @@
 ---
 id: 20261210-0844-loom-update-skill
-status: active
+status: done
 created: 2026-12-10T08:44:00+07:00
 kind: feature
 ---
@@ -29,13 +29,13 @@ Withdrawn: one skill with two modes; copying the setup steps into the updater.
 
 ## Acceptance
 
-- [ ] Listing the pack shows `loom-init` and `loom-update` and no other skill.
-- [ ] `loom-init` follows D2, and `loom-update` follows D3 to D6.
-- [ ] Neither command of `loom-init` nor the sync script installs `loom-update` into a repository.
-- [ ] The block template is version 12 with a row for `loom-update`, and this repository carries it.
-- [ ] The README, the guide and the equip skill name `loom-update` where they meant a second run of
+- [x] Listing the pack shows `loom-init` and `loom-update` and no other skill.
+- [x] `loom-init` follows D2, and `loom-update` follows D3 to D6.
+- [x] Neither command of `loom-init` nor the sync script installs `loom-update` into a repository.
+- [x] The block template is version 12 with a row for `loom-update`, and this repository carries it.
+- [x] The README, the guide and the equip skill name `loom-update` where they meant a second run of
   `loom-init`.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `node --test tests/*.test.mjs` passes.
 - [ ] A person updates one real repository with `loom-update`.
 
 ## Out of scope
