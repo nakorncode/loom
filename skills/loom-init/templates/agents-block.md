@@ -26,9 +26,10 @@ English.
 - Finish mode: commit-branch
 - When `docs/VISION.md` exists, read it before planning work: it says what the repository is for.
 - End every response with a next-actions menu of one to three items, lettered A, B and C, the recommended
-  one first, in the user's language. Put a command to type in a code block under its item. A reply with the
-  letter is the user's order to run that item; start none until then. Give no menu when you end by asking a
-  round of questions, and only one menu even when other instructions ask for one too.
+  one first, in the user's language. Put a command to type, written for the harness in use, in a code
+  block under its item. A reply with the letter is the user's order to run that item; start none until then.
+  Give no menu when you end by asking a round of questions, and only one menu even when other instructions
+  ask for one too.
 - The interview is optional: a work item without one has its open questions settled by the model.
 - Documents: `docs/work/<id>/` (`spec.md`, `interview.md`, `tasks/NN-slug.md`, `review.md`,
   `questions.md`), `docs/decisions/`, `docs/research/`, `docs/handoff/`, `docs/ROADMAP.md`,
