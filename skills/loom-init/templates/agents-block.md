@@ -1,4 +1,4 @@
-<!-- loom:start v:11 -->
+<!-- loom:start v:12 -->
 ## Working with loom
 
 Specs, tasks and decisions live in the repository. Chat in the user's language; write documents in
@@ -20,6 +20,7 @@ English.
 | investigate a question | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | manage this repository's skills | `loom-equip` |
+| update, repair or reconfigure loom here (installed on your own machine) | `loom-update` |
 | run an order unattended, for an owner who leaves: a plain sentence, roadmap row ids or a work item id; marks only unsure choices proposed (none in full mode) | `loom-autopilot` |
 | review the proposed decisions an autopilot run left | `loom-review-proposed` |
 

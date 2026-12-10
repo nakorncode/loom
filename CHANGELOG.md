@@ -12,6 +12,8 @@ document formats. Nothing is tagged or published.
 
 ### Added
 
+- `loom-update` updates, repairs and reconfigures a repository that is set up, and offers to update your own
+  copies first. Run the install command once more to get it.
 - `loom-setup-vision` records once what a repository is for in `docs/VISION.md`, and `loom-setup-stack`
   chooses or records its stack as a decision. Run `loom-init` again to install them.
 - Every response in a loom repository ends with a menu of next actions, lettered A to C, with the command
@@ -27,6 +29,8 @@ document formats. Nothing is tagged or published.
 
 ### Changed
 
+- `loom-init` is for first setup only; in a repository that already has loom it changes nothing and names
+  `loom-update`.
 - `loom-guide` shows the path you are on, the current step, the command to run now and where the path ends.
 - `loom-init` recommends `loom-setup-vision` after a first setup, and the README shows which path fits
   which situation.

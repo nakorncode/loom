@@ -77,7 +77,7 @@ none until the user picks one.
 
 Useful alternatives: `loom-autopilot <order>` for an owner who leaves, `loom-implement <what you want>`
 for a small change, `loom-research` for one question that needs facts, `loom-release` to number and release
-finished work, and `loom-handoff` to stop and pass the work on. A repository with code may be offered, as
+finished work, and `loom-handoff` to stop and pass the work on, and `loom-update` to refresh loom in this repository. A repository with code may be offered, as
 an alternative, `loom-setup-vision` when it has no vision, or `loom-setup-stack` when it has a vision and no
 stack record. When
 `docs/decisions/` holds a record, `loom-retro` may be one of the alternatives, and it is never the

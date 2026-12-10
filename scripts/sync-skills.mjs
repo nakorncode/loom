@@ -21,8 +21,8 @@ function fail(message) {
 
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const pack = readdirSync('skills').filter((name) => existsSync(`skills/${name}/SKILL.md`)).sort();
-// loom-init is installed by a person, never into the repository that holds its source.
-const names = pack.filter((name) => name !== 'loom-init');
+// A person installs these two for their own agent, never into the repository that holds their source.
+const names = pack.filter((name) => !['loom-init', 'loom-update'].includes(name));
 if (!names.length) fail('no skill found in skills/');
 const lock = existsSync(LOCK) ? json(LOCK) : { skills: {}, version: 2 };
 

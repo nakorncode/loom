@@ -1,6 +1,6 @@
 ---
 name: loom-init
-description: Set up the loom workflow in a git repository. Use when the user wants to initialize, reconfigure, update or repair loom in this repository.
+description: Set up the loom workflow in a git repository for the first time. Use when the user wants to initialize loom in a repository that does not have it yet; loom-update covers one that does.
 license: MIT
 ---
 
@@ -14,33 +14,17 @@ repository.
 
 ## 1. Look
 
-Work from the root of the target repository. Read its `AGENTS.md` for a loom block (between
-`<!-- loom:start` and `<!-- loom:end -->`) and the line `Finish mode:` in it. A repository with that block
-is already set up, and this run is an update; without it, this run is a first setup. When
-`skills-lock.json` records a local path as the source of the loom skills, install from that path again
-unless the owner says otherwise. Look at which of `.claude/skills/`, `.agents/skills/` and
-`.kiro/skills/` already hold loom skills.
+Work from the root of the target repository and read its `AGENTS.md`. When it holds a loom block (between
+`<!-- loom:start` and `<!-- loom:end -->`), loom is already set up: install nothing, write nothing and commit
+nothing. Say so, recommend `loom-update`, and stop. A person who does not have it installs it with
+`npx skills@1.10.0 add nakorncode/loom -g`.
 
-When the repository has a loom block, compare the number in its marker with the number in
-`templates/agents-block.md` (`v:N` in both), before anything else. A marker without a number counts as
-older. When the repository's number is higher, this `loom-init` is older than the repository: install
-nothing, write nothing and commit nothing, and ask no question. Give both numbers, say that running would
-take the repository backwards, and tell the owner to update `loom-init` and run it again. A copy installed
-by the skills CLI is updated with `npx skills@1.10.0 add nakorncode/loom -g`; a copy linked from a clone
-of loom is updated with `git pull` in that clone. Then end the run, recommending `loom-init` after the
-update.
-
-An update keeps the saved answers and asks nothing: the finish mode is the one in the block
-(`commit-branch` when the line is missing), and the harnesses are those whose folders hold loom skills.
-Say both in one line, then go to section 3. Ask only the question the owner wants to change, or Q2 when no
-folder holds a loom skill.
-
-In a first setup, recommend the harnesses whose folders or instruction files the repository already has,
-or all three when there is no sign.
+Otherwise recommend the harnesses whose folders or instruction files the repository already has, or all
+three when there is no sign.
 
 ## 2. Ask
 
-In a first setup, post both questions in one plain-text message, in the order below, then wait. Each question uses the
+Post both questions in one plain-text message, in the order below, then wait. Each question uses the
 layout of the interview skill: a numbered title, one paragraph, the options on their own lines, and a
 recommendation.
 
@@ -100,10 +84,8 @@ $env:DO_NOT_TRACK = '1'
 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-setup-vision loom-setup-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
-The list names the sixteen skills of the pack other than `loom-init`, which the owner installs for
-their own agent and which never goes into the repository. A rerun updates the copies; the CLI overwrites a copy that
-was edited in the repository, so tell the owner which copies differ (`git status`) before running it,
-and keep their edit when they ask.
+The list names the sixteen repository skills. `loom-init` and `loom-update` are installed by each person for
+their own agent and never go into the repository.
 
 Then write these files, creating only what is missing and leaving everything else as it is:
 
@@ -118,9 +100,8 @@ Then write these files, creating only what is missing and leaving everything els
   an empty `.gitkeep`; leave a folder that already exists as it is. Create no roadmap: that notebook is
   optional.
 
-Commit the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom` in
-a first setup and `chore: update loom` in an update. When nothing changed, commit nothing and say that the
-repository is current. When other changes are already staged, commit nothing and name the paths to commit. Do not push.
+Commit the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom`
+(`loom-update` has its own message). When other changes are already staged, commit nothing and name the paths to commit. Do not push.
 
 ## 4. Report
 
@@ -131,8 +112,7 @@ example its test command): loom runs no check of its own, and the review step us
 ## 5. Welcome
 
 After the install succeeds and the commit is reported, give the closing message in chat only. Write no
-file for it. After an update, say in a few lines which files changed, the harnesses and the finish mode,
-and nothing about starting out. After a first setup, give the welcome, which says:
+file for it. The welcome says:
 
 - what setup did: the harnesses it configured, the skills it installed and the saved finish mode;
 - the setup path: `loom-setup-vision` to say what the repository is for, `loom-setup-stack` to choose or
@@ -147,9 +127,7 @@ Put each command in a code block under its label, written for the harness in use
 advice file describes. A reply with the letter is the user's order to run that item. Start none until the
 user picks one.
 
-After an update, recommend `loom-guide`, which reads what the repository already holds.
-
-After a first setup, recommend the setup path (shown for Claude Code):
+In a repository that was already set up, recommend `loom-update`. After a setup, recommend the setup path (shown for Claude Code):
 
 ```
 /loom-setup-vision

@@ -21,6 +21,7 @@ test('sync refreshes the copies, removes renamed skills and leaves other skills 
 
   write('skills/loom-a/SKILL.md', skill('loom-a', 'new'));
   write('skills/loom-init/SKILL.md', skill('loom-init', 'init'));
+  write('skills/loom-update/SKILL.md', skill('loom-update', 'update'));
   for (const base of ['.agents/skills', '.claude/skills']) {
     write(`${base}/loom-a/SKILL.md`, skill('loom-a', 'old'));
     write(`${base}/loom-a/stale.txt`, 'stale\n');
@@ -39,6 +40,7 @@ test('sync refreshes the copies, removes renamed skills and leaves other skills 
     assert.ok(!existsSync(join(dir, base, 'loom-a/stale.txt')));
     assert.ok(!existsSync(join(dir, base, 'loom-renamed')));
     assert.ok(!existsSync(join(dir, base, 'loom-init')));
+    assert.ok(!existsSync(join(dir, base, 'loom-update')));
     assert.ok(existsSync(join(dir, base, 'mine/SKILL.md')));
   }
   const locked = JSON.parse(read('skills-lock.json')).skills;

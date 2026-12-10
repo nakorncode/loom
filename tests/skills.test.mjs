@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const skills = join(root, 'skills');
 const NAMES = readdirSync(skills).sort();
+// A person installs these for their own agent; every other skill is installed into the repository.
+const PERSONAL = ['loom-init', 'loom-update'];
+const REPOSITORY = NAMES.filter((n) => !PERSONAL.includes(n));
 // The guide recommends from a Choose table rather than a Next step section, and changes nothing.
 const ENDINGS = { 'loom-guide': '\n## Choose\n' };
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -24,7 +27,7 @@ for (const name of NAMES) {
     assert.ok(description.length <= 1024);
     assert.match(description, /Use when/);
     assert.doesNotMatch(description, /: /, 'an unquoted colon breaks YAML');
-    assert.equal(/^ {2}internal: true$/m.test(front), name !== 'loom-init');
+    assert.equal(/^ {2}internal: true$/m.test(front), !PERSONAL.includes(name));
   });
 
   test(`${name}: its own files resolve, and every template is used`, () => {
@@ -54,7 +57,7 @@ test('references to sibling skills resolve, and the managed block names every re
     .matchAll(/`(\.\.\/[\w./-]+)`/g)].map(([, path]) => path);
   assert.ok(siblings.includes('../loom-spec/SKILL.md'), 'loom-implement writes its spec with loom-spec');
   const block = read(join(skills, 'loom-init/templates/agents-block.md'));
-  for (const name of NAMES.filter((n) => n !== 'loom-init'))
+  for (const name of REPOSITORY)
     assert.ok(block.includes(`\`${name}\``), `${name} is missing from the block`);
 });
 
@@ -62,7 +65,7 @@ test('both install commands of loom-init name every repository skill', () => {
   const commands = read(join(skills, 'loom-init/SKILL.md')).split('\n').filter((line) => line.includes('--skill '));
   assert.equal(commands.length, 2);
   for (const command of commands)
-    assert.deepEqual(command.split('--skill ')[1].split(' -a ')[0].split(' ').sort(), NAMES.filter((n) => n !== 'loom-init'));
+    assert.deepEqual(command.split('--skill ')[1].split(' -a ')[0].split(' ').sort(), REPOSITORY);
 });
 
 test('skills hard-code no Thai text', () => {
@@ -85,10 +88,10 @@ function npx(args, cwd) {
     : execFileSync('npx', args, { cwd, encoding: 'utf8', env });
 }
 
-test('listing the pack shows loom-init only', () => {
+test('listing the pack shows the two personal skills only', () => {
   const out = npx(['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--list']);
-  assert.match(out, /loom-init/);
-  for (const name of NAMES.filter((n) => n !== 'loom-init')) assert.ok(!out.includes(name), name);
+  for (const name of PERSONAL) assert.ok(out.includes(name), name);
+  for (const name of REPOSITORY) assert.ok(!out.includes(name), name);
 });
 
 test('no shipped file is empty or holds NUL bytes', () => {

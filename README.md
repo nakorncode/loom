@@ -68,7 +68,7 @@ loom never moves or deletes files that a repository already has.
 You need Git, and Node 22.20 or later with network access on the machine that installs the skills.
 The repository itself, and every contributor, needs no Node.
 
-1. Install `loom-init`, the only skill the pack lists, for your own agent:
+1. Install `loom-init` and `loom-update`, the two skills the pack lists, for your own agent:
 
 ```bash
 npx skills@1.10.0 add nakorncode/loom -g
@@ -88,28 +88,26 @@ Name the command that checks a change in your repository (for example its test c
 
 ## Update
 
-The copies committed in the repository are the set that counts. Install only `loom-init` globally, not the
+The copies committed in the repository are the set that counts. Install only `loom-init` and `loom-update` globally, not the
 whole pack: Claude Code prefers a personal skill over the repository copy of the same name, so an old
 global set would stay in use. Update a repository when you start work in it.
 
-`loom-init` changes nothing in a repository whose loom block is newer than its own, and tells you to
-update it: run the install command again, or `git pull` in the clone for a copy linked from one. A
-`loom-init` from before this check cannot tell, so update yours once.
-
-To refresh the skills of a repository, run `loom-init` in it again. It keeps the saved finish mode and
-harnesses without asking, and commits as `chore: update loom`; name a setting to change it. A skill you
-edited in the repository is
-overwritten by the skills CLI: setup warns you first, and keeps your edit when you ask.
+To refresh the skills of a repository, run `loom-update` in it. It first offers to update your own two
+skills, keeps the saved finish mode and harnesses without asking, and commits as `chore: update loom`; name
+a setting to change it. A skill you edited in the repository is overwritten by the skills CLI:
+`loom-update` warns you first, and keeps your edit when you ask. It changes nothing in a repository whose
+loom block is newer than its own. `loom-init` is for first setup only. If you installed loom before
+`loom-update` existed, run the install command once more.
 
 ## Try changes from a local clone
 
 This is only for working on loom itself. While loom is an alpha, work on it from a clone and use that
 clone directly, in Claude Code:
 
-1. Remove a `loom-init` that the skills CLI installed for you:
+1. Remove the copies that the skills CLI installed for you:
 
 ```bash
-npx skills@1.10.0 remove loom-init -g -y
+npx skills@1.10.0 remove loom-init loom-update -g -y
 ```
 
 2. In the clone, link every skill into `~/.claude/skills/`:
@@ -230,7 +228,8 @@ and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-i
 
 | Skill | Job |
 |---|---|
-| `loom-init` | Sets up a repository; the only skill listed when installing the pack |
+| `loom-init` | Sets up a repository for the first time; installed on your own machine |
+| `loom-update` | Updates, repairs or reconfigures a repository that is set up; installed on your own machine |
 | `loom-setup-vision` | Says what the repository is for, once, in `docs/VISION.md` |
 | `loom-setup-stack` | Chooses the stack from the vision, or records the one in use, once, as a decision |
 | `loom-roadmap` | Optional notebook of plans; recommends how to start one item |

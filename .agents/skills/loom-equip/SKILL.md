@@ -90,7 +90,7 @@ For each skill to update, read the new version and get approval as in **add**, t
 `npx --yes skills@1.10.0 update <name> -p -y`, run **check**, and show the diff.
 
 Do not run `update` on loom's own skills, the ones locked from `nakorncode/loom` or from a local clone of
-it. To refresh them, run `loom-init` again; setup names any edited copy before it installs.
+it. To refresh them, run `loom-update`; it names any edited copy before it installs.
 
 ## After any change
 

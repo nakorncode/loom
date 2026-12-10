@@ -7,13 +7,13 @@
       "sourceType": "local"
     },
     "loom-equip": {
-      "computedHash": "60d3642b2968d3ea76763db242fd3c85fc8b9afb88b83cfa58030ff7a6171260",
+      "computedHash": "e674124ea2349ba58ead6b4a3ab0718cc3f08aa4b2259f82081d8acbaa77d7f4",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-guide": {
-      "computedHash": "de5cb794cf6a493a7cd0cbf8503df5ff7a0f7dbf9de02e85ceed10854dcb8ff8",
+      "computedHash": "afb900fb662e36cbfea2a48fb7194597be75028d2357dc0560fc5e4c404f4413",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
