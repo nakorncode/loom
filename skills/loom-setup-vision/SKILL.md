@@ -45,7 +45,8 @@ to Next step.
 Offer to remove them in one plain-text round, then end the turn and wait. Change no record without the
 owner's yes. Remove an approved one as section 4 of `../loom-spec/SKILL.md` replaces a decision: when a
 part of it still binds, write a successor that restates that part, and delete the old file in the same
-commit. When nothing in it still binds, delete it without a successor. A successor of the stack record keeps
+commit. When nothing in it still binds, delete it without a successor, except the stack record, which always
+gets one, so that the code's old stack is not recorded again. A successor of the stack record keeps
 a name ending in `-stack.md`, and holds
 one line starting with `open:` for each part of the stack it drops, such as `open: main framework`, which
 `loom-setup-stack` then chooses. It keeps the `open:` lines of the old record that are still unchosen. Commit
