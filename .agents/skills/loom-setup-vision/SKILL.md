@@ -46,7 +46,9 @@ Offer to remove them in one plain-text round, then end the turn and wait. Change
 owner's yes. Remove an approved one as section 4 of `../loom-spec/SKILL.md` replaces a decision: when a
 part of it still binds, write a successor that restates that part, and delete the old file in the same
 commit. When nothing in it still binds, delete it without a successor. A successor of the stack record keeps
-a name ending in `-stack.md`. Commit as `docs: drop decisions for the old vision`, under the staged-changes
+a name ending in `-stack.md`, and holds
+one line starting with `open:` for each part of the stack it drops, such as `open: main framework`, which
+`loom-setup-stack` then chooses. Commit as `docs: drop decisions for the old vision`, under the staged-changes
 rule of section 3.
 
 ## Next step

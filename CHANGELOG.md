@@ -34,7 +34,8 @@ document formats. Nothing is tagged or published.
 - `loom-setup-stack` records the target stack you state for a repository with code, says how the code differs
   and names the migration as work still to start.
 - After a change of vision, `loom-setup-vision` lists the decisions that conflict with it and offers to
-  remove them.
+  remove them. When part of the stack record still binds, the dropped parts are marked open, and `loom-guide`
+  sends you to `loom-setup-stack` to choose them.
 - `loom-update` also warns about committed edits to a repository's skill copies, not only uncommitted ones.
 - `loom-init` is for first setup only; in a repository that already has loom it changes nothing and names
   `loom-update`.

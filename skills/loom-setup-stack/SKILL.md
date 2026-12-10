@@ -18,6 +18,13 @@ Read `docs/VISION.md`. Without it, say so, recommend `loom-setup-vision` and sto
 A file in `docs/decisions/` whose name ends in `-stack.md` means the stack is already recorded: sum it up and
 stop. A change of it is judged by `loom-retro`.
 
+The exception is a record with a line starting with `open:`, which names a part that a change of vision
+dropped. Choose only the open parts, by the steps of section 3, even when the repository has code: the code
+still shows what was dropped. A part the owner states is taken as given. Then, as section 4 says, write a
+successor that holds the parts that still bind and the new choices, with no `open:` line, and delete the old
+record in the same commit. When the code differs from it, say how and name the migration, as section 2 does
+for a target.
+
 ## 2. A repository with code
 
 Read the manifests and the build, test and deploy files, and record the stack in use, as section 4 says.
