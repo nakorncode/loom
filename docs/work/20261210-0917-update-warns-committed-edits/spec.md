@@ -1,6 +1,6 @@
 ---
 id: 20261210-0917-update-warns-committed-edits
-status: active
+status: done
 created: 2026-12-10T09:17:00+07:00
 kind: fix
 ---
@@ -25,10 +25,10 @@ Withdrawn: comparing the hashes of the lock file, which line ending conversion c
 
 ## Acceptance
 
-- [ ] `loom-update` finds committed and uncommitted edits as D1 says, names them and asks before installing.
-- [ ] It keeps an edit as D2 says.
-- [ ] The R38 note names `loom-update`.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `loom-update` finds committed and uncommitted edits as D1 says, names them and asks before installing.
+- [x] It keeps an edit as D2 says.
+- [x] The R38 note names `loom-update`.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
