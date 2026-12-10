@@ -17,7 +17,8 @@ repository.
 Work from the root of the target repository and read its `AGENTS.md`. When it holds a loom block (between
 `<!-- loom:start` and `<!-- loom:end -->`), loom is already set up: install nothing, write nothing and commit
 nothing. Say so, recommend `loom-update`, and stop. A person who does not have it installs it with
-`npx skills@1.10.0 add nakorncode/loom -g`.
+`npx skills@1.10.0 add nakorncode/loom -g`; when this skill is linked from a clone of loom, they run
+`git pull` in that clone instead and run its link script again, as the README of loom says.
 
 Otherwise recommend the harnesses whose folders or instruction files the repository already has, or all
 three when there is no sign.
