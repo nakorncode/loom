@@ -22,7 +22,7 @@ acceptance list and the delivery order.
   suite before a merge. CI runs the same command on every push to `main` and on every pull request; the reason is in
   `docs/decisions/20261209-0951-test-command-and-ci.md`.
 
-<!-- loom:start v:12 -->
+<!-- loom:start v:13 -->
 ## Working with loom
 
 Specs, tasks and decisions live in the repository. Chat in the user's language; write documents in
@@ -50,6 +50,8 @@ English.
 
 - Finish mode: commit-branch-merge
 - When `docs/VISION.md` exists, read it before planning work: it says what the repository is for.
+- When `docs/decisions/` holds a file ending in `-stack.md`, read it before planning or changing code: it
+  says what to build with.
 - End every response with a next-actions menu of one to three items, lettered A, B and C, the recommended
   one first, in the user's language. Put a command to type, written for the harness in use, in a code
   block under its item. A reply with the letter is the user's order to run that item; start none until then.

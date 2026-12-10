@@ -29,6 +29,12 @@ document formats. Nothing is tagged or published.
 
 ### Changed
 
+- The loom block (version 13) tells agents to read the stack record before planning or changing code. Run
+  `loom-update` to get it.
+- `loom-setup-stack` records the target stack you state for a repository with code, says how the code differs
+  and names the migration as work still to start.
+- After a change of vision, `loom-setup-vision` lists the decisions that conflict with it and offers to
+  remove them.
 - `loom-update` also warns about committed edits to a repository's skill copies, not only uncommitted ones.
 - `loom-init` is for first setup only; in a repository that already has loom it changes nothing and names
   `loom-update`.

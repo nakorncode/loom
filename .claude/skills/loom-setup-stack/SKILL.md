@@ -23,6 +23,12 @@ stop. A change of it is judged by `loom-retro`.
 Read the manifests and the build, test and deploy files, and record the stack in use, as section 4 says.
 Propose no change. Say that `loom-retro` judges whether it should change.
 
+When the owner states a target stack that differs from the code, the target is the choice to record. The
+record also says how the current code differs, including code the owner has abandoned, and names the
+migration as a work item still to start. Take the target as given: ask only for a part of the stack it
+leaves open and the code cannot answer, and do not judge whether the change is worth it, which
+`loom-retro` does when the owner asks. Create no work item here.
+
 ## 3. A new repository
 
 1. Check the facts that the choice rests on with `../loom-research/SKILL.md`, such as current versions,
@@ -56,3 +62,6 @@ none until the user picks one. While the round waits for answers, no menu follow
 
 Recommend `loom-roadmap`, to lay out the plans that reach the goal. The alternative is `loom-interview`, to
 settle the first piece of work.
+
+When the record names a migration, recommend `loom-interview` to settle it, with `loom-roadmap` as the
+alternative, to note it for later.
