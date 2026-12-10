@@ -22,8 +22,8 @@ do not ask what the files already answer.
 
 Post one plain-text round that covers each heading of `templates/vision.md` beside this file: the goal, the
 users, the kind of project, what is in scope, what is out of scope and the constraints. For each, give your
-proposal, from the user's words and the files, and say when it is a guess. When the user has said nothing
-yet, ask first in one line what they want to build and for whom, then post the round.
+proposal, from the user's words and the files, and say when it is a guess. When the user and the files have
+said nothing yet, open the same round by asking what they want to build and for whom.
 
 Then end the turn and wait. The goal is the owner's to set: write nothing before the answer. Accept loose
 answers such as `recommended`. Ask again only for what is left unanswered and cannot be proposed.
