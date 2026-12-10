@@ -110,17 +110,19 @@ clone directly, in Claude Code:
 npx skills@1.10.0 remove loom-init loom-update -g -y
 ```
 
-2. In the clone, link every skill into `~/.claude/skills/`:
+2. In the clone, link `loom-init` and `loom-update` into `~/.claude/skills/`:
 
 ```bash
 node scripts/link-skills.mjs
 ```
 
-3. In a test repository, run `/loom-init` and tell it to install from the path of the clone.
+3. In a test repository, run `/loom-init`, or `/loom-update` when it has loom, and tell it to install from
+   the path of the clone.
 
-The links point at `skills/` in the clone, so an edit or a `git pull` there applies to every project with
-no further step. Claude Code prefers your personal skills over a repository's copies of the same name.
-Run the script again after a skill is added, renamed or removed, and add `--remove` to undo the links.
+The two links point at `skills/` in the clone, so an edit or a `git pull` there applies to them at once. The
+other skills are never linked, because Claude Code prefers your personal skills over a repository's copies:
+run `loom-update` in a repository to give it a change. Running the script again removes links that an
+earlier version made, and `--remove` undoes all of them.
 
 ## Which path to take
 

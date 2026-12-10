@@ -9,7 +9,8 @@ created: 2026-12-10T08:55:00+07:00
 
 There are now two skills a person installs. `loom-init` sets a repository up the first time and changes
 nothing in one that already has loom. `loom-update` updates, repairs and reconfigures it, and first offers
-to update your own copies. It has not been run on a real repository yet.
+to update your own copies. The link script of a clone now links only these two. It has not been run on a real
+repository yet.
 
 ## Try it
 

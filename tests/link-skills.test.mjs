@@ -9,9 +9,8 @@ import { fileURLToPath } from 'node:url';
 const script = fileURLToPath(new URL('../scripts/link-skills.mjs', import.meta.url));
 const repoSkills = fileURLToPath(new URL('../skills', import.meta.url));
 const linkType = process.platform === 'win32' ? 'junction' : 'dir';
-const SKILLS = readdirSync(repoSkills)
-  .filter((name) => existsSync(join(repoSkills, name, 'SKILL.md')))
-  .sort();
+// Only the skills a person installs are linked; the others live in each repository.
+const SKILLS = ['loom-init', 'loom-update'];
 
 const exists = (path) => lstatOrNull(path) !== null;
 function lstatOrNull(path) {
@@ -38,11 +37,11 @@ function sandbox(t) {
   return { root, target };
 }
 
-test('links every skill, and the content reads through the link', (t) => {
+test('links the two personal skills only, and the content reads through the link', (t) => {
   const { target } = sandbox(t);
   const out = run(['--dir', target]);
   assert.equal(out.status, 0, out.stdout + out.stderr);
-  assert.ok(SKILLS.includes('loom-init'));
+  assert.deepEqual(readdirSync(target).sort(), SKILLS);
   for (const name of SKILLS) {
     assert.ok(lstatSync(join(target, name)).isSymbolicLink(), name);
     assert.equal(
@@ -65,13 +64,13 @@ test('a second run changes nothing', (t) => {
 
 test('a real folder with a loom skill name fails the run and changes nothing', (t) => {
   const { target } = sandbox(t);
-  const name = 'loom-guide';
+  const name = 'loom-update';
   assert.ok(SKILLS.includes(name));
   mkdirSync(join(target, name), { recursive: true });
   writeFileSync(join(target, name, 'mine.txt'), 'mine\n');
   const out = run(['--dir', target]);
   assert.equal(out.status, 1, out.stdout + out.stderr);
-  assert.match(out.stderr, /loom-guide/);
+  assert.match(out.stderr, /loom-update/);
   assert.equal(out.stdout, '');
   assert.equal(readFileSync(join(target, name, 'mine.txt'), 'utf8'), 'mine\n');
   assert.deepEqual(readdirSync(target), [name]);
@@ -79,7 +78,7 @@ test('a real folder with a loom skill name fails the run and changes nothing', (
 
 test('a link pointing somewhere else fails the run and changes nothing', (t) => {
   const { root, target } = sandbox(t);
-  const name = 'loom-guide';
+  const name = 'loom-update';
   const elsewhere = join(root, 'elsewhere');
   mkdirSync(elsewhere);
   writeFileSync(join(elsewhere, 'x.txt'), 'x\n');
@@ -87,7 +86,7 @@ test('a link pointing somewhere else fails the run and changes nothing', (t) => 
   symlinkSync(elsewhere, join(target, name), linkType);
   const out = run(['--dir', target]);
   assert.equal(out.status, 1, out.stdout + out.stderr);
-  assert.match(out.stderr, /loom-guide/);
+  assert.match(out.stderr, /loom-update/);
   assert.deepEqual(readdirSync(target), [name]);
   assert.equal(readFileSync(join(elsewhere, 'x.txt'), 'utf8'), 'x\n');
 });
@@ -123,6 +122,17 @@ test('a stale link into a missing skill is removed', (t) => {
   assert.equal(exists(join(target, missing)), false);
   for (const name of SKILLS) assert.ok(lstatSync(join(target, name)).isSymbolicLink(), name);
   assert.ok(!existsSync(join(repoSkills, missing)));
+});
+
+test('a link to a repository skill from an earlier run is removed', (t) => {
+  const { target } = sandbox(t);
+  mkdirSync(target);
+  symlinkSync(join(repoSkills, 'loom-guide'), join(target, 'loom-guide'), linkType);
+  const out = run(['--dir', target]);
+  assert.equal(out.status, 0, out.stdout + out.stderr);
+  assert.match(out.stdout, /^removed loom-guide/m);
+  assert.deepEqual(readdirSync(target).sort(), SKILLS);
+  assert.ok(existsSync(join(repoSkills, 'loom-guide', 'SKILL.md')));
 });
 
 test('bad arguments fail with usage on stderr', (t) => {

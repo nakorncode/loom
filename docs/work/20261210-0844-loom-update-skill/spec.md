@@ -24,6 +24,7 @@ person whose copy is old also has to update it by hand before they can update a 
 | D6 | The version guard moves to `loom-update`. | Only an update can lower a number. | `20261210-0844-block-number-never-lowered` |
 | D7 | The loom block gains a row for `loom-update`, as version 12. | A contributor who clones learns how to update. | assistant |
 | D8 | The install command stays as it is: it lists both skills. | The CLI installs every listed skill. | research `20261210-0844-skills-cli-two-listed-skills` |
+| D9 | The link script of a clone links only the two personal skills and removes links to the others. | A linked repository skill shadows every repository copy. | User, 2026-12-10: reply A |
 
 Withdrawn: one skill with two modes; copying the setup steps into the updater.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// For work on loom itself: link this repository's skill sources into a Claude Code skills folder,
-// so an edit in skills/ applies at once in every project.
-//   node scripts/link-skills.mjs [--dir <folder>]           link every skill (default: ~/.claude/skills)
+// For work on loom itself: link the two skills a person installs into a Claude Code skills folder.
+// A repository skill is never linked, because a personal skill would shadow every repository's copy.
+//   node scripts/link-skills.mjs [--dir <folder>]           link them (default: ~/.claude/skills)
 //   node scripts/link-skills.mjs [--dir <folder>] --remove  remove the links that point into skills/
 import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, statSync, symlinkSync, unlinkSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -73,9 +73,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 
 const target = resolve(dirArg ?? join(homedir(), '.claude', 'skills'));
-const sources = readdirSync(SOURCES)
-  .filter((name) => existsSync(join(SOURCES, name, 'SKILL.md')))
-  .sort();
+const sources = ['loom-init', 'loom-update'].filter((name) => existsSync(join(SOURCES, name, 'SKILL.md')));
 
 let targetIsDir = false;
 try {
@@ -102,14 +100,14 @@ if (remove) {
 }
 
 // Plan everything before changing anything: a conflict must leave the folder as it was.
-// A link into skills/ whose source is gone is stale and goes.
+// A link into skills/ whose source is gone, or that is not one of the two, is stale and goes.
 const stale = [];
 for (const name of entries) {
   const path = join(target, name);
   if (!lstatOrNull(path)?.isSymbolicLink()) continue;
   const dest = targetOf(path);
   if (dest === null || !within(dest)) continue;
-  if (!existsSync(dest)) stale.push(name);
+  if (!existsSync(dest) || !sources.includes(name)) stale.push(name);
 }
 const staleSet = new Set(stale);
 
@@ -138,7 +136,7 @@ try {
   if (!targetIsDir) mkdirSync(target, { recursive: true });
   for (const name of stale) {
     unlinkSync(join(target, name));
-    console.log(`removed ${name} (source missing)`);
+    console.log(`removed ${name} (stale)`);
   }
   for (const name of toLink) {
     symlinkSync(join(SOURCES, name), join(target, name), WIN ? 'junction' : 'dir');
