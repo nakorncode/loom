@@ -184,12 +184,13 @@ effort setting suits such a task, and the owner sets it.
 
 ## Next step
 
-End with one recommended command and at most two alternatives, each on its own line in a code block
-and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
-Add the work item id when there is one. Start none of them yourself.
+End with the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
+Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
+`$name` in Codex, `@name` in OpenCode. Add the work item id when there is one.
+A reply with the letter is the user's order to run that item. Start none until the user picks one.
 
 After closing, recommend what remains: `loom-roadmap` when `docs/ROADMAP.md` has items left, otherwise
 `loom-interview` for the next piece of work. After a stop that waits for a decision only the user can
-make, name that decision as the question instead of a command: a command that continues would stop at
+make, name that decision as the question, with no menu: a command that continues would stop at
 the same point. Recommend the continuing command, such as `loom-implement <id>`, only when it can
 proceed without that decision.
