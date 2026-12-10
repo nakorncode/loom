@@ -1,85 +1,97 @@
 {
   "skills": {
     "loom-autopilot": {
-      "computedHash": "f5d62f8f7e9b111dba681c53e49750e62b9e571424e98bfb744c249c8a0ab6c0",
+      "computedHash": "ec69eb32e95f9e6037c4f8dcddd30cabcb7ddd9288d503da151f0b5e06ead26e",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-equip": {
-      "computedHash": "a9ec9b85182e226b1504f915a73463f24c22b210d356227866f857911b7413a2",
+      "computedHash": "60d3642b2968d3ea76763db242fd3c85fc8b9afb88b83cfa58030ff7a6171260",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-guide": {
-      "computedHash": "6ccec6202562032e9f9a1e833e5e13812ffe963e320cef1614334dbca2b5653b",
+      "computedHash": "10db646f340e114abdee262bfd8de7ab726faafac22888583fe077ec3a35cbb8",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-handoff": {
-      "computedHash": "1db393d0c8f4ea653853f40461d4a50541cda62b0bd96437a0769ca61d7d4ca4",
+      "computedHash": "eb5758475d6abf6798e174800f3e483222cd998891521f5a8a0e321da3b07dde",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-implement": {
-      "computedHash": "c88fe45fc7d59492189a286748bfa9218c5fcbb672e136d8b7837058e9c4b85e",
+      "computedHash": "7994f61806cc19237e9e2ed7ce9ae25352e52a48c5c321b97c618674a539a219",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-interview": {
-      "computedHash": "9a6134dc100d63a631224f0ce4443cf599627697f5850206588009cff9c8e4e9",
+      "computedHash": "7ccab1c2ae7f6c70eb307b720decdde589974bcd5ac677766e010f09ea2b6e1d",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-prune-roadmap": {
-      "computedHash": "06e23b5f2b9763e6d9b897e446c095bca9e71195f75b3d91c4d775bedafb828a",
+      "computedHash": "8530cf7a949d16ff723a674435b8c271d8becbcb1f5b6e4d8208e239cc88d5a9",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-release": {
-      "computedHash": "a64ef94e087ba664b1ca07c147a1a339edc52c6ef1d71697ad718c526372cff7",
+      "computedHash": "ca8f71458b2391076285af5c6c4cc50cba15d64f1ca11fb126601b85ec2ac7ea",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-research": {
-      "computedHash": "3d337bcf9cd8369b48e0a5d06dc65a432d613a9b3c8187b608f5069976382e76",
+      "computedHash": "4937c7d52a6e8810c942aa28e5327baed809af84e21e2c2f8a54fa0feee6d882",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-retro": {
-      "computedHash": "baa830a6ea9f154f7c8492009ed202ac2a4dca0f46d104cb37f0d5ac9fafee53",
+      "computedHash": "f323f97c5b569fb72e84be244883673b47bbbdcd368f7be640241bba142cfeb6",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-review": {
-      "computedHash": "06ab57b67b828fa0ee4bd350348b7c9ec8b102360c75faafc29a596ea62b1d09",
+      "computedHash": "f0e939c7dbf26cbe3c2c149eae586422ad3a3aa153b546d1bc0caa2dcb530307",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-review-proposed": {
-      "computedHash": "df56e0c26d11749d44c6fd1ce953e3a1a63842488f6c85b658a72acbc5fecc91",
+      "computedHash": "cee2a3e8dd3eafc60c4346de256baefcf71fc6d565c876485c6f02562412811f",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-roadmap": {
-      "computedHash": "67139d40ee32b4e00939f85f9362c9fd0fe54751f7e9e7a538ba5f9e69a765cd",
+      "computedHash": "b12f6e8cf1b4a8948fc9e4dc72f1fbaf6c5099e6a38665a780423bb1526e8d01",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "loom-setup-stack": {
+      "computedHash": "b507c12cc919342f611d0bc4ad18974876727b365b660b1fd0d84e43e9e70f88",
+      "installMode": "copy",
+      "source": ".",
+      "sourceType": "local"
+    },
+    "loom-setup-vision": {
+      "computedHash": "3d3885944a362e9fc8a2065f827e4fa9605a7581253e7ac1cee5aebeceedc506",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
     },
     "loom-spec": {
-      "computedHash": "ec65ef4e8c6990af13490f9120134388c68fdbb20f69c85e98210eccfbdde69d",
+      "computedHash": "f015421a2664b2246f8cb77f04a9b84889c776f2279f9eee5f1dbb9bbb83b48c",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

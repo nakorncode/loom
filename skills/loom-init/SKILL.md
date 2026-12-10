@@ -85,7 +85,7 @@ Run this from the target repository. It needs Node 22.20 or later and network ac
 repository itself needs neither afterwards.
 
 ```bash
-DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-setup-vision loom-setup-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
 Adjust the `-a` list to the answers: `codex` always (it writes the shared `.agents/skills/` folder),
@@ -97,10 +97,10 @@ first:
 
 ```powershell
 $env:DO_NOT_TRACK = '1'
-npx --yes skills@1.10.0 add nakorncode/loom --skill loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
+npx --yes skills@1.10.0 add nakorncode/loom --skill loom-setup-vision loom-setup-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
-The list names the fourteen skills of the pack other than `loom-init`, which the owner installs for
+The list names the sixteen skills of the pack other than `loom-init`, which the owner installs for
 their own agent and which never goes into the repository. A rerun updates the copies; the CLI overwrites a copy that
 was edited in the repository, so tell the owner which copies differ (`git status`) before running it,
 and keep their edit when they ask.
@@ -135,26 +135,31 @@ file for it. After an update, say in a few lines which files changed, the harnes
 and nothing about starting out. After a first setup, give the welcome, which says:
 
 - what setup did: the harnesses it configured, the skills it installed and the saved finish mode;
-- that a new repository has no plans yet, so the owner starts with one of two steps: `loom-interview`
-  to settle the first piece of work, or `loom-roadmap` to lay out several plans first;
-- that the owner chooses which to start with.
+- the setup path: `loom-setup-vision` to say what the repository is for, `loom-setup-stack` to choose or
+  record its stack, then `loom-roadmap` to lay out the plans;
+- that the owner may skip it and start a piece of work with `loom-interview`.
 
 ## Next step
 
-End with one recommended command and at most two alternatives, each on its own line in a code block
-written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode. For Kiro,
-name the skill as its skill loading expects, as the Kiro advice file describes. Start none of them
-yourself.
+End with the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
+Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
+`$name` in Codex, `@name` in OpenCode. For Kiro, name the skill as its skill loading expects, as the Kiro
+advice file describes. A reply with the letter is the user's order to run that item. Start none until the
+user picks one.
 
 After an update, recommend `loom-guide`, which reads what the repository already holds.
 
-After a first setup, recommended for the first piece of work (shown for Claude Code):
+After a first setup, recommend the setup path (shown for Claude Code):
+
+```
+/loom-setup-vision
+```
+
+Alternatives, to start a piece of work at once or to lay out plans first:
 
 ```
 /loom-interview
 ```
-
-Alternative, when there are many plans to lay out first:
 
 ```
 /loom-roadmap

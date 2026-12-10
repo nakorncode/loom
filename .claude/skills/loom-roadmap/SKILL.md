@@ -84,9 +84,10 @@ Check the Status of each row you touched, show what changed, and ask whether to 
 
 ## Next step
 
-End with one recommended command and at most two alternatives, each on its own line in a code block
-and written for the harness in use: `/name` in Claude Code, `$name` in Codex, `@name` in OpenCode.
-Add the work item id when there is one. Start none of them yourself.
+End with the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
+Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
+`$name` in Codex, `@name` in OpenCode. Add the work item id when there is one.
+A reply with the letter is the user's order to run that item. Start none until the user picks one.
 
 Recommend `loom-roadmap` followed by the id of the next item to start, for example `loom-roadmap R2`.
 When the user named an item, recommend the commands of Start one instead. A row whose note holds a

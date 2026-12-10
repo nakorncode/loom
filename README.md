@@ -43,6 +43,7 @@ repo/
 ├── .agents/skills/
 ├── .claude/skills/
 └── docs/
+    ├── VISION.md
     ├── ROADMAP.md
     ├── RELEASE.md
     ├── work/
@@ -123,6 +124,20 @@ The links point at `skills/` in the clone, so an edit or a `git pull` there appl
 no further step. Claude Code prefers your personal skills over a repository's copies of the same name.
 Run the script again after a skill is added, renamed or removed, and add `--remove` to undo the links.
 
+## Which path to take
+
+| Your situation | Path |
+|---|---|
+| A repository that is starting | `/loom-init`, `/loom-setup-vision`, `/loom-setup-stack`, `/loom-roadmap` |
+| Several plans, and you want to leave | `/loom-roadmap`, `/loom-autopilot R1 R2`, then `/loom-review-proposed` for unsure choices |
+| You want to settle the choices yourself | `/loom-interview`, `/loom-implement <id>` |
+| A small or clear change | `/loom-implement <what you want>` |
+
+`/loom-implement` writes the spec, reviews and closes the work, so `/loom-spec` is an extra step only when
+you want to read a spec before work. The two setup skills run once. `/loom-guide` shows the path you are on,
+the command to run now and where it ends. Every response in a loom repository ends with a lettered menu of
+next actions: reply with the letter, or paste its command.
+
 ## First run
 
 Settle one change, then build it. The interview is optional. An owner who stays can run, in Claude Code:
@@ -147,7 +162,7 @@ An owner who leaves gives the order and waits:
 Codex writes skill names as `$name`, and OpenCode writes them as `@name`. In Kiro, ask for the skill by
 its name.
 
-Each skill ends by recommending the next command to type. Without an interview, the model settles each
+Each skill ends with that menu. Without an interview, the model settles each
 open choice and marks an unsure one `proposed`, or `noted` when it binds nothing else, so the run goes on. Serious matters still stop it. A run
 stops and asks you when:
 
@@ -216,12 +231,14 @@ and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-i
 | Skill | Job |
 |---|---|
 | `loom-init` | Sets up a repository; the only skill listed when installing the pack |
+| `loom-setup-vision` | Says what the repository is for, once, in `docs/VISION.md` |
+| `loom-setup-stack` | Chooses the stack from the vision, or records the one in use, once, as a decision |
 | `loom-roadmap` | Optional notebook of plans; recommends how to start one item |
 | `loom-interview` | Interviews you until the open decisions are settled; optional |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
 | `loom-implement` | Writes the spec when there is none, then works one task at a time, with one commit per task |
 | `loom-review` | Reviews finished work against the standards, a smell baseline and the spec, and fixes what the spec covers; a work item of several tasks, or one that touches auth, data, migrations or payments, gets two readers side by side |
-| `loom-guide` | Says which skill to run now, from the state of the repository; changes nothing |
+| `loom-guide` | Shows the path you are on, the skill to run now and where the path ends; changes nothing |
 | `loom-prune-roadmap` | Removes finished rows, emptied sections and finished notes from `docs/ROADMAP.md`, and keeps every open idea |
 | `loom-autopilot` | Runs an order, roadmap rows or a work item unattended, for an owner who leaves |
 | `loom-review-proposed` | Reviews the decisions an unattended run marked `proposed`, and reverts one on your yes |

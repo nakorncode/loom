@@ -58,6 +58,13 @@ test('references to sibling skills resolve, and the managed block names every re
     assert.ok(block.includes(`\`${name}\``), `${name} is missing from the block`);
 });
 
+test('both install commands of loom-init name every repository skill', () => {
+  const commands = read(join(skills, 'loom-init/SKILL.md')).split('\n').filter((line) => line.includes('--skill '));
+  assert.equal(commands.length, 2);
+  for (const command of commands)
+    assert.deepEqual(command.split('--skill ')[1].split(' -a ')[0].split(' ').sort(), NAMES.filter((n) => n !== 'loom-init'));
+});
+
 test('skills hard-code no Thai text', () => {
   for (const path of files(skills)) {
     const text = read(path);

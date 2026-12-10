@@ -12,6 +12,10 @@ document formats. Nothing is tagged or published.
 
 ### Added
 
+- `loom-setup-vision` records once what a repository is for in `docs/VISION.md`, and `loom-setup-stack`
+  chooses or records its stack as a decision. Run `loom-init` again to install them.
+- Every response in a loom repository ends with a menu of next actions, lettered A to C, with the command
+  to paste. Reply with the letter to run it.
 - `loom-retro` re-checks a whole project against its decisions and specs, and advises on whether a large
   change of stack is worth its risk and cost. It writes one research record per judgment and changes
   nothing else. Run `loom-init` again to install it.
@@ -23,6 +27,9 @@ document formats. Nothing is tagged or published.
 
 ### Changed
 
+- `loom-guide` shows the path you are on, the current step, the command to run now and where the path ends.
+- `loom-init` recommends `loom-setup-vision` after a first setup, and the README shows which path fits
+  which situation.
 - The README says that the repository's copies are the set that counts and only `loom-init` is installed
   globally.
 - The autopilot changes the loom block of the instruction file only with the owner's consent, given in an
