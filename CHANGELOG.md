@@ -15,15 +15,15 @@ document formats. Nothing is tagged or published.
 - `loom-update` updates, repairs and reconfigures a repository that is set up, and offers to update your own
   copies first. Run the install command once more to get it.
 - `loom-setup-vision` records once what a repository is for in `docs/VISION.md`, and `loom-setup-stack`
-  chooses or records its stack as a decision. Run `loom-init` again to install them.
+  chooses or records its stack as a decision. Run `loom-update` to install them.
 - Every response in a loom repository ends with a menu of next actions, lettered A to C, with the command
   to paste. Reply with the letter to run it.
 - `loom-retro` re-checks a whole project against its decisions and specs, and advises on whether a large
   change of stack is worth its risk and cost. It writes one research record per judgment and changes
-  nothing else. Run `loom-init` again to install it.
+  nothing else. Run `loom-update` to install it.
 - `loom-release` works out how a project releases, records it in `docs/RELEASE.md`, recommends the next
   version (Semantic Versioning by default, with alpha, beta and rc for a young project) and performs a
-  release, asking before anything leaves your machine. Run `loom-init` again to install it.
+  release, asking before anything leaves your machine. Run `loom-update` to install it.
 - `scripts/link-skills.mjs` links the skills of a clone into your Claude Code skills folder, and
   `loom-init` can install from a local clone.
 
@@ -34,8 +34,8 @@ document formats. Nothing is tagged or published.
 - `loom-guide` shows the path you are on, the current step, the command to run now and where the path ends.
 - `loom-init` recommends `loom-setup-vision` after a first setup, and the README shows which path fits
   which situation.
-- The README says that the repository's copies are the set that counts and only `loom-init` is installed
-  globally.
+- The README says that the repository's copies are the set that counts and only `loom-init` and
+  `loom-update` are installed globally.
 - The autopilot changes the loom block of the instruction file only with the owner's consent, given in an
   order or by a `Consent:` line in the row's notes. Without consent, it sets the task aside.
 - loom-spec asks the spec to name the registration points of a change, the places outside the code that the
@@ -61,11 +61,11 @@ document formats. Nothing is tagged or published.
 
 ### Fixed
 
-- `loom-init` no longer writes an older loom block and skill list over a newer repository; it changes
-  nothing and says how to update it. Update your `loom-init` once to get this check.
+- Updating a repository no longer writes an older loom block and skill list over a newer one; `loom-update`
+  changes nothing and says how to update your own copies.
 - The `GLOSSARY.md` that `loom-init` writes no longer says a task closes with evidence.
-- Running `loom-init` again keeps the saved answers without asking, commits as `chore: update loom` and
-  closes without the new-repository welcome.
+- An update keeps the saved answers without asking, commits as `chore: update loom` and closes without the
+  new-repository welcome.
 - The Claude Code advice no longer tells you to remove personal skills that link into a clone of loom.
 
 ## [0.1.0-alpha.1] - 2026-12-07
