@@ -48,7 +48,7 @@ The first match wins:
 | a questions file with an `open` row | unattended | `loom-review-proposed` |
 | a new repository with no `docs/VISION.md` | setup | `loom-setup-vision` |
 | a new repository with a vision and no stack record | setup | `loom-setup-stack` |
-| a roadmap row whose Work is `none` | unattended or attended | `loom-roadmap <Rn>` |
+| a roadmap row whose Work is `none` | unattended | `loom-roadmap <Rn>` |
 | a roadmap row whose Status is `done` | none | `loom-prune-roadmap` |
 | a vision and no `docs/ROADMAP.md` | setup | `loom-roadmap` |
 | none of these | attended | `loom-interview` for a change to settle |
@@ -56,7 +56,8 @@ The first match wins:
 ## Answer
 
 Say these four lines, in the user's language after each label. In Path, the steps of the matched path are
-joined with `->` and the current one is in brackets.
+joined with `->` and the current one is in brackets. A state whose path is `none` is on none of the four:
+Path is then the recommended command alone, in brackets, and Ends says what that command leaves behind.
 
 ```text
 Path: loom-interview -> [loom-implement]
