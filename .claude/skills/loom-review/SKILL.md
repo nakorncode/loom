@@ -99,6 +99,7 @@ End with the next-actions menu: A is the recommended command, and B and C are at
 Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
 `$name` in Codex, `@name` in OpenCode. Add the work item id when there is one.
 A reply with the letter is the user's order to run that item. Start none until the user picks one.
+When loom-implement called this run, give no menu: return the report, and the caller goes on.
 
 A is the first command that applies. After a work item review, `loom-implement <id>` closes a passing item. A failing direct run writes no task: `loom-implement <id>` reviews the item again and writes it. After a passing direct run that read uncommitted work, ask the owner about committing those paths, with no menu, until they are committed, unless the finish mode is `do-nothing`. The other commands are alternatives.
 
