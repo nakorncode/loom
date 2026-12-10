@@ -54,7 +54,8 @@ it. For each loom skill folder, an edit is either of these:
 
 - an uncommitted change that `git status` shows;
 - a commit that touched the folder after the newest commit `chore: set up loom` or `chore: update loom` that
-  touched it, as `git log --format="%h %s" -- <folder>` lists them, newest first.
+  touched it, as `git log --format="%h %s" -- <folder>` lists them, newest first. When it lists neither
+  subject, every commit it lists counts.
 
 When there is one, name the folders and commits, show what changed, ask whether to keep or overwrite each,
 and wait. A copy of uncommitted work that is to be kept is saved before installing.
