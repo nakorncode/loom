@@ -68,7 +68,7 @@ the suite keeps and what CI runs on every push to main and on every pull request
 ### R38
 
 Start when several repositories use loom. The script stays in loom, is installed nowhere and changes no
-repository; updating one is still a `loom-init` run when work starts there.
+repository; updating one is still a `loom-update` run when work starts there.
 
 ### R35
 

@@ -29,6 +29,7 @@ document formats. Nothing is tagged or published.
 
 ### Changed
 
+- `loom-update` also warns about committed edits to a repository's skill copies, not only uncommitted ones.
 - `loom-init` is for first setup only; in a repository that already has loom it changes nothing and names
   `loom-update`.
 - `loom-guide` shows the path you are on, the current step, the command to run now and where the path ends.

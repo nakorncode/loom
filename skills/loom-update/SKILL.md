@@ -49,10 +49,20 @@ the owner says otherwise.
 
 ## 3. Install
 
-The skills CLI overwrites a copy that was edited in the repository, so tell the owner which copies differ
-(`git status`) before running it, and keep their edit when they ask. Then follow section 3 of loom-init:
-install, and write its files. Commit them as `chore: update loom`. When nothing changed, commit nothing and
-say that the repository is current. Do not push.
+The skills CLI overwrites a copy that was edited in the repository, so look for local edits before running
+it. For each loom skill folder, an edit is either of these:
+
+- an uncommitted change that `git status` shows;
+- a commit that touched the folder after the newest commit `chore: set up loom` or `chore: update loom` that
+  touched it, as `git log --format="%h %s" -- <folder>` lists them, newest first.
+
+When there is one, name the folders and commits, show what changed, ask whether to keep or overwrite each,
+and wait. A copy of uncommitted work that is to be kept is saved before installing.
+
+Then follow section 3 of loom-init: install, and write its files. Commit them as `chore: update loom`. Put
+each kept edit back on top of the new copy and commit it separately as `chore: keep local edit of <skill>`,
+so that the next update finds it again; when it no longer applies cleanly, ask. When nothing changed, commit
+nothing and say that the repository is current. Do not push.
 
 ## 4. Report
 
