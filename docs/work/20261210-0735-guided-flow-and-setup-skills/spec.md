@@ -1,6 +1,6 @@
 ---
 id: 20261210-0735-guided-flow-and-setup-skills
-status: active
+status: done
 created: 2026-12-10T07:35:00+07:00
 kind: feature
 ---
@@ -38,16 +38,16 @@ writing the vision into the instruction file.
 
 ## Acceptance
 
-- [ ] The loom block, version 11, states the menu rule of the decision and says to read `docs/VISION.md`
+- [x] The loom block, version 11, states the menu rule of the decision and says to read `docs/VISION.md`
   when it exists, and this repository's instruction file carries that block.
-- [ ] Every skill's ending asks for the lettered menu, and no skill still asks for the old unlettered form.
-- [ ] `loom-guide` prints Path, Now, Next and Ends, recommends `loom-setup-vision` or `loom-setup-stack`
+- [x] Every skill's ending asks for the lettered menu, and no skill still asks for the old unlettered form.
+- [x] `loom-guide` prints Path, Now, Next and Ends, recommends `loom-setup-vision` or `loom-setup-stack`
   for a new repository missing that step, and changes nothing.
-- [ ] `loom-setup-vision` and `loom-setup-stack` exist and follow D7 to D12.
-- [ ] After a first setup `loom-init` recommends `loom-setup-vision`, and both its install commands name
+- [x] `loom-setup-vision` and `loom-setup-stack` exist and follow D7 to D12.
+- [x] After a first setup `loom-init` recommends `loom-setup-vision`, and both its install commands name
   every skill except `loom-init`, checked by a test.
-- [ ] The README shows the four paths of D4 and lists both new skills.
-- [ ] `node --test tests/*.test.mjs` passes after the copies are synced.
+- [x] The README shows the four paths of D4 and lists both new skills.
+- [x] `node --test tests/*.test.mjs` passes after the copies are synced.
 - [ ] A person runs the setup path once in an empty repository.
 
 ## Out of scope
