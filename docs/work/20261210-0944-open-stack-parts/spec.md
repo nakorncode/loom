@@ -1,6 +1,6 @@
 ---
 id: 20261210-0944-open-stack-parts
-status: active
+status: done
 created: 2026-12-10T09:44:00+07:00
 kind: fix
 ---
@@ -20,16 +20,17 @@ the dropped parts.
 | D1 | A successor of the stack record holds one line starting with `open:` for each part it drops. | A plain marker can be found by reading, as `undecided:` is in a spec. | assistant |
 | D2 | `loom-setup-stack` chooses only the open parts, offering options even when the repository has code, and replaces the record. | The code still shows the dropped parts, so recording what is in use would bring them back. | assistant |
 | D3 | `loom-guide` recommends `loom-setup-stack` for a record with an open part. | The setup step is not done. | assistant |
+| D4 | A dropped stack record always gets a successor, with every dropped part open. | Without one, `loom-setup-stack` records the code's old stack again. | assistant, from review finding F3 |
 
 Withdrawn: reopening the whole stack, which would discard what still binds.
 
 ## Acceptance
 
-- [ ] `loom-setup-vision` describes D1.
-- [ ] `loom-setup-stack` describes D2.
-- [ ] `loom-guide` describes D3.
-- [ ] The repository's skill copies match their sources.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] `loom-setup-vision` describes D1.
+- [x] `loom-setup-stack` describes D2.
+- [x] `loom-guide` describes D3.
+- [x] The repository's skill copies match their sources.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
