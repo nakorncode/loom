@@ -1,6 +1,6 @@
 ---
 id: 20261210-0938-stack-record-in-use
-status: active
+status: done
 created: 2026-12-10T09:38:00+07:00
 kind: feature
 ---
@@ -25,11 +25,11 @@ Withdrawn: a separate stack document, which the order rules out.
 
 ## Acceptance
 
-- [ ] The block template and the block in `AGENTS.md` carry D1 under number 13.
-- [ ] `loom-setup-stack` describes D2.
-- [ ] `loom-setup-vision` describes D3.
-- [ ] The repository's skill copies match their sources.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] The block template and the block in `AGENTS.md` carry D1 under number 13.
+- [x] `loom-setup-stack` describes D2.
+- [x] `loom-setup-vision` describes D3.
+- [x] The repository's skill copies match their sources.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Out of scope
 
