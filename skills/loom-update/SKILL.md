@@ -62,8 +62,9 @@ and wait. A copy of uncommitted work that is to be kept is saved before installi
 
 Then follow section 3 of loom-init: install, and write its files. Commit them as `chore: update loom`. Put
 each kept edit back on top of the new copy and commit it separately as `chore: keep local edit of <skill>`,
-so that the next update finds it again; when it no longer applies cleanly, ask. When nothing changed, commit
-nothing and say that the repository is current. Do not push.
+so that the next update finds it again; when it no longer applies cleanly, ask. Put it back even when the
+install left nothing to commit. When nothing changed, commit nothing and say that the repository is current.
+Do not push.
 
 ## 4. Report
 
