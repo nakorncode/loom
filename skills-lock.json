@@ -85,7 +85,7 @@
       "sourceType": "local"
     },
     "loom-setup-vision": {
-      "computedHash": "be8488c653ec3f17dbb515fc092f10ab8b1fc45dba2849aa47837013cae4414c",
+      "computedHash": "34d5488a4172d6bb332d4368ac6d603345f46cebdfd2d8767b591fbeaf9ffa5f",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

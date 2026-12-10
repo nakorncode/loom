@@ -36,7 +36,7 @@ which is the job of `loom-setup-stack`.
 Commit the file as `docs: set the project vision`. When other changes are already staged, commit nothing and
 name the path to commit. Do not push.
 
-## 4. Decisions made for the old direction
+## 4. Decisions made for the old vision
 
 Only when a recorded vision changed. Read the decisions in force in `docs/decisions/`, the stack record
 among them, and list those that conflict with the new vision, each with the reason. When none conflicts, go
