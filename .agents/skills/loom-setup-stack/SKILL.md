@@ -1,6 +1,6 @@
 ---
 name: loom-setup-stack
-description: Choose the stack of a repository, once, from its vision, and record the choice as a decision. Use when a new repository has a vision and no stack yet, or the stack a project already uses is not written down.
+description: Choose the stack of a repository, once, from its vision, and record the choice as a decision. Use when a new repository has a vision and no stack yet, or the stack a project already uses is not written down, or its stack record has a part marked open.
 license: MIT
 metadata:
   internal: true

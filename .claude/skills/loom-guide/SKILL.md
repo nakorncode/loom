@@ -48,7 +48,7 @@ The first match wins:
 | a questions file with an `open` row | unattended | `loom-review-proposed` |
 | a new repository with no `docs/VISION.md` | setup | `loom-setup-vision` |
 | a new repository with a vision and no stack record | setup | `loom-setup-stack` |
-| a stack record with an `open:` line | setup | `loom-setup-stack` |
+| a stack record with an `open:` line | none | `loom-setup-stack` |
 | a roadmap row whose Work is `none` | unattended | `loom-roadmap <Rn>` |
 | a roadmap row whose Status is `done` | none | `loom-prune-roadmap` |
 | a vision and no `docs/ROADMAP.md` | setup | `loom-roadmap` |
