@@ -16,8 +16,8 @@ acceptance list and the delivery order.
 - Skill sources are in `skills/`; never edit the copies. After changing a source, run
   `node scripts/sync-skills.mjs`.
 - Adapted material keeps its attribution line: `Adapted from mattpocock/skills (MIT).`
-- Every change a user of the pack can notice adds an entry under Unreleased in `CHANGELOG.md`, and the
-  review checks it. The version numbers mean what that file says.
+- `CHANGELOG.md` is written at release time from the commits since the release baseline, as the release
+  guide says. The version numbers mean what that file says.
 - Check a change with `node --test tests/*.test.mjs`; run one test file while working and the whole
   suite before a merge. CI runs the same command on every push to `main` and on every pull request; the reason is in
   `docs/decisions/20261209-0951-test-command-and-ci.md`.
