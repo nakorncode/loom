@@ -79,7 +79,7 @@
       "sourceType": "local"
     },
     "loom-setup-stack": {
-      "computedHash": "e85107ed395adf308a5a91061285e9d9a4d3b7dfb688842f616a8af0ba86c452",
+      "computedHash": "475a336fdc2cd05be97e07e081252b181183b0a5e8ac1840db076db1475900a9",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

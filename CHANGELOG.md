@@ -33,6 +33,10 @@ document formats. Nothing is tagged or published.
   `loom-update` to get it.
 - `loom-setup-stack` records the target stack you state for a repository with code, says how the code differs
   and names the migration as work still to start.
+- `loom-setup-stack` researches the candidate stacks for a new repository before it recommends one: current
+  releases, recent star growth, maintenance and Node support, not only the most starred or oldest. It compares
+  the options side by side, and still compares a stack you name in advance. Your own familiarity no longer
+  decides the ranking. Run `loom-update` to get it.
 - After a change of vision, `loom-setup-vision` lists the decisions that conflict with it and offers to
   remove them. When part of the stack record still binds, the dropped parts are marked open, and `loom-guide`
   sends you to `loom-setup-stack` to choose them.

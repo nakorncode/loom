@@ -20,7 +20,8 @@ stop. A change of it is judged by `loom-retro`.
 
 The exception is a record with a line starting with `open:`, which names a part that a change of vision
 dropped. Choose only the open parts, by the steps of section 3, even when the repository has code: the code
-still shows what was dropped. A part the owner states is taken as given. Then, as section 4 says, write a
+still shows what was dropped. A part the owner states is still compared with its alternatives, as section 3
+says, and the owner's choice stands. Then, as section 4 says, write a
 successor that holds the parts that still bind and the new choices, with no `open:` line, and delete the old
 record in the same commit. When the code differs from the successor, the successor also says how and names the
 migration, as section 2 does for a target.
@@ -38,15 +39,35 @@ leaves open and the code cannot answer, and do not judge whether the change is w
 
 ## 3. A new repository
 
-1. Check the facts that the choice rests on with `../loom-research/SKILL.md`, such as current versions,
-   platform support and cost. Do not rely on what you remember.
-2. Offer two or three options that can reach the goal. For each, give how it fits the goal and the
-   constraints, what the owner must learn or pay, its main risk, and how well you know it, said as your own
-   estimate.
-3. Rank by fit to the goal and constraints first, then the owner's experience, then your familiarity.
-   Recommend one and say why.
-4. Post them in one plain-text round, ask what the owner already knows if the vision does not say, end the
-   turn and wait. The owner chooses.
+1. Research the candidates with `../loom-research/SKILL.md`, starting from the goal in `docs/VISION.md`. Look
+   for what teams use now, in the current period, not what is most starred or oldest. For each candidate,
+   record with its date:
+   - the current version and when it was released;
+   - the star count and how fast it grew over a short recent window, such as the last 30 to 90 days, from a
+     trend source;
+   - the star count of the most popular option in the same role, to see the gap;
+   - whether the packages it depends on run under Node, and how well its dependencies are maintained;
+   - recent maintenance activity, platform support and cost.
+   Stars alone never decide. A candidate with fewer than 10,000 stars is flagged as a risk. It may be
+   recommended only when its recent trend and maintenance justify it, and the record says why. A candidate
+   with a very wide gap to the most popular option carries an ecosystem risk, and the record says so. Do not
+   rely on what you remember.
+2. Offer two or three options that can reach the goal. When the owner has already named a stack, that stack is
+   one of the options and is compared the same way; the research still runs. For each option, give:
+   - how it fits the goal and the constraints;
+   - what the owner must learn or pay;
+   - its main risk;
+   - the research facts from step 1, with their dates;
+   - what you already know about it, labelled as your own prior knowledge, which may be out of date and is
+     never a reason on its own.
+   Show the options side by side, with the pros and cons of each in parallel rows, so the owner compares them
+   before choosing.
+3. Rank by fit to the goal and constraints first, then the recent trend and maintenance evidence from step 1,
+   then the owner's experience. Your own familiarity comes last and cannot decide a ranking alone. Recommend one
+   and say why. When the owner has named a stack and the research does not support it, say so plainly and
+   state the evidence; the owner still chooses.
+4. Post the comparison in one plain-text round, ask what the owner already knows if the vision does not say,
+   end the turn and wait. The owner chooses. Write the record only after that choice.
 
 ## 4. Record
 
