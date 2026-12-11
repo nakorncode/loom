@@ -59,6 +59,7 @@ not as a script.
 
 ## Risks and unverified facts
 
+- `docs/ROADMAP.md` line 92 names decision 20261207-1540 in its beta note. Task 04 deletes that file and does not own the roadmap, so the note now points at a missing id. The owner should change it to 20261211-0731-changelog-from-commits by hand.
 - Commit subjects in this repository are mostly typed, but older commits may not be; the release reading must tolerate untyped subjects.
 
 ## Provenance
