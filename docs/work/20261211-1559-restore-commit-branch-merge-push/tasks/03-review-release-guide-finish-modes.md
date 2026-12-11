@@ -1,6 +1,6 @@
 ---
 id: 03
-status: open
+status: done
 blocked_by: [01]
 owns: [skills/loom-review/SKILL.md, skills/loom-release/SKILL.md, skills/loom-guide/SKILL.md]
 ---
