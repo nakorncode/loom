@@ -97,9 +97,9 @@ Then write these files, creating only what is missing and leaving everything els
 - `CLAUDE.md`, only for Claude Code: a file holding the one line `@AGENTS.md`; when the file exists and
   lacks that import, add the line at the end.
 - `GLOSSARY.md` from `templates/glossary.md`, only when it does not exist.
-- The folders `docs/work/`, `docs/decisions/`, `docs/research/` and `docs/handoff/`, each kept in Git by
-  an empty `.gitkeep`; leave a folder that already exists as it is. Create no roadmap: that notebook is
-  optional.
+- The folders `docs/work/`, `docs/decisions/` and `docs/research/`, each kept in Git by an empty
+  `.gitkeep`; leave a folder that already exists as it is. `docs/handoff/` is not created here:
+  `loom-handoff` creates it when it writes a record. Create no roadmap: that notebook is optional.
 
 Commit the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom`
 (`loom-update` has its own message). When other changes are already staged, commit nothing and name the paths to commit. Do not push.
