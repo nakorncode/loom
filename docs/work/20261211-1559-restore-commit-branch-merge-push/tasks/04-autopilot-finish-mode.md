@@ -1,6 +1,6 @@
 ---
 id: 04
-status: open
+status: done
 blocked_by: [02]
 owns: [skills/loom-autopilot/SKILL.md]
 ---
