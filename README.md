@@ -279,7 +279,7 @@ Then run the tests:
 node --test tests/*.test.mjs
 ```
 
-Every change a user of the pack can notice gets an entry under Unreleased in
+The changelog is written at release time from the commits since the last release, in
 [CHANGELOG.md](CHANGELOG.md).
 
 The design of loom is recorded in this repository's decisions under `docs/decisions/`.

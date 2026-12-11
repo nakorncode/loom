@@ -89,7 +89,7 @@ Start when all of these hold:
 - no known fault that loses or overwrites files.
 
 A beta means releasing again, so it needs a new decision that replaces
-`20261207-1540-local-alpha-without-releases`.
+`20261211-0731-changelog-from-commits`.
 
 ### R37
 
