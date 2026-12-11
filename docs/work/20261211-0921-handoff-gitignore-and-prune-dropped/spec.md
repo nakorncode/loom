@@ -1,6 +1,6 @@
 ---
 id: 20261211-0921-handoff-gitignore-and-prune-dropped
-status: active
+status: done
 created: 2026-12-11T09:21+07:00
 kind: fix
 ---
@@ -34,13 +34,13 @@ Withdrawn: storing handoff records outside the repository, which the user reject
 ## Acceptance
 
 - [ ] Walking the Prune steps of `skills/loom-prune-roadmap/SKILL.md` by hand on a scratch copy of a roadmap with one `done` row and one `dropped` row keeps the dropped row, its `Work` value and its note under `## Not doing`, and removes only the done row. The scratch copy stays outside the repository. (task 01)
-- [ ] `skills/loom-handoff/SKILL.md` writes to `docs/handoff/`, ensures `.gitignore` lists it, asks nothing about committing, and deletes the record after pickup when the Recheck holds. (task 02)
-- [ ] `git check-ignore -v docs/handoff/example.md` in the loom repository prints `.gitignore` as the matching source. (task 04)
-- [ ] The loom block in `AGENTS.md` and in `skills/loom-init/templates/agents-block.md` carries `v:14` in both, and the two blocks differ only on the `Finish mode:` line. (task 03)
-- [ ] `skills/loom-init/SKILL.md` no longer lists `docs/handoff/` among the folders kept by an empty `.gitkeep`. (task 03)
-- [ ] `docs/decisions/20261211-0921-handoff-records-gitignored.md` exists with `status: in-force` and names the decision it narrows. (task 04)
-- [ ] `node scripts/sync-skills.mjs` exits 0 and the copies in `.agents/skills` and `.claude/skills` match their sources. (task 05)
-- [ ] `node --test tests/*.test.mjs` passes, read from its output file. (task 05)
+- [x] `skills/loom-handoff/SKILL.md` writes to `docs/handoff/`, ensures `.gitignore` lists it, asks nothing about committing, and deletes the record after pickup when the Recheck holds. (task 02)
+- [x] `git check-ignore -v docs/handoff/example.md` in the loom repository prints `.gitignore` as the matching source. (task 04)
+- [x] The loom block in `AGENTS.md` and in `skills/loom-init/templates/agents-block.md` carries `v:14` in both, and the two blocks differ only on the `Finish mode:` line. (task 03)
+- [x] `skills/loom-init/SKILL.md` no longer lists `docs/handoff/` among the folders kept by an empty `.gitkeep`. (task 03)
+- [x] `docs/decisions/20261211-0921-handoff-records-gitignored.md` exists with `status: in-force` and names the decision it narrows. (task 04)
+- [x] `node scripts/sync-skills.mjs` exits 0 and the copies in `.agents/skills` and `.claude/skills` match their sources. (task 05)
+- [x] `node --test tests/*.test.mjs` passes, read from its output file. (task 05)
 
 ## Out of scope
 
