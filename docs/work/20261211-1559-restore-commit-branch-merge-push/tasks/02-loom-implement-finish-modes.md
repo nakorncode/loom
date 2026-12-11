@@ -1,6 +1,6 @@
 ---
 id: 02
-status: open
+status: done
 blocked_by: [01]
 owns: [skills/loom-implement/SKILL.md]
 ---
