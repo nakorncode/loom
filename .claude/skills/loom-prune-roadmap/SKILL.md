@@ -19,7 +19,7 @@ is `done` or `dropped`, say so and stop. Otherwise work in this order:
 
 1. Choose the rows to remove. Remove each row whose Status is `done`. Move each row whose Status is `dropped`
    to the table under `## Not doing`, adding that phase before Notes when it is missing, as
-   `../loom-roadmap/SKILL.md` describes. A moved row keeps its `Work` value `dropped`. A row of any other
+   `../loom-roadmap/SKILL.md` describes. A moved row keeps its `Work` value, whether `dropped` or a work item id. A row of any other
    status stays, whatever its age. Only list the rows to remove now.
 2. Read the note of each `done` row listed for removal, under `## Notes`. An open idea in it, such as a
    measured result to try again or a fact a kept row depends on, moves into the note of the kept row it
