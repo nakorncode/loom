@@ -1,6 +1,6 @@
 ---
 id: 20261211-1559-restore-commit-branch-merge-push
-status: active
+status: done
 created: 2026-12-11T15:59:00+07:00
 kind: feature
 ---
@@ -27,14 +27,14 @@ Withdrawn: none.
 
 ## Acceptance
 
-- [ ] loom-init Q1 in `skills/loom-init/SKILL.md` lists option D `commit-branch-merge-push`, and the line `Finish mode:` choices name four values. Check: `grep -n "commit-branch-merge-push" skills/loom-init/SKILL.md`.
-- [ ] `skills/loom-implement/SKILL.md` names four finish modes and no longer calls the value retired. Check: `grep -n "retired" skills/loom-implement/SKILL.md` prints nothing.
-- [ ] The finish-mode lists in `skills/loom-review/SKILL.md`, `skills/loom-release/SKILL.md`, `skills/loom-guide/SKILL.md` and `skills/loom-autopilot/SKILL.md` name the fourth value. Check: `grep -c "commit-branch-merge-push" <each file>` is at least 1 in each.
-- [ ] `skills/loom-autopilot/SKILL.md` says that the value never pushes unattended. Check: `grep -n "never push" skills/loom-autopilot/SKILL.md`.
-- [ ] `README.md` describes the fourth value in its finish-mode section. Check: `grep -n "commit-branch-merge-push" README.md`.
-- [ ] A decision record `docs/decisions/20261211-1559-restore-commit-branch-merge-push.md` exists with `status: in-force` and `work_item` set to this id.
-- [ ] The copies in `.claude/skills/` and `.agents/skills/` match the sources after `node scripts/sync-skills.mjs`. Check: the sync runs without error and `git status` shows only the copies it wrote.
-- [ ] `node --test tests/*.test.mjs` passes. Check: the run's totals show no failing test.
+- [x] loom-init Q1 in `skills/loom-init/SKILL.md` lists option D `commit-branch-merge-push`, and the line `Finish mode:` choices name four values. Check: `grep -n "commit-branch-merge-push" skills/loom-init/SKILL.md`.
+- [x] `skills/loom-implement/SKILL.md` names four finish modes and no longer calls the value retired. Check: `grep -n "retired" skills/loom-implement/SKILL.md` prints nothing.
+- [x] The finish-mode lists in `skills/loom-review/SKILL.md`, `skills/loom-release/SKILL.md`, `skills/loom-guide/SKILL.md` and `skills/loom-autopilot/SKILL.md` name the fourth value. Check: `grep -c "commit-branch-merge-push" <each file>` is at least 1 in each.
+- [x] `skills/loom-autopilot/SKILL.md` says that the value never pushes unattended. Check: `grep -n "never push" skills/loom-autopilot/SKILL.md`.
+- [x] `README.md` describes the fourth value in its finish-mode section. Check: `grep -n "commit-branch-merge-push" README.md`.
+- [x] A decision record `docs/decisions/20261211-1559-restore-commit-branch-merge-push.md` exists with `status: in-force` and `work_item` set to this id.
+- [x] The copies in `.claude/skills/` and `.agents/skills/` match the sources after `node scripts/sync-skills.mjs`. Check: the sync runs without error and `git status` shows only the copies it wrote.
+- [x] `node --test tests/*.test.mjs` passes. Check: the run's totals show no failing test.
 
 ## Out of scope
 
