@@ -63,8 +63,8 @@ Full mode differs in one thing: it marks no decision `proposed`. Every choice ge
 3. Read the finish mode as `../loom-implement/SKILL.md` section 5 describes. The loom block of the instruction
    file changes only with consent: an order in plain words names it, or the row's notes hold the line
    `Consent: the loom block of the instruction file may change.`, written by the owner. Without consent,
-   section 8 sets the task aside. A single order or a single id runs under any of the three modes. For
-   several ids the mode must be `commit-branch-merge`. Otherwise name the mode and ask the user for a
+   section 8 sets the task aside. A single order or a single id runs under any of the four modes. For
+   several ids the mode must be `commit-branch-merge` or `commit-branch-merge-push`. Otherwise name the mode and ask the user for a
    merging mode for this run, or for one id at a time. An unknown mode stops the run and asks, as
    loom-implement says.
 4. Run `git status`. Record the paths that hold uncommitted changes. These are the user's changes, except

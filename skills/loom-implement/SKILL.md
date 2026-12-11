@@ -51,7 +51,7 @@ a serious matter in any work item: a loss that reverting cannot restore, spendin
 credentials, sending anything outside the machine, or changing files outside the repository; a blocked
 task; a claimed task that may be your own; a change outside a task's `owns`; a path in a task's `owns`
 that already holds uncommitted changes you did not make; a merge that is not safe (section 5); a finish
-mode that is not one of the three (section 5); an overlap with another active work item; and before
+mode that is not one of the four (section 5); an overlap with another active work item; and before
 pushing or opening a pull request. Otherwise keep going until section 5.
 
 ## 2. Next task
@@ -141,7 +141,7 @@ Next step. A caller that runs without the user, such as `loom-autopilot`, replac
 lists with its own rules.
 
 The finish mode is the line `Finish mode:` in the loom block of the instruction file (`AGENTS.md`). A
-missing line means `commit-branch`. The user's words in this run may choose another of the three, for
+missing line means `commit-branch`. The user's words in this run may choose another of the four, for
 this run only. The four modes are `do-nothing`, `commit-branch`, `commit-branch-merge` and
 `commit-branch-merge-push`. Any other value stops the run and asks: name the value, and tell the user to
 choose one of the four. Do not guess a mode.
