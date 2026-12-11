@@ -1,6 +1,6 @@
 ---
 id: 20261211-0731-remove-per-change-changelog
-status: active
+status: done
 created: 2026-12-11T07:31:00+07:00
 kind: chore
 ---
