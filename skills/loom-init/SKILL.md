@@ -39,6 +39,8 @@ Each mode says what happens after a work item's tasks are done and reviewed. Cho
   pushing or opening a pull request.
 - **C:** commit-branch-merge - after a passing review, fast-forwards the default branch, stops on
   anything unsafe and never pushes.
+- **D:** commit-branch-merge-push - does what C does, then asks before any push and pushes the default
+  branch only on a yes.
 
 Recommend: B - it keeps a person on every push and merge. Choose C when one maintainer works alone and
 trusts the review.
@@ -92,7 +94,7 @@ Then write these files, creating only what is missing and leaving everything els
 
 - `AGENTS.md`. Without the file, create it with the title `# <repository name>`. Copy
   `templates/agents-block.md` into it, with the line `Finish mode:` set to the answer to Q1
-  (`do-nothing`, `commit-branch` or `commit-branch-merge`). When the file already holds a loom block,
+  (`do-nothing`, `commit-branch`, `commit-branch-merge` or `commit-branch-merge-push`). When the file already holds a loom block,
   replace only that block and keep its finish mode line unless the owner chose another.
 - `CLAUDE.md`, only for Claude Code: a file holding the one line `@AGENTS.md`; when the file exists and
   lacks that import, add the line at the end.
