@@ -216,6 +216,9 @@ The loom block of `AGENTS.md` has one line, `Finish mode:`, chosen at setup:
 - `commit-branch-merge`: after a passing review, the work branch is fast-forwarded into the default
   branch and deleted, without asking. When the default branch has moved, the work branch is rebased;
   any conflict that is not plain document text stops the run and asks. Nothing is pushed.
+- `commit-branch-merge-push`: the same merge as `commit-branch-merge`, then loom asks before pushing the
+  default branch and pushes only on a yes. An unattended run such as `loom-autopilot` merges and prints
+  the push command, and never pushes.
 
 Saying otherwise in a run changes it for that run.
 

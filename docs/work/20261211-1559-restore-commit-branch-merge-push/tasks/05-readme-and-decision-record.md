@@ -1,6 +1,6 @@
 ---
 id: 05
-status: open
+status: done
 blocked_by: [01, 02, 03, 04]
 owns: [README.md, docs/decisions/20261211-1559-restore-commit-branch-merge-push.md]
 ---
