@@ -142,9 +142,9 @@ lists with its own rules.
 
 The finish mode is the line `Finish mode:` in the loom block of the instruction file (`AGENTS.md`). A
 missing line means `commit-branch`. The user's words in this run may choose another of the three, for
-this run only. The three modes are `do-nothing`, `commit-branch` and `commit-branch-merge`. Any other
-value, including the retired `commit-branch-merge-push`, stops the run and asks: name the value, and
-tell the user to choose one of the three. Do not guess a mode.
+this run only. The four modes are `do-nothing`, `commit-branch`, `commit-branch-merge` and
+`commit-branch-merge-push`. Any other value stops the run and asks: name the value, and tell the user to
+choose one of the four. Do not guess a mode.
 
 - `do-nothing`: leaves the finished code, the review fixes and the report uncommitted on the branch,
   and merges, deletes and pushes nothing. The report names every uncommitted path and says that this
@@ -163,6 +163,10 @@ tell the user to choose one of the three. Do not guess a mode.
   document, and rerun the checks of section 3 after a rebase. Then switch to the default branch, run
   `git merge --ff-only loom/<id>`, delete the work branch with `git branch -d`, and print the push
   command and the commits it would publish.
+- `commit-branch-merge-push`: does what `commit-branch-merge` does, with the same stops and checks. Then
+  it asks the owner in chat whether to push the default branch, and pushes only on a yes given in this
+  run. On no, or with no answer, it prints the push command and stops. A push is never made without that
+  yes.
 
 ## Agents
 

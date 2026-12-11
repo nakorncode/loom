@@ -69,7 +69,8 @@ Ends: merged into the default branch, not pushed
 
 Ends says where the path stops, from the finish mode: `do-nothing` is reviewed and left uncommitted on the
 work branch; `commit-branch` is committed on its branch for a person to merge; `commit-branch-merge` is
-merged into the default branch, not pushed. A setup path ends with a roadmap.
+merged into the default branch, not pushed; `commit-branch-merge-push` is merged the same way, and pushed
+only after the owner says yes. A setup path ends with a roadmap.
 
 Then give the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
 Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,

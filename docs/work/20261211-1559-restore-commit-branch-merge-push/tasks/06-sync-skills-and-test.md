@@ -1,8 +1,8 @@
 ---
 id: 06
-status: open
+status: done
 blocked_by: [01, 02, 03, 04, 05]
-owns: [.claude/skills/, .agents/skills/]
+owns: [.claude/skills/, .agents/skills/, skills-lock.json]
 ---
 
 # Sync the skill copies and run the test suite

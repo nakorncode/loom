@@ -140,6 +140,9 @@ rebase, stop as below. What each mode does:
 - `commit-branch-merge`: merge by fast-forward under the merge rules of `../loom-implement/SKILL.md`
   section 5 before the next row starts. Print the push command for the owner, with the commits it would
   publish.
+- `commit-branch-merge-push`: merges exactly as `commit-branch-merge` does, under the same rules. It never
+  pushes, because no owner is there to say yes during the run. Print the push command and the commits it
+  would publish, as `commit-branch-merge` does, and say that the owner pushes it.
 
 A conflict, or a moved default branch, at a merge is a hard stop (section 8), unless section 9 allows the
 rebase.
@@ -258,7 +261,7 @@ Finish with:
 - every `proposed` decision of each item, so the user can check it, and the `assistant` decisions for
   information;
 - the command left to the owner for the finish mode used: the push command under `commit-branch`, the
-  push command and the commits it would publish under `commit-branch-merge`, or the uncommitted paths
+  push command and the commits it would publish under `commit-branch-merge` and `commit-branch-merge-push`, or the uncommitted paths
   under `do-nothing`. The `Needs you` section of each report names the same command.
 
 Summarise the report in the user's language. Say that a stacked run is reverted in that commit order,

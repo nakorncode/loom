@@ -15,8 +15,8 @@ A version number or a plain request to release is a release run. Anything else i
 question, even one that names a version.
 
 In either run, the finish mode is the line `Finish mode:` in the loom block of `AGENTS.md`,
-`commit-branch` when missing. It is `do-nothing`, `commit-branch` or `commit-branch-merge`; any other
-value stops the run before anything is written: name it and ask.
+`commit-branch` when missing. It is `do-nothing`, `commit-branch`, `commit-branch-merge` or
+`commit-branch-merge-push`; any other value stops the run before anything is written: name it and ask.
 
 ## Plan run
 
