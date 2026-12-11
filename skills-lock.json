@@ -43,7 +43,7 @@
       "sourceType": "local"
     },
     "loom-release": {
-      "computedHash": "ca8f71458b2391076285af5c6c4cc50cba15d64f1ca11fb126601b85ec2ac7ea",
+      "computedHash": "8a4513e7e4417513fa548a303ad0c7dfb17181ac913f2bcede9d3cc62b15952a",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"
@@ -91,7 +91,7 @@
       "sourceType": "local"
     },
     "loom-spec": {
-      "computedHash": "f015421a2664b2246f8cb77f04a9b84889c776f2279f9eee5f1dbb9bbb83b48c",
+      "computedHash": "85ed54d380da46ec58b831f61378304072d55c360afffeb5b959795831124608",
       "installMode": "copy",
       "source": ".",
       "sourceType": "local"

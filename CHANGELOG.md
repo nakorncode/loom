@@ -37,6 +37,8 @@ document formats. Nothing is tagged or published.
   releases, recent star growth, maintenance and Node support, not only the most starred or oldest. It compares
   the options side by side, and still compares a stack you name in advance. Your own familiarity no longer
   decides the ranking. Run `loom-update` to get it.
+- The changelog is no longer written for each change. `loom-release` writes the version's section from the
+  commits since the last release, grouped by their type prefix. The rule in `AGENTS.md` is removed.
 - After a change of vision, `loom-setup-vision` lists the decisions that conflict with it and offers to
   remove them. When part of the stack record still binds, the dropped parts are marked open, and `loom-guide`
   sends you to `loom-setup-stack` to choose them.
