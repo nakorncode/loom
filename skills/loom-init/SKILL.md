@@ -6,15 +6,36 @@ license: MIT
 
 # loom-init
 
-Interview briefly in the user's chat language, install the skills, write a few files, report what
-changed, then welcome the owner in chat. loom installs nothing but Markdown into a repository: no
+Ask where the repository is, interview briefly in the user's chat language, install the skills, write a
+few files, report what changed, then welcome the owner in chat. This skill runs from any folder on the
+owner's machine. The folder the chat or the shell started in is not the repository by default: the owner
+names the folder in the first question. loom installs nothing but Markdown into a repository: no
 script, hook, CI check or config file. Paths below are relative to the folder holding this file unless
 they start with `docs/`, `.agents/`, `.claude/`, `.kiro/` or name `AGENTS.md`, which are in the target
 repository.
 
-## 1. Look
+## 1. Locate
 
-Work from the root of the target repository and read its `AGENTS.md`. When it holds a loom block (between
+Post one question and wait for the answer before anything else, because every later step works in that
+folder:
+
+**Q0 - Which folder is the repository?**
+
+Ask for the full path of the folder, and say that it may be a new folder. Then apply the first case that
+fits:
+
+- **A git repository root:** use it.
+- **A folder that is not a git repository yet, or does not exist:** create the folder when it is missing,
+  and run `git init` in it in the Look step, before anything else there. Say so in the report.
+- **A folder inside another repository:** stop and ask whether to use that outer repository's root or to
+  make this folder a repository of its own. Do not guess.
+
+When the owner does not know the path, ask them to name one. Do not pick a folder for them.
+
+## 2. Look
+
+Work in the target repository, the folder from Locate. When that folder is not a git repository yet, create
+it if missing and run `git init` there first. Then read its `AGENTS.md`. When it holds a loom block (between
 `<!-- loom:start` and `<!-- loom:end -->`), loom is already set up: install nothing, write nothing and commit
 nothing. Say so, recommend `loom-update`, and stop. A person who does not have it installs it with
 `npx skills@1.10.0 add nakorncode/loom -g`; when this skill is linked from a clone of loom, they run
@@ -23,7 +44,7 @@ nothing. Say so, recommend `loom-update`, and stop. A person who does not have i
 Otherwise recommend the harnesses whose folders or instruction files the repository already has, or all
 three when there is no sign.
 
-## 2. Ask
+## 3. Ask
 
 Post both questions in one plain-text message, in the order below, then wait. Each question uses the
 layout of the interview skill: a numbered title, one paragraph, the options on their own lines, and a
@@ -66,10 +87,10 @@ when they use no Claude Code or Kiro.
 Accept loose answers such as `A B`, `all`, `recommended` or a sentence. Ask again only for a question
 left unanswered.
 
-## 3. Install
+## 4. Install
 
-Run this from the target repository. It needs Node 22.20 or later and network access, and the target
-repository itself needs neither afterwards.
+Run this with the target repository as the working directory. It needs Node 22.20 or later and network
+access, and the target repository itself needs neither afterwards.
 
 ```bash
 DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-vision loom-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
@@ -103,16 +124,16 @@ Then write these files, creating only what is missing and leaving everything els
   `.gitkeep`; leave a folder that already exists as it is. `docs/handoff/` is not created here:
   `loom-handoff` creates it when it writes a record. Create no roadmap: that notebook is optional.
 
-Commit the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom`
+Commit, in the target repository, the files you wrote, the installed skill folders and `skills-lock.json`, as `chore: set up loom`
 (`loom-update` has its own message). When other changes are already staged, commit nothing and name the paths to commit. Do not push.
 
-## 4. Report
+## 5. Report
 
 For each harness, read its advice file in `references/` and give its setup advice:
 `harness-claude-code.md`, `harness-agents.md` or `harness-kiro.md`. Show `git status` and the commit. Mention that the repository's `AGENTS.md` should name the command that checks a change (for
 example its test command): loom runs no check of its own, and the review step uses that command.
 
-## 5. Welcome
+## 6. Welcome
 
 After the install succeeds and the commit is reported, give the closing message in chat only. Write no
 file for it. The welcome says:
@@ -130,7 +151,7 @@ Put each command in a code block under its label, written for the harness in use
 advice file describes. A reply with the letter is the user's order to run that item. Start none until the
 user picks one.
 
-In a repository that was already set up, recommend `loom-update`. After a setup, recommend the setup path (shown for Claude Code):
+In a repository that was already set up, recommend `loom-update`. After a setup, recommend the setup path (shown for Claude Code). Tell the owner to run it in a session opened in the target folder, because the skills read the repository from their working directory:
 
 ```
 /loom-vision
