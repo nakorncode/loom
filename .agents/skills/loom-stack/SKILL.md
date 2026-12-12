@@ -1,19 +1,19 @@
 ---
-name: loom-setup-stack
+name: loom-stack
 description: Choose the stack of a repository, once, from its vision, and record the choice as a decision. Use when a new repository has a vision and no stack yet, or the stack a project already uses is not written down, or its stack record has a part marked open.
 license: MIT
 metadata:
   internal: true
 ---
 
-# loom-setup-stack
+# loom-stack
 
 Run once, before real work starts. Chat in the user's language; the record is English. The stack is the
 language, the runtime, the main framework, the data store and where it runs.
 
 ## 1. Look
 
-Read `docs/VISION.md`. Without it, say so, recommend `loom-setup-vision` and stop.
+Read `docs/VISION.md`. Without it, say so, recommend `loom-vision` and stop.
 
 A file in `docs/decisions/` whose name ends in `-stack.md` means the stack is already recorded: sum it up and
 stop. A change of it is judged by `loom-retro`.

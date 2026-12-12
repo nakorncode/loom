@@ -1,12 +1,12 @@
 ---
-name: loom-setup-vision
+name: loom-vision
 description: Settle what a repository is for, once, and record it in docs/VISION.md. Use when a repository has just been set up, has no vision yet, or the user wants to say or change what the project is meant to be.
 license: MIT
 metadata:
   internal: true
 ---
 
-# loom-setup-vision
+# loom-vision
 
 Run once, at the start of a repository's life. Chat in the user's language; `docs/VISION.md` is English.
 
@@ -31,7 +31,7 @@ answers such as `recommended`. Ask again only for what is left unanswered and ca
 ## 3. Write
 
 Write `docs/VISION.md` from the template with the answers. Keep it short: one screen. Record no stack in it,
-which is the job of `loom-setup-stack`.
+which is the job of `loom-stack`.
 
 Commit the file as `docs: set the project vision`. When other changes are already staged, commit nothing and
 name the path to commit. Do not push.
@@ -49,7 +49,7 @@ commit. When nothing in it still binds, delete it without a successor, except th
 gets one, so that the code's old stack is not recorded again. A successor of the stack record keeps
 a name ending in `-stack.md`, and holds
 one line starting with `open:` for each part of the stack it drops, such as `open: main framework`, which
-`loom-setup-stack` then chooses. It keeps the `open:` lines of the old record that are still unchosen. Commit
+`loom-stack` then chooses. It keeps the `open:` lines of the old record that are still unchosen. Commit
 as `docs: drop decisions for the old vision`, under the staged-changes rule of section 3.
 
 ## Next step
@@ -59,4 +59,4 @@ Put each command in a code block under its label, written for the harness in use
 `$name` in Codex, `@name` in OpenCode. A reply with the letter is the user's order to run that item. Start
 none until the user picks one. While the round waits for answers, no menu follows.
 
-Recommend `loom-setup-stack`. The alternative is `loom-roadmap`, to note the plans first.
+Recommend `loom-stack`. The alternative is `loom-roadmap`, to note the plans first.

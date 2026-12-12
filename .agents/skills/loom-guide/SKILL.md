@@ -28,7 +28,7 @@ starts no other skill.
 
 | Path | Steps | Fits |
 |---|---|---|
-| setup | `loom-init`, `loom-setup-vision`, `loom-setup-stack`, `loom-roadmap` | a repository that is starting |
+| setup | `loom-init`, `loom-vision`, `loom-stack`, `loom-roadmap` | a repository that is starting |
 | unattended | `loom-roadmap`, `loom-autopilot`, `loom-review-proposed` | several plans, and an owner who leaves |
 | attended | `loom-interview`, `loom-implement` | an owner who settles the choices |
 | small | `loom-implement` | a small or clear change |
@@ -46,9 +46,9 @@ The first match wins:
 | a roadmap row with a `Set aside:` note | unattended | `loom-autopilot <Rn>` |
 | a work item whose spec is `open` or `active`, or an interview with no spec | attended | `loom-implement <id>` |
 | a questions file with an `open` row | unattended | `loom-review-proposed` |
-| a new repository with no `docs/VISION.md` | setup | `loom-setup-vision` |
-| a new repository with a vision and no stack record | setup | `loom-setup-stack` |
-| a stack record with an `open:` line | none | `loom-setup-stack` |
+| a new repository with no `docs/VISION.md` | setup | `loom-vision` |
+| a new repository with a vision and no stack record | setup | `loom-stack` |
+| a stack record with an `open:` line | none | `loom-stack` |
 | a roadmap row whose Work is `none` | unattended | `loom-roadmap <Rn>` |
 | a roadmap row whose Status is `done` | none | `loom-prune-roadmap` |
 | a vision and no `docs/ROADMAP.md` | setup | `loom-roadmap` |
@@ -80,7 +80,7 @@ none until the user picks one.
 Useful alternatives: `loom-autopilot <order>` for an owner who leaves, `loom-implement <what you want>`
 for a small change, `loom-research` for one question that needs facts, `loom-release` to number and release
 finished work, `loom-handoff` to stop and pass the work on, and `loom-update` to refresh loom in this
-repository. A repository with code may be offered, as an alternative, `loom-setup-vision` when it has no
-vision, or `loom-setup-stack` when it has a vision and no stack record. When
+repository. A repository with code may be offered, as an alternative, `loom-vision` when it has no
+vision, or `loom-stack` when it has a vision and no stack record. When
 `docs/decisions/` holds a record, `loom-retro` may be one of the alternatives, and it is never the
 recommended command.

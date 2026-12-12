@@ -30,8 +30,8 @@ English.
 
 | To | Use the skill |
 |---|---|
-| say what the repository is for, once | `loom-setup-vision` |
-| choose or record the stack, once | `loom-setup-stack` |
+| say what the repository is for, once | `loom-vision` |
+| choose or record the stack, once | `loom-stack` |
 | note and order plans (optional) | `loom-roadmap` |
 | settle open questions (optional) | `loom-interview` |
 | write a spec and its tasks | `loom-spec` |

@@ -72,7 +72,7 @@ Run this from the target repository. It needs Node 22.20 or later and network ac
 repository itself needs neither afterwards.
 
 ```bash
-DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-setup-vision loom-setup-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
+DO_NOT_TRACK=1 npx --yes skills@1.10.0 add nakorncode/loom --skill loom-vision loom-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
 Adjust the `-a` list to the answers: `codex` always (it writes the shared `.agents/skills/` folder),
@@ -84,7 +84,7 @@ first:
 
 ```powershell
 $env:DO_NOT_TRACK = '1'
-npx --yes skills@1.10.0 add nakorncode/loom --skill loom-setup-vision loom-setup-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
+npx --yes skills@1.10.0 add nakorncode/loom --skill loom-vision loom-stack loom-roadmap loom-interview loom-spec loom-implement loom-guide loom-prune-roadmap loom-research loom-handoff loom-equip loom-autopilot loom-review-proposed loom-review loom-release loom-retro -a codex claude-code kiro-cli --copy -y
 ```
 
 The list names the sixteen repository skills. `loom-init` and `loom-update` are installed by each person for
@@ -118,7 +118,7 @@ After the install succeeds and the commit is reported, give the closing message 
 file for it. The welcome says:
 
 - what setup did: the harnesses it configured, the skills it installed and the saved finish mode;
-- the setup path: `loom-setup-vision` to say what the repository is for, `loom-setup-stack` to choose or
+- the setup path: `loom-vision` to say what the repository is for, `loom-stack` to choose or
   record its stack, then `loom-roadmap` to lay out the plans;
 - that the owner may skip it and start a piece of work with `loom-interview`.
 
@@ -133,7 +133,7 @@ user picks one.
 In a repository that was already set up, recommend `loom-update`. After a setup, recommend the setup path (shown for Claude Code):
 
 ```
-/loom-setup-vision
+/loom-vision
 ```
 
 Alternatives, to start a piece of work at once or to lay out plans first:

@@ -128,7 +128,7 @@ earlier version made, and `--remove` undoes all of them.
 
 | Your situation | Path |
 |---|---|
-| A repository that is starting | `/loom-init`, `/loom-setup-vision`, `/loom-setup-stack`, `/loom-roadmap` |
+| A repository that is starting | `/loom-init`, `/loom-vision`, `/loom-stack`, `/loom-roadmap` |
 | Several plans, and you want to leave | `/loom-roadmap`, `/loom-autopilot R1 R2`, then `/loom-review-proposed` for unsure choices |
 | You want to settle the choices yourself | `/loom-interview`, `/loom-implement <id>` |
 | A small or clear change | `/loom-implement <what you want>` |
@@ -235,8 +235,8 @@ and recommends the command to start it, such as `loom-autopilot <Rn>` or `loom-i
 |---|---|
 | `loom-init` | Sets up a repository for the first time; installed on your own machine |
 | `loom-update` | Updates, repairs or reconfigures a repository that is set up; installed on your own machine |
-| `loom-setup-vision` | Says what the repository is for, once, in `docs/VISION.md` |
-| `loom-setup-stack` | Chooses the stack from the vision, or records the one in use or the one you are moving to, once, as a decision |
+| `loom-vision` | Says what the repository is for, once, in `docs/VISION.md` |
+| `loom-stack` | Chooses the stack from the vision, or records the one in use or the one you are moving to, once, as a decision |
 | `loom-roadmap` | Optional notebook of plans; recommends how to start one item |
 | `loom-interview` | Interviews you until the open decisions are settled; optional |
 | `loom-spec` | Turns settled decisions into a spec and its tasks |
