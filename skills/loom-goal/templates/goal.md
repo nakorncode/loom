@@ -1,25 +1,25 @@
-# Vision
+# Goal
 
-## Goal
+## Aim
 
-<What the repository is for, in two or three sentences.>
+<What the project is to achieve, in two or three sentences.>
 
-## Users
+## For whom
 
-<Who uses it, and what they do with it.>
+<Who uses the result, and what they do with it.>
 
-## Kind
+## Done looks like
 
-<Web app, mobile app, desktop app, service, script, library or other.>
+- <what will be true when the aim is reached>
 
 ## In scope
 
-- <what the first version does>
+- <what the first version covers>
 
 ## Out of scope
 
-- <what it deliberately does not do>
+- <what it deliberately leaves alone>
 
 ## Constraints
 
-- <platform, budget, time, skills of the people, data or legal limits, or "none">
+- <time, money, people, devices, data or legal limits, or "none">

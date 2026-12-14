@@ -2,8 +2,6 @@
 name: loom-interview
 description: Interview the user in rounds until every open decision is settled, and record the interview in a work item. Use when the user wants to shape, plan or stress-test a feature or change before a spec.
 license: MIT
-metadata:
-  internal: true
 ---
 
 # loom-interview
@@ -12,33 +10,33 @@ Interview the user relentlessly until you reach a shared understanding. Map it a
 every decision branches into the decisions that hang off it.
 
 The interview is optional. A work item without one has its open choices settled by the model, as
-`../loom-spec/SKILL.md` describes. An owner who wants to settle them runs this skill.
+`../loom-do/SKILL.md` describes. An owner who wants to settle them runs this skill.
 
 Adapted from mattpocock/skills (MIT).
 
 ## Record
 
-The interview lives in `docs/work/<id>/interview.md`, `<id>` being `YYYYMMDD-HHmm-<slug>` from the
-current time. Continue the existing folder when the topic already has one; otherwise create it from
-`templates/interview.md` (beside this file). Update it after every round. When `docs/ROADMAP.md` has a row for this topic, put the work item id
-in its Work column. Write it in English,
-recording each answer faithfully and translating it when the chat is in another language.
+Write the interview into the work file `docs/work/<id>.md`, continuing it when the topic has one and
+otherwise creating it from `../loom-spec/templates/work.md` with `status: open`. After every round, add each
+settled question to its Decisions table, with the chosen option and the owner's words. Update the file after
+every round, translating into English.
+
+When the outcome is a plan rather than one piece of work, move its steps into `docs/PLAN.md` as
+`../loom-plan/SKILL.md` says, record the choices that bind later work in `docs/decisions/`, and delete the
+work file. Commit what you wrote and push when there is a remote.
 
 ## Glossary
 
-`GLOSSARY.md` at the repository root names the terms of the project. Read it, when it exists, before
-the first round, and keep it during the whole interview:
+`docs/GLOSSARY.md` names the words of the project. Read it, when it exists, before the first round, and keep
+it during the whole interview:
 
-- When the user uses a term against its meaning there, say so at once and ask which meaning holds.
-- When a word is vague or stands for two things, propose one term for each and ask it in the round.
-- Test how two terms relate with a concrete case, such as one that sits on the boundary between them.
-- When the user says how something works, check it against the code and name any contradiction.
-- Write a term into the file as soon as it is settled, not at the end: one line per term, in
-  alphabetical order, as `- **term**: what it means.`, naming the words to avoid for it when there are
-  some. Create the file under a `# Glossary` heading with the first term.
+- When the owner uses a word against its meaning there, say so at once and ask which meaning holds.
+- When a word is vague or stands for two things, propose one word for each and ask it in the round.
+- Write a word into the file as soon as it is settled, in alphabetical order, in the shape of
+  `templates/glossary.md` beside this file.
 
-The file holds terms only: no implementation detail, decisions or plans. Add a word only when it has a
-meaning in this project that a newcomer could get wrong.
+The file holds words only: no plans or decisions. Add a word only when it has a meaning in this project that
+a newcomer could get wrong.
 
 ## Rounds
 
@@ -46,7 +44,7 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 settled. Ask the whole frontier in one round, then wait for the answers. A question that depends on
 another question still open belongs to a later round.
 
-Write each round in the user's chat language, as plain chat text.
+Write each round in the primary language, as plain chat text.
 
 ### Facts first
 
@@ -118,14 +116,8 @@ The interview is done when the frontier is empty. Post one summary in the chat l
 - **Out of scope / open items.**
 - **Risk and undo:** what can be reverted and what cannot.
 
-## Next step
+## End
 
-End with the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
-Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
-`$name` in Codex, `@name` in OpenCode. Add the work item id when there is one.
-A reply with the letter is the user's order to run that item. Start none until the user picks one.
-
-After the summary recommend `loom-implement <id>`, which writes the spec and does the work.
-The alternatives are `loom-spec <id>` for the spec only and, when the work belongs in a fresh
-session, `loom-handoff`. A reply that corrects or adds an answer updates the record and the summary,
-then recommends again. While a round of questions waits, no menu follows.
+After a single piece of work, recommend `loom-do <id>`; the alternative is `loom-spec <id>`, to read the
+whole plan first. After a plan, recommend `loom-do <Rn>` for its first row. While a round of questions waits,
+no menu follows.

@@ -1,23 +1,23 @@
-# Roadmap
+# Plan
 
-Optional notes on what may come next. Status follows each row's Work and is written by hand.
+What may come next. A row here is no promise.
 
 Highest id used: R2
 
 ## <Phase name>
 
-| ID | Item | Work | Status |
+| ID | Item | Status | Work |
 |---|---|---|---|
-| R1 | <what changes for the user, in one line> | none | not started |
+| R1 | <what changes, in one line> | todo | - |
 
 ## Not doing
 
-| ID | Item | Work | Status |
+| ID | Item | Status | Work |
 |---|---|---|---|
-| R2 | <a plan decided against> | dropped | dropped |
+| R2 | <a plan decided against> | dropped | - |
 
 ## Notes
 
 ### R2
 
-<Why it will not be done, and what would change that. Other items may have a note too.>
+<Why it will not be done, and what would change that.>
