@@ -1,116 +1,59 @@
 ---
 name: loom-review
-description: Review a branch, a diff or a work item against the repository's standards and the work item's spec, fix the findings that fall within the spec, and record the result. Use when the user asks to review a branch or diff, to check a work item before it is merged, or to run the review step on its own.
+description: Check finished work against what was asked and the project's rules, and fix what is wrong. Use when the owner asks to review or double-check work, and after each task of large work.
 license: MIT
-metadata:
-  internal: true
 ---
 
 # loom-review
 
-Review one branch, diff or work item, either on its own or from loom-implement's review step. Chat in the user's language; every file, commit message and review record is English.
+Check work of any kind: code, documents, plans or settings. Talk in the primary language; files and commit
+messages are English.
 
 Adapted from mattpocock/skills (MIT).
 
-## 1. Input
+## 1. What to check
 
-Take one of these inputs:
+Take what was named: the uncommitted changes, a branch, or a work item id, whose branch is `loom/<id>`. With
+nothing named, take the uncommitted changes, otherwise the current branch against the default branch. Read
+the whole file where a finding needs more context.
 
-- A branch or a diff named by the owner. The base is the merge base of the reviewed head with the default branch, unless the owner names another commit; that commit is the base.
-- A work item id. The head is the branch `loom/<id>`, and every read, check, fix and commit of the run happens on it in this checkout; switch to it first, and switch back to the branch you came from at the end of a direct run. When the branch no longer exists, report in chat only, and ask before writing or committing anything. The base is the merge base with the default branch.
-- Nothing named. Review the current branch against its merge base.
+What was asked is the task or the "Done when" list of `docs/work/<id>.md`, or else the owner's request.
 
-The default branch is the one the remote's head names, otherwise the local `main` or `master`. Ask when neither or both exist.
+## 2. Who checks
 
-When the input is a work item id, read its spec, the rows of its decision table and its task files. When the owner named a change instead of a work item, that change is the spec.
+Use a reader that did not write the work, a sub-agent, when the harness has one; otherwise read it again
+yourself. For work that touches sign-in, personal data, a migration or payments, and for the last review of
+work with several tasks, use two: one for what was asked and one for the rules. A reader changes nothing and
+returns numbered findings.
 
-## 2. Depth and passes
+## 3. Check
 
-Choose the depth first. A review is deep when more than one task of the work item changes code or tests, or when the diff touches auth, data handling, migrations or payments; otherwise it is light. A task that owns only Markdown, other documents or generated copies of skill text does not count. A diff with no work item has no tasks, so only the risk words decide. The review records the depth and its reason (section 5).
+- **Asked:** each thing asked for is there and works. Run it where it can be run: the command, the page, the
+  file opened in its program.
+- **Rules:** `AGENTS.md` and the files it names, the decisions in force, and the words in
+  `docs/GLOSSARY.md`.
+- **Code:** also read it against the list in `references/smells.md`, beside this file.
+- **Documents:** claims match their sources, they agree with `docs/GOAL.md` and with each other, and nothing
+  asked for is missing.
+- **Safety:** no secret, credential or personal data is in what will be committed.
 
-- Light: one pass that covers both headings below. A direct run makes it itself. When loom-implement calls this skill, it has already started a sub-agent for the run: make the same pass there, start no other sub-agent, and return the report.
-- Deep: two readers run side by side, one for Standards with the baseline and one for Spec. A reader is read-only: it returns numbered findings, and the Spec reader also the proof label of each acceptance item; it writes, fixes and commits nothing. One writer then merges their lists. It checks each finding by reading the cited place, drops one it cannot confirm, adds its own, and goes on at section 3. No sub-agent starts another, so the caller starts all of them: loom-implement starts the two readers in one message and then the writer, which is given both lists and makes no second pass over what a reader covered: it confirms the lists by reading the cited places, and itself covers only what no reader covered, such as the changelog entry; a direct run starts the readers itself and is the writer.
+Label each item asked for: `ran` when a run showed it, `read` when you only read it, `person` when a person
+has to check it. Never label an item `ran` that was not run.
 
-Read the diff from the base to the head, and read whole files where a finding needs more context.
+## 4. Fix
 
-In a `do-nothing` run of a work item the finished work is not committed. The same holds for a direct run of a work item whose checkout holds uncommitted work when the run begins, as `git status --porcelain` shows. In both cases read `git diff <base>`, which covers committed and uncommitted changes, and read every untracked file that `git status --porcelain --untracked-files=all` lists.
+Confirm each finding by reading the place it cites, and drop what you cannot confirm. Fix what belongs to the
+work asked for, in at most two rounds, checking each fix. A problem outside it is reported, not changed.
 
-Such a direct run commits nothing. It treats its fixes and its record as a `do-nothing` run does, and the report says why nothing was committed. When it passes and the finish mode is not `do-nothing`, the report names every uncommitted path and tells the owner to commit them first, because loom-implement does not close an item over uncommitted work.
+Inside a task of `loom-do`, leave the fixes for that task's commit. Otherwise, when the work was committed,
+commit each round of fixes and push; uncommitted work of the owner stays uncommitted.
 
-### Standards
+Before the last verdict on a work item, run the project's full check once when `AGENTS.md` names one.
 
-Check the diff against the repository's written rules: the instruction files at the root (such as AGENTS.md and CLAUDE.md) and any file they name, and `GLOSSARY.md` when it exists. Derive every rule from those files, and do not apply rules remembered from other repositories. Record the file that states each rule a finding breaks. A name or text in the diff that uses a term against its meaning in `GLOSSARY.md`, or gives a second word to a term the file already names, is a `minor` finding.
+## 5. Report
 
-Then read the diff against the smell baseline in `references/smells.md`, beside this file. A smell finding is `minor`, unless it also breaks a written rule.
+Say whether it passes, what was fixed, what is still open and what a person has to check. It passes when no
+finding that breaks what was asked, a rule or safety is left. Write no report file.
 
-### Spec
-
-Check the diff against the work item's spec: each acceptance item, checked by running its check or by reading the code, and each decision in force. Tick an acceptance item in the spec only when it holds. When the owner named a change, each claim the owner made about that change is an acceptance item.
-
-Give each acceptance item one proof label:
-
-- `ran`: proven by running it in this review, or shown by a run that a done task of this work item records in its notes.
-- `read`: checked by reading only.
-- `person`: still needs a person to check it.
-
-Run the product wherever it can be run: the command, the server, or the page in a browser where the harness has one. Never label an item `ran` that was not run. A `person` item stays unticked, is not reported as proven, and does not by itself block the verdict.
-
-Say in the review what each `ran` run showed. Never write secrets, credentials, account data or personal data into the review.
-
-### Findings
-
-Give each finding a number (F1, F2 and so on), say what is wrong and where, and name its axis (Standards or Spec). Mark its severity as `blocking` or `minor`. Mark it as within the spec when it breaks an acceptance item, a decision in force, or a rule on a path that a task of the work item owns. Any other finding is beyond the spec.
-
-## 3. Fix rounds
-
-- Fix every finding within the spec, in at most two fix rounds. A round fixes the open in-spec findings and then checks them. Findings still open after the second round stay open.
-- Check each fix with the check that the instruction file names for the paths it touches. A fix that fails it is undone, and its finding stays open. Undo only the edits of that fix; never restore a whole file with Git, which would drop uncommitted work.
-- A fix that passes its checks is one commit on the reviewed branch, with an English message that names the finding. Commit only on that branch: when no checkout is on it, do not switch and do not commit elsewhere, but report the findings and ask where to fix them. A fix that needs a path no task owns is beyond the spec.
-- When the input is an uncommitted diff, no fix is committed; the report says so.
-- When a work item is in the run, take the finish mode that the caller names, otherwise read the line `Finish mode:` in the loom block of the instruction file. A missing line means `commit-branch`. When the mode is `do-nothing`, every fix and the review file stay uncommitted on the branch, and the report names every uncommitted path. When the mode is not one of the four known modes (`do-nothing`, `commit-branch`, `commit-branch-merge`, `commit-branch-merge-push`), stop before any commit and ask.
-- A change beyond the spec is never applied. Write it as a proposal with its finding number and the reason it lies beyond the spec.
-
-## 4. Verdict
-
-- Before the verdict, run the repository's full check once, as its instruction file names it; when it names none, say so in the review. A failure is a blocking in-spec finding.
-- `pass` when no blocking in-spec finding remains after the fix rounds.
-- `changes-required` otherwise.
-
-Minor findings and proposals do not change the verdict.
-
-## 5. Record
-
-With a work item id, write `docs/work/<id>/review.md` with this frontmatter:
-
-- `work_item`: the work item id.
-- `created`: the time of this review, in ISO 8601 with its offset.
-- `base`: the commit the reviewed diff starts from.
-- `verdict`: `pass` or `changes-required`.
-
-The body has `# Review: <work item title>`, then `## Checked` with a Depth line (`light` or `deep` and the reason), a Spec line and a Standards line, then `## Proof` with the table `Acceptance | Proof | How`, one row per acceptance item: Proof holds the label, and How says what was run or read, or what a person must do. Then `## Findings` as a table with the columns `#`, `Finding`, `Severity` and `Resolution`. A resolution is `fixed in commit <hash>`, `fixed, uncommitted`, `fix task NN`, `proposal`, `open` or `accepted debt`. Last comes `## Accepted debt`, listing each item left on purpose and its reason, or `none`.
-
-In a direct run, commit the review file and the spec ticks as one commit, `docs: record review of <id>`. When loom-implement called this run, commit none of them: loom-implement commits them with the status change, the new task or the closing commit. In `do-nothing` nothing is committed. Do not change the spec status here; loom-implement sets it after a pass.
-
-Without a work item id, print the report in chat only: the verdict, what was checked, the proof label of each acceptance item, the findings table and the proposals. Write no file.
-
-## Next step
-
-End with the next-actions menu: A is the recommended command, and B and C are at most two alternatives.
-Put each command in a code block under its label, written for the harness in use: `/name` in Claude Code,
-`$name` in Codex, `@name` in OpenCode. Add the work item id when there is one.
-A reply with the letter is the user's order to run that item. Start none until the user picks one.
-When loom-implement called this run, give no menu: return the report, and the caller goes on.
-
-A is the first command that applies. After a work item review, `loom-implement <id>` closes a passing item. A failing direct run writes no task: `loom-implement <id>` reviews the item again and writes it. After a passing direct run that read uncommitted work, ask the owner about committing those paths, with no menu, until they are committed, unless the finish mode is `do-nothing`. The other commands are alternatives.
-
-```
-/loom-implement <id>
-```
-
-```
-/loom-roadmap
-```
-
-```
-/loom-interview
-```
+Called from `loom-do`, return the report and go on. Otherwise recommend what fixes the open findings, or the
+next piece of work.
