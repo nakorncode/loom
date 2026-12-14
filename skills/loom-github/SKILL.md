@@ -32,19 +32,28 @@ Then run `gh auth setup-git`, so that pushes use the same sign-in.
 
 Run `git config user.name` and `git config user.email`. When either is missing, set it for this repository
 only. For the address, propose the private one of the account, `<id>+<login>@users.noreply.github.com`, with
-the values from `gh api user`, so that no personal address is published.
+the values from `gh api user`; without a sign-in, ask what name and address to use.
+
+Before anything goes to a public repository, check the addresses in `git log --format=%ae` and
+`git config user.email`. When one is a personal address, say that it will be visible to anyone and offer the
+private one before the first push.
 
 ## 4. Repository
 
-Before the first push, look through what will be uploaded and stop when it holds a secret, a credential or
-personal data.
+Run `git init` when the folder is not a repository, and make sure `.gitignore` lists `docs/handoff/`,
+`.env` and `.env.*`. When nothing is committed yet, stage files by name, not all at once. Before the first
+push, look through everything that will be uploaded, the history (`git log -p`) as well as the files, and
+stop when it holds a secret, a credential or personal data: deleting a file does not remove it from history.
+
+Check `git remote -v` first. A project that already has a remote keeps it.
 
 - **New:** `gh repo create <name> --private --source=. --remote=origin --push`. Use `--public` only when the
   owner chose public in this conversation.
-- **Existing:** `git remote add origin <address>`, then `git fetch`. When the repository online is empty,
-  push. When it already has commits, say what it holds and ask how to combine them. Never force-push.
-
-Commit first when nothing is committed yet.
+- **Existing:** run `gh repo view <address> --json visibility,viewerPermission`. Stop when the owner cannot
+  write to it. When it is public, say so and get a yes before pushing. Then
+  `git remote add origin <https address>` and `git fetch`. When the repository online is empty, run
+  `git push -u origin HEAD`. When it already has commits, say what it holds and ask how to combine them.
+  Never force-push.
 
 ## 5. Report
 

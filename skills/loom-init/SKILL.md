@@ -20,7 +20,8 @@ exist yet is created. A folder inside another repository is asked about before a
 - When `docs/LOOM.md` exists, this is a refresh. Compare the number in its first line with the one in
   `templates/loom.md` beside this file. A higher number in the project means the installed skills are older:
   change nothing and say to update them with `npx skills update -g`. Otherwise rewrite the file from the
-  template, keeping its primary language, then go to step 3 for the pointers and the commit.
+  template, keeping its primary language, then go to step 3 for the pointers and the commit. When the file
+  has uncommitted changes, show them and ask before rewriting it.
 - Otherwise read what is there, so the questions can carry a recommendation.
 
 ## 2. Ask
@@ -44,6 +45,8 @@ Q2: say which one it uses.
 ## 3. Set up
 
 1. Run `git init` when the folder is not a repository. When Git is missing, say how to install it and stop.
+   Then note `git status`, so that you know what was there before you wrote anything. Make sure an author is
+   set, as `../loom-github/SKILL.md` section 3 says, also for a project kept only on this computer.
 2. Make sure `.gitignore` lists `docs/handoff/`, `.env` and `.env.*`, keeping the lines it has.
 3. Write `docs/LOOM.md` from `templates/loom.md`, with the primary language filled in.
 4. In `AGENTS.md`, create the file under `# <folder name>` when it is missing, and add this section when it
@@ -62,8 +65,15 @@ Q2: say which one it uses.
 
 Create no other file or folder. Each appears when work needs it.
 
-Commit only the files you wrote, as `chore: set up loom`. When the folder already held uncommitted files,
-leave them out and say so.
+Commit only what you wrote, as `chore: set up loom`. When one of these files already held uncommitted
+edits, or something was already staged, show it and ask before it goes into the commit.
+
+### Files that were already there
+
+When the folder held files that are not committed, they are not on record and not uploaded. Say which they
+are, look through them for secrets, credentials and personal data, and offer to commit them, leaving out
+what should stay private by adding it to `.gitignore`. Commit them only on a yes, as
+`chore: add the existing files`, and say plainly what stays only on this computer.
 
 ## 4. GitHub
 
