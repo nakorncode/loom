@@ -23,7 +23,9 @@ every round, translating into English.
 
 When the outcome is a plan rather than one piece of work, move its steps into `docs/PLAN.md` as
 `../loom-plan/SKILL.md` says, record the choices that bind later work in `docs/decisions/`, and delete the
-work file. Commit what you wrote and push when there is a remote.
+work file.
+
+When the interview ends, either way, commit what you wrote and push when there is a remote.
 
 ## Glossary
 

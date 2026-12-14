@@ -50,9 +50,9 @@ Ask again only about an answer that is unclear.
 
 - **Keep:** remove the entry.
 - **Change:** make the change as `../loom-do/SKILL.md` says, then remove the entry.
-- **Undo:** name the commits that will be reverted, and what else they carry, and ask for a yes in this turn.
-  Then revert them newest first with `git revert`, never by rewriting history. Stop and report a conflict
-  that is not plain document text. Remove the entry.
+- **Undo:** take back that one choice and keep the rest of the work. Say what will change and ask for a yes
+  in this turn. Then make the change as a new commit. Use `git revert` only for a commit that holds nothing
+  but that choice, and never rewrite history. Remove the entry.
 
 An answer that later work must respect becomes a decision, `docs/decisions/<id>.md` from
 `../loom-spec/templates/decision.md`. When the work item file exists, add the answer to its decisions.

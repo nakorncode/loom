@@ -65,6 +65,10 @@ On the default branch, with no work item:
 
 ## 5. Large work
 
+A topic that already has a work file takes this path, whatever its size. When the branch `loom/<id>` exists,
+the work was started: switch to it, merge the default branch into it, and go on at the first task that is not
+ticked, without planning again.
+
 1. **Plan.** Write `docs/work/<id>.md` as `../loom-spec/SKILL.md` steps 2 to 5 say. Set `status: active`
    and put the id in the plan row. Commit and push on the default branch.
 2. **Branch.** Switch to `loom/<id>`, creating it from the default branch when it does not exist.
@@ -76,20 +80,27 @@ On the default branch, with no work item:
    - Tick the task, commit it with the work file, and push.
 4. **Review the whole.** When every task is ticked, follow `../loom-review/SKILL.md` on the work item. Fix
    what it finds. A problem that needs more than a fix becomes a new task.
-5. **Close.** Write `## Result`, tick the items of "Done when" that hold, set `status: done` and the plan row
-   to `done`, and commit.
-6. **Merge.** Fast-forward the default branch to `loom/<id>`, rebasing first when it has moved, and rerun
-   the checks after a rebase. Push, then delete the branch, locally and on the remote.
+5. **Close**, only when the last review passes; otherwise follow section 6. Write `## Result`, tick the
+   items of "Done when" that hold, set `status: done` and the plan row to `done`, and commit.
+6. **Merge.** When the default branch has moved, merge it into `loom/<id>` and rerun the checks; never
+   rebase what was pushed. Then fast-forward the default branch to `loom/<id>`, push, and delete the branch,
+   locally and on the remote.
 
 A file the owner changed and did not commit is left alone. When a task needs that very file, ask.
 
 ## 6. Blocked
 
-After two failed attempts at a task, write what failed under it, set `status: blocked`, and commit and push
-on the branch. On the default branch, set the plan row to `blocked` with a note that names the branch, and
-commit and push that. Say what is needed to go on.
+After two failed attempts at a task, or a last review that does not pass:
 
-To continue blocked work, switch to its branch, bring in the default branch, and take the task again.
+1. On `loom/<id>`, write what failed under the task, set `status: blocked`, and commit it together with the
+   partial changes of this work, the message saying they are not reviewed. Push.
+2. On the default branch, set the work file to `status: blocked`, set the plan row to `blocked` with a note
+   that names the branch, and copy into `docs/PROPOSED.md` the entries the branch added, keeping their ids
+   and the highest id. Commit and push that.
+3. Say what is needed to go on.
+
+To continue, set `status: active` on the branch after merging the default branch into it, and take the task
+again.
 
 ## Sub-agents
 
