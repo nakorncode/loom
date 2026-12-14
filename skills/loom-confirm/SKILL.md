@@ -54,6 +54,9 @@ Ask again only about an answer that is unclear.
   in this turn. Then make the change as a new commit. Use `git revert` only for a commit that holds nothing
   but that choice, and never rewrite history. Remove the entry.
 
+When the entry belongs to work that is `blocked`, its result exists only on the branch `loom/<id>`: make a
+change or an undo there, commit and push, then switch back and remove the entry on the default branch.
+
 An answer that later work must respect becomes a decision, `docs/decisions/<id>.md` from
 `../loom-spec/templates/decision.md`. When the work item file exists, add the answer to its decisions.
 

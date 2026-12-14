@@ -11,9 +11,10 @@ work_item: 20261211-0731-remove-per-change-changelog
 ## Decision
 
 The version starts again at `0.1.0-alpha.1`. loom makes no tag, GitHub release or npm publish, and the
-package is `private`. The install command and `loom-init` install from the default branch of the
-repository. The owner tries changes from a local clone, linked into their own skills folder. No path
-upgrades a repository set up by an earlier release.
+package is `private`. The install command installs from the default branch of the repository. The owner tries
+changes from a local clone, linked into their own skills folder. No code upgrades a project set up by an
+earlier layout: `loom-init` only replaces the old instruction block and offers to move the old documents as
+ordinary work.
 
 `CHANGELOG.md` is written at release time from the commits since the release baseline. The baseline is
 the commit that last set the version in `package.json`, since no tag is made. No change needs its own entry

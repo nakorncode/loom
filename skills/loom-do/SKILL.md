@@ -92,11 +92,12 @@ A file the owner changed and did not commit is left alone. When a task needs tha
 
 After two failed attempts at a task, or a last review that does not pass:
 
-1. On `loom/<id>`, write what failed under the task, set `status: blocked`, and commit it together with the
+1. On `loom/<id>`, write what failed under the task, set `status: blocked`, and take out of
+   `docs/PROPOSED.md` the entries this branch added, keeping them for step 2. Commit it together with the
    partial changes of this work, the message saying they are not reviewed. Push.
 2. On the default branch, set the work file to `status: blocked`, set the plan row to `blocked` with a note
-   that names the branch, and copy into `docs/PROPOSED.md` the entries the branch added, keeping their ids
-   and the highest id. Commit and push that.
+   that names the branch, and add those entries to `docs/PROPOSED.md`, keeping their ids and the highest id.
+   An entry then lives in one place only. Commit and push that.
 3. Say what is needed to go on.
 
 To continue, set `status: active` on the branch after merging the default branch into it, and take the task
