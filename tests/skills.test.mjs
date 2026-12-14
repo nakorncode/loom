@@ -9,89 +9,53 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const skills = join(root, 'skills');
 const NAMES = readdirSync(skills).sort();
-// A person installs these for their own agent; every other skill is installed into the repository.
-const PERSONAL = ['loom-init', 'loom-update'];
-const REPOSITORY = NAMES.filter((n) => !PERSONAL.includes(n));
-// The guide recommends from a Choose table rather than a Next step section, and changes nothing.
-const ENDINGS = { 'loom-guide': '\n## Choose\n' };
+// Skills that only the owner may start.
+const OWNER_STARTED = ['loom-autopilot', 'loom-confirm', 'loom-init', 'loom-spec'];
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
 
 for (const name of NAMES) {
-  test(`${name}: frontmatter and visibility`, () => {
-    const text = read(join(skills, name, 'SKILL.md'));
-    const front = text.match(/^---\n([\s\S]*?)\n---/)[1];
+  test(`${name}: frontmatter and who may start it`, () => {
+    const front = read(join(skills, name, 'SKILL.md')).match(/^---\n([\s\S]*?)\n---/)[1];
     assert.match(front, new RegExp(`^name: ${name}$`, 'm'));
     const description = front.match(/^description: (.*)$/m)[1];
     assert.ok(description.length <= 1024);
     assert.match(description, /Use when/);
     assert.doesNotMatch(description, /: /, 'an unquoted colon breaks YAML');
-    assert.equal(/^ {2}internal: true$/m.test(front), !PERSONAL.includes(name));
+    assert.doesNotMatch(front, /internal: true/, 'a hidden skill is not installed globally');
+    const owner = OWNER_STARTED.includes(name);
+    assert.equal(/^disable-model-invocation: true$/m.test(front), owner);
+    assert.equal(existsSync(join(skills, name, 'agents/openai.yaml')), owner);
   });
 
-  test(`${name}: its own files resolve, and every template is used`, () => {
+  test(`${name}: the files it names resolve, and every template is used`, () => {
     const dir = join(skills, name);
     const text = read(join(dir, 'SKILL.md'));
-    for (const [path] of text.matchAll(/(?<![\w./-])(templates|scripts|assets)\/[\w.-]+\.\w+/g))
+    for (const [path] of text.matchAll(/(?<![\w./-])(templates|references)\/[\w.-]+\.\w+/g))
       assert.ok(existsSync(join(dir, path)), `${name} names ${path}`);
-    if (name !== 'loom-init' && existsSync(join(dir, 'templates')))
+    for (const [, path] of text.matchAll(/`(\.\.\/[\w./-]+)`/g))
+      assert.ok(existsSync(join(dir, path)), `${name} names ${path}`);
+    if (existsSync(join(dir, 'templates')))
       for (const file of readdirSync(join(dir, 'templates'))) assert.ok(text.includes(`templates/${file}`), file);
   });
 }
 
-test('every skill has the section that ends it', () => {
-  for (const name of NAMES) {
-    const text = read(join(skills, name, 'SKILL.md'));
-    const heading = ENDINGS[name] ?? '\n## Next step\n';
-    assert.ok(text.includes(heading), `${name} has no ${heading.trim()} section`);
-  }
+test('the LOOM.md template is versioned and names every skill', () => {
+  const template = read(join(skills, 'loom-init/templates/loom.md'));
+  assert.match(template, /^<!-- loom v:\d+ -->\n/);
+  for (const name of NAMES) assert.ok(template.includes(`\`${name}\``), `${name} is missing`);
 });
 
-test('references to sibling skills resolve, and the managed block names every repository skill', () => {
-  for (const name of NAMES) {
-    for (const [, path] of read(join(skills, name, 'SKILL.md')).matchAll(/`(\.\.\/[\w./-]+)`/g))
-      assert.ok(existsSync(join(skills, name, path)), `${name} names ${path}`);
+test('no skill names a skill that does not exist', () => {
+  for (const path of files(skills)) {
+    for (const [, name] of read(path).matchAll(/`(loom-[a-z-]+)[` ]/g))
+      assert.ok(NAMES.includes(name), `${path} names ${name}`);
   }
-  const siblings = [...read(join(skills, 'loom-implement/SKILL.md'))
-    .matchAll(/`(\.\.\/[\w./-]+)`/g)].map(([, path]) => path);
-  assert.ok(siblings.includes('../loom-spec/SKILL.md'), 'loom-implement writes its spec with loom-spec');
-  const block = read(join(skills, 'loom-init/templates/agents-block.md'));
-  for (const name of REPOSITORY)
-    assert.ok(block.includes(`\`${name}\``), `${name} is missing from the block`);
-});
-
-test('both install commands of loom-init name every repository skill', () => {
-  const commands = read(join(skills, 'loom-init/SKILL.md')).split('\n').filter((line) => line.includes('--skill '));
-  assert.equal(commands.length, 2);
-  for (const command of commands)
-    assert.deepEqual(command.split('--skill ')[1].split(' -a ')[0].split(' ').sort(), REPOSITORY);
 });
 
 test('skills hard-code no Thai text', () => {
-  for (const path of files(skills)) {
-    const text = read(path);
-    assert.doesNotMatch(text, /[\u0E00-\u0E7F]/, path);
-  }
-});
-
-// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
-// so this file gets a cache of its own.
-const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
-process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
-
-function npx(args, cwd) {
-  const windows = process.platform === 'win32';
-  const env = { ...process.env, npm_config_cache: npmCache };
-  return windows
-    ? execSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { cwd, encoding: 'utf8', env })
-    : execFileSync('npx', args, { cwd, encoding: 'utf8', env });
-}
-
-test('listing the pack shows the two personal skills only', () => {
-  const out = npx(['--yes', 'skills@1.10.0', 'add', join(root, 'skills'), '--list']);
-  for (const name of PERSONAL) assert.ok(out.includes(name), name);
-  for (const name of REPOSITORY) assert.ok(!out.includes(name), name);
+  for (const path of files(skills)) assert.doesNotMatch(read(path), /[\u0E00-\u0E7F]/, path);
 });
 
 test('no shipped file is empty or holds NUL bytes', () => {
@@ -102,15 +66,25 @@ test('no shipped file is empty or holds NUL bytes', () => {
   }
 });
 
-test('the roadmap template has the Highest id line and the Not doing heading', () => {
-  const template = read(join(skills, 'loom-roadmap/templates/roadmap.md'));
+test('the plan template has the Highest id line and the Not doing heading', () => {
+  const template = read(join(skills, 'loom-plan/templates/plan.md'));
   assert.match(template, /^Highest id used: R\d+$/m);
   assert.match(template, /^## Not doing$/m);
 });
 
-test('this repository carries the managed block of the template', () => {
-  // The finish mode line is the owner's choice, so it is left out of the comparison.
-  const withoutMode = (text) => text.replace(/^- Finish mode: .*\n/m, '');
-  const [block] = read(join(skills, 'loom-init/templates/agents-block.md')).split('<!-- loom:end -->');
-  assert.ok(withoutMode(read(join(root, 'AGENTS.md'))).includes(withoutMode(block)), 'AGENTS.md is behind the block template');
+// Test files run in parallel processes, and concurrent npx installs race in one shared cache,
+// so this file gets a cache of its own.
+const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));
+process.on('exit', () => rmSync(npmCache, { recursive: true, force: true }));
+
+function npx(args) {
+  const env = { ...process.env, npm_config_cache: npmCache, DO_NOT_TRACK: '1' };
+  return process.platform === 'win32'
+    ? execSync(['npx', ...args.map((a) => `"${a}"`)].join(' '), { encoding: 'utf8', env })
+    : execFileSync('npx', args, { encoding: 'utf8', env });
+}
+
+test('the skills CLI lists every skill of the pack', () => {
+  const out = npx(['--yes', 'skills@1.10.0', 'add', skills, '--list']);
+  for (const name of NAMES) assert.ok(out.includes(name), name);
 });
