@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// For work on loom itself: link the two skills a person installs into a Claude Code skills folder.
-// A repository skill is never linked, because a personal skill would shadow every repository's copy.
+// For work on loom itself: link every skill in skills/ into a Claude Code skills folder.
 //   node scripts/link-skills.mjs [--dir <folder>]           link them (default: ~/.claude/skills)
 //   node scripts/link-skills.mjs [--dir <folder>] --remove  remove the links that point into skills/
 import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, statSync, symlinkSync, unlinkSync } from 'node:fs';
@@ -73,7 +72,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 
 const target = resolve(dirArg ?? join(homedir(), '.claude', 'skills'));
-const sources = ['loom-init', 'loom-update'].filter((name) => existsSync(join(SOURCES, name, 'SKILL.md')));
+const sources = readdirSync(SOURCES).filter((name) => existsSync(join(SOURCES, name, 'SKILL.md'))).sort();
 
 let targetIsDir = false;
 try {
@@ -100,7 +99,7 @@ if (remove) {
 }
 
 // Plan everything before changing anything: a conflict must leave the folder as it was.
-// A link into skills/ whose source is gone, or that is not one of the two, is stale and goes.
+// A link into skills/ whose source is gone is stale and goes.
 const stale = [];
 for (const name of entries) {
   const path = join(target, name);
