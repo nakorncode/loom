@@ -14,7 +14,7 @@ Adapted from mattpocock/skills (MIT).
 
 ## 1. Understand
 
-Take what was named: a request in plain words, a row `R<n>` of `docs/PLAN.md`, or a work item id. With
+Take what was named: a request in plain words, a row `P<n>` of `docs/PLAN.md`, or a work item id. With
 nothing named, continue the one `active` or `open` work item in `docs/work/`; ask when several qualify.
 
 Read what bears on it: `docs/GOAL.md`, the decisions in `docs/decisions/`, the notes in `docs/tools/` and the
@@ -43,7 +43,7 @@ Weigh each choice the owner has not made:
   round format of `../loom-interview/SKILL.md`. When many choices hang on each other, recommend
   `loom-interview` instead.
 - Any other choice that you are less than 75 percent sure of, or that later work must respect: decide it,
-  and add it to `docs/PROPOSED.md` in the shape of `templates/proposed.md` beside this file, with an id one
+  and add it to `docs/CHOICES.md` in the shape of `templates/choices.md` beside this file, with an id one
   higher than `Highest id used`.
 
 A caller with no owner present, such as `loom-autopilot`, never asks: every choice is decided, and the unsure
@@ -93,10 +93,10 @@ A file the owner changed and did not commit is left alone. When a task needs tha
 After two failed attempts at a task, or a last review that does not pass:
 
 1. On `loom/<id>`, write what failed under the task, set `status: blocked`, and take out of
-   `docs/PROPOSED.md` the entries this branch added, keeping them for step 2. Commit it together with the
+   `docs/CHOICES.md` the entries this branch added, keeping them for step 2. Commit it together with the
    partial changes of this work, the message saying they are not reviewed. Push.
 2. On the default branch, set the work file to `status: blocked`, set the plan row to `blocked` with a note
-   that names the branch, and add those entries to `docs/PROPOSED.md`, keeping their ids and the highest id.
+   that names the branch, and add those entries to `docs/CHOICES.md`, keeping their ids and the highest id.
    An entry then lives in one place only. Commit and push that.
 3. Say what is needed to go on.
 
@@ -113,5 +113,5 @@ changed before you accept it.
 ## Report
 
 Say in plain words what can be done now, how to try it, what was run and what it showed, and anything left
-for the owner. Say when something was only read and not run. Count the new entries of `docs/PROPOSED.md` and
+for the owner. Say when something was only read and not run. Count the new entries of `docs/CHOICES.md` and
 recommend `loom-confirm` when there are any. Otherwise recommend the next plan row, or `loom-next`.

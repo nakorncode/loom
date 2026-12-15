@@ -1,13 +1,13 @@
 ---
 name: loom-confirm
-description: Show the choices that were made for the owner and apply their answers - keep, change or undo. Use when the owner asks to check or confirm proposed choices.
+description: Show the choices that were made for the owner and apply their answers - keep, change or undo. Use when the owner asks to check or confirm the choices waiting for them.
 license: MIT
 disable-model-invocation: true
 ---
 
 # loom-confirm
 
-The open entries of `docs/PROPOSED.md` are choices the model made while working. The owner answers them here.
+The open entries of `docs/CHOICES.md` are choices the model made while working. The owner answers them here.
 Talk in the primary language; files are English. Without the file or without an entry, say that nothing is
 waiting and recommend `loom-next`.
 
@@ -22,7 +22,7 @@ interactive question form. Write for someone who has not read any file. Start wi
 entries that belong to the same work. Then, for each entry:
 
 ```text
-❓ **P1** - **<the choice, phrased so that "yes" keeps it>**
+❓ **C1** - **<the choice, phrased so that "yes" keeps it>**
 
 <Two to four sentences: what was being done, what was chosen, why it was unsure, and what it affects today.>
 
@@ -41,7 +41,7 @@ entries that belong to the same work. Then, for each entry:
 ```
 
 Offer every real other way, each with its pros and cons, and no filler. Close by saying that loose answers
-are fine, such as `keep all`, `P2 B` or a sentence, and that an entry left out stays open. No next-actions
+are fine, such as `keep all`, `C2 B` or a sentence, and that an entry left out stays open. No next-actions
 menu follows a waiting round.
 
 ## 3. Apply

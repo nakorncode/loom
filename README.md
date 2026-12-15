@@ -41,7 +41,7 @@ After that:
 ```text
 /loom-goal
 /loom-plan
-/loom-autopilot R1 R2
+/loom-autopilot P1 P2
 /loom-confirm
 ```
 
@@ -81,7 +81,7 @@ project/
     ├── LOOM.md        how the agent works here
     ├── GOAL.md
     ├── PLAN.md
-    ├── PROPOSED.md    choices waiting for you
+    ├── CHOICES.md    choices waiting for you
     ├── GLOSSARY.md
     ├── work/          one file for each large piece of work
     ├── decisions/
@@ -99,7 +99,7 @@ A file appears only when the work needs it.
   the branch is merged.
 - The agent commits and uploads **without asking**. It does not force-push, does not commit secrets and does
   not make a repository public unless you choose it. Undo anything with a revert.
-- A choice the agent had to make for you, and was not sure of, is written in `docs/PROPOSED.md` until you
+- A choice the agent had to make for you, and was not sure of, is written in `docs/CHOICES.md` until you
   answer it with `/loom-confirm`.
 
 These are instructions to a model, not a lock: nothing forces the agent to follow them.

@@ -25,7 +25,7 @@ Use a reader that did not write the work, a sub-agent, when the harness has one:
 the project configured that fits review, otherwise a general one with its role stated. Without sub-agents,
 read it again yourself. For work that touches sign-in, personal data, a migration or payments, and for the last review of
 work with several tasks, use two: one for what was asked and one for the rules. A reader changes nothing and
-returns numbered findings.
+returns findings numbered `F1`, `F2` and so on.
 
 ## 3. Check
 

@@ -14,10 +14,11 @@ in the primary language; the plan is English.
 Create `docs/PLAN.md` from `templates/plan.md` beside this file when the owner wants one.
 
 - Each `## <phase>` heading has a table `ID | Item | Status | Work`. Row order is plan order.
-- An id is `R<n>`, one higher than `Highest id used`, which is then updated. Ids are never reused.
+- An id is `P<n>`, one higher than `Highest id used`, which is then updated. Ids are never reused. A plan
+  that came from the earlier layout may say `R<n>` in other documents; the number is the same.
 - Status is `todo`, `doing`, `done`, `blocked`, `later` or `dropped`.
 - Work is the work item id when the row has a file in `docs/work/`, otherwise `-`.
-- `## Notes` at the end holds an optional `### R<n>` per row.
+- `## Notes` at the end holds an optional `### P<n>` per row.
 
 ## Change
 
@@ -38,5 +39,5 @@ correcting it.
 ## End
 
 After a change, commit as `docs: update the plan` and push when there is a remote. Recommend the first row
-that can start, as `loom-do <Rn>`. The alternatives are `loom-interview <Rn>`, when the row has open choices,
-and `loom-autopilot <Rn> <Rn>`, when several rows are clear and the owner will be away.
+that can start, as `loom-do <Pn>`. The alternatives are `loom-interview <Pn>`, when the row has open choices,
+and `loom-autopilot <Pn> <Pn>`, when several rows are clear and the owner will be away.

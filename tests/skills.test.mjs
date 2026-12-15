@@ -68,7 +68,7 @@ test('no shipped file is empty or holds NUL bytes', () => {
 
 test('the plan template has the Highest id line and the Not doing heading', () => {
   const template = read(join(skills, 'loom-plan/templates/plan.md'));
-  assert.match(template, /^Highest id used: R\d+$/m);
+  assert.match(template, /^Highest id used: P\d+$/m);
   assert.match(template, /^## Not doing$/m);
 });
 

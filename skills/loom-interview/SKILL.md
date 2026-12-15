@@ -121,5 +121,5 @@ The interview is done when the frontier is empty. Post one summary in the chat l
 ## End
 
 After a single piece of work, recommend `loom-do <id>`; the alternative is `loom-spec <id>`, to read the
-whole plan first. After a plan, recommend `loom-do <Rn>` for its first row. While a round of questions waits,
+whole plan first. After a plan, recommend `loom-do <Pn>` for its first row. While a round of questions waits,
 no menu follows.

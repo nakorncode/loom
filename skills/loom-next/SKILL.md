@@ -11,7 +11,7 @@ Read, then recommend. Write nothing and start no other skill. Talk in the primar
 ## Read
 
 `docs/LOOM.md`, `docs/GOAL.md`, `docs/PLAN.md`, the `status` of each file in `docs/work/`, the open entries of
-`docs/PROPOSED.md`, `git status`, the `loom/*` branches and whether there is a remote.
+`docs/CHOICES.md`, `git status`, the `loom/*` branches and whether there is a remote.
 
 ## Choose
 
@@ -22,9 +22,9 @@ The first match wins:
 | no `docs/LOOM.md` | `loom-init` |
 | a work file that is `blocked` | say what blocks it, then `loom-do <id>` |
 | a work file that is `active` or `open` | `loom-do <id>` |
-| open entries in `docs/PROPOSED.md` | `loom-confirm` |
+| open entries in `docs/CHOICES.md` | `loom-confirm` |
 | no `docs/GOAL.md` | `loom-goal` |
-| rows that are `todo` | `loom-do <Rn>`, or `loom-autopilot` for several clear rows |
+| rows that are `todo` | `loom-do <Pn>`, or `loom-autopilot` for several clear rows |
 | no `docs/PLAN.md` | `loom-plan` |
 | none of these | `loom-interview` for something new |
 

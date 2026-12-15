@@ -27,7 +27,7 @@ Be on the default branch with no uncommitted change that a row would touch; othe
 1. Sum the row up in a few lines: what it asks, what you take as done, and what it rests on. Skip a row that
    is `done`.
 2. Run it through `../loom-do/SKILL.md`, sized as that skill says, with these differences:
-   - Ask nothing. Decide every choice, and list the unsure and binding ones in `docs/PROPOSED.md`. A
+   - Ask nothing. Decide every choice, and list the unsure and binding ones in `docs/CHOICES.md`. A
      row in the work file's Decisions table or a recorded decision is settled and not decided again.
    - A blocked row does not stop the run: follow section 6 of that skill, then go on with the rows that do
      not depend on it. When unsure whether a row depends on it, it does.
@@ -42,5 +42,5 @@ new try.
 ## 4. Report
 
 For each row: done, blocked or not run, with the reason, and how to try what was built. Then the number of
-open entries in `docs/PROPOSED.md`. Recommend `loom-confirm` when there are any; the alternative is
+open entries in `docs/CHOICES.md`. Recommend `loom-confirm` when there are any; the alternative is
 `loom-plan`.

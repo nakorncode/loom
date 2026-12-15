@@ -1,11 +1,11 @@
-# Proposed
+# Choices
 
 Choices made for you that wait for a check. Run `loom-confirm` to answer them. An answered choice leaves
 this file.
 
-Highest id used: P1
+Highest id used: C1
 
-## P1 - <the choice, as one sentence>
+## C1 - <the choice, as one sentence>
 
 - Work: <work item id, or the message of the commit that made the choice>
 - Date: <YYYY-MM-DD>

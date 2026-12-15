@@ -10,7 +10,7 @@ work_item: 20261214-2104-general-user-loom
 
 ## Decision
 
-- `docs/LOOM.md`, `docs/GOAL.md`, `docs/PLAN.md`, `docs/PROPOSED.md`, `docs/GLOSSARY.md`, and the folders
+- `docs/LOOM.md`, `docs/GOAL.md`, `docs/PLAN.md`, `docs/CHOICES.md`, `docs/GLOSSARY.md`, and the folders
   `work/`, `decisions/`, `research/`, `tools/` and the ignored `handoff/`. A file is created only when work
   needs it, and other documents are left alone.
 - Small work writes no work item: a task list in the session, a clear commit, and the plan row when there is
@@ -19,9 +19,12 @@ work_item: 20261214-2104-general-user-loom
 - A result labels each done item `ran`, `read` or `person`, and never reports an item as proven that was not
   run.
 - A choice made for the owner that binds later work, or that the model was less than 75 percent sure of, is
-  listed in `docs/PROPOSED.md` until `loom-confirm` has the owner's answer, then removed. There is no `noted`
+  listed in `docs/CHOICES.md` until `loom-confirm` has the owner's answer, then removed. There is no `noted`
   level.
 - The plan is optional. Its table is `ID | Item | Status | Work`; ids are never reused.
+- Codes: `P<n>` a plan row and `C<n>` a choice, each numbered for the whole project; `D<n>` a decision and
+  `T<n>` a task, numbered inside one work file; `Q<n>` a question and `F<n>` a finding, in chat only. The
+  first letter of each is the first letter of what it counts, and no two share a letter.
 
 ## Why
 
