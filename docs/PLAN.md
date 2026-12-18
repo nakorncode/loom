@@ -5,21 +5,23 @@ same.
 
 Highest id used: P51
 
+Status: ⬜ todo · ⏳ doing · ✅ done · 🔴 blocked · 💤 later · 🗑️ dropped
+
 ## Alpha to release
 
-| ID | Item | Status | Work |
+| ID | Status | Item | Work |
 |---|---|---|---|
-| P35 | Try loom on real work and fix what gets in the way | todo | - |
-| P50 | Move the owner's own projects to the one-owner layout | todo | - |
-| P51 | Try the new setup from an empty folder, up to a pushed private repository | todo | - |
-| P36 | Cut a first beta | later | - |
-| P37 | Release the first stable version | later | - |
+| P35 | ⬜ todo | Try loom on real work and fix what gets in the way | - |
+| P50 | ⬜ todo | Move the owner's own projects to the one-owner layout | - |
+| P51 | ⬜ todo | Try the new setup from an empty folder, up to a pushed private repository | - |
+| P36 | 💤 later | Cut a first beta | - |
+| P37 | 💤 later | Release the first stable version | - |
 
 ## Not doing
 
-| ID | Item | Status | Work |
+| ID | Status | Item | Work |
 |---|---|---|---|
-| P38 | Report which repositories are behind with a read-only script in loom | dropped | - |
+| P38 | 🗑️ dropped | Report which repositories are behind with a read-only script in loom | - |
 
 ## Notes
 

@@ -4,17 +4,19 @@ What may come next. A row here is no promise.
 
 Highest id used: P2
 
+Status: ⬜ todo · ⏳ doing · ✅ done · 🔴 blocked · 💤 later · 🗑️ dropped
+
 ## <Phase name>
 
-| ID | Item | Status | Work |
+| ID | Status | Item | Work |
 |---|---|---|---|
-| P1 | <what changes, in one line> | todo | - |
+| P1 | ⬜ todo | <what changes, in one line> | - |
 
 ## Not doing
 
-| ID | Item | Status | Work |
+| ID | Status | Item | Work |
 |---|---|---|---|
-| P2 | <a plan decided against> | dropped | - |
+| P2 | 🗑️ dropped | <a plan decided against> | - |
 
 ## Notes
 

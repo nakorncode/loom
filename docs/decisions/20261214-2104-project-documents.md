@@ -21,7 +21,8 @@ work_item: 20261214-2104-general-user-loom
 - A choice made for the owner that binds later work, or that the model was less than 75 percent sure of, is
   listed in `docs/CHOICES.md` until `loom-confirm` has the owner's answer, then removed. There is no `noted`
   level.
-- The plan is optional. Its table is `ID | Item | Status | Work`; ids are never reused.
+- The plan is optional. Its table is `ID | Status | Item | Work`; ids are never reused. A status is an emoji
+  and a word, which the owner chose so that the file can be scanned by eye.
 - Codes: `P<n>` a plan row and `C<n>` a choice, each numbered for the whole project; `D<n>` a decision and
   `T<n>` a task, numbered inside one work file; `Q<n>` a question and `F<n>` a finding, in chat only. The
   first letter of each is the first letter of what it counts, and no two share a letter.

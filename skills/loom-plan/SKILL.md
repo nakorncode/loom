@@ -13,12 +13,20 @@ in the primary language; the plan is English.
 
 Create `docs/PLAN.md` from `templates/plan.md` beside this file when the owner wants one.
 
-- Each `## <phase>` heading has a table `ID | Item | Status | Work`. Row order is plan order.
+- Each `## <phase>` heading has a table `ID | Status | Item | Work`. Row order is plan order.
 - An id is `P<n>`, one higher than `Highest id used`, which is then updated. Ids are never reused. A plan
   that came from the earlier layout may say `R<n>` in other documents; the number is the same.
-- Status is `todo`, `doing`, `done`, `blocked`, `later` or `dropped`.
+- Status is `⬜ todo`, `⏳ doing`, `✅ done`, `🔴 blocked`, `💤 later` or `🗑️ dropped`: the emoji and the word
+  together, as the line under `Highest id used` lists them. Work files and replies name the word alone.
 - Work is the work item id when the row has a file in `docs/work/`, otherwise `-`.
 - `## Notes` at the end holds an optional `### P<n>` per row.
+
+## Older tables
+
+A table `ID | Item | Status | Work`, or a status without its emoji, is an earlier shape. Rewrite it when the
+plan is next changed or tidied here, or when the owner asks: every table at once, with the same rows in the
+same order, the same item and work text and the status line added. Do it on the default branch while no work
+item is `active`, in a commit of its own, and read the diff to see that only the shape changed.
 
 ## Change
 
