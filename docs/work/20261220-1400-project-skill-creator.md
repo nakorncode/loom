@@ -1,5 +1,5 @@
 ---
-status: active
+status: done
 created: 2026-12-20T14:00:00+07:00
 ---
 
@@ -31,10 +31,10 @@ sub-agents and the `claude` CLI.
 
 ## Done when
 
-- [ ] Following the skill in a throwaway project gives a real skill in `.agents/skills/`, a pointer in
+- [x] Following the skill in a throwaway project gives a real skill in `.agents/skills/`, a pointer in
       `.claude/skills/`, and a trial by an agent without the context.
-- [ ] The report of `loom-do` says when to offer the skill.
-- [ ] `docs/LOOM.md` v:17 names `loom-skill-creator`, and `node --test tests/*.test.mjs` passes.
+- [x] The report of `loom-do` says when to offer the skill.
+- [x] `docs/LOOM.md` v:17 names `loom-skill-creator`, and `node --test tests/*.test.mjs` passes.
 - [ ] The owner creates one skill in a project of their own and uses it (a person).
 
 ## Tasks
@@ -52,4 +52,16 @@ sub-agents and the `claude` CLI.
 
 ## Result
 
-Not written: the work is not done.
+`loom-skill-creator` creates, improves and removes a skill that belongs to one project, and `loom-do` offers
+it when work repeats.
+
+- ran: in a throwaway project, one agent made an `add-recipe` skill by following the skill, and a second added
+  a recipe with it from a request in Thai
+- ran: `node --test tests/*.test.mjs`, 46 passing
+- read: the offer in the report of `loom-do`; no model has made it yet
+- person: making and using one skill in a real project
+
+The trial's maker had no sub-agents, so the step that tries a new skill was done by hand from outside. The
+trial also translated the recipe to English, as the project's rule for files asks.
+
+Commits: `0f0e4ba`, `28d7eec`, `589f277`, `5132a89`.
