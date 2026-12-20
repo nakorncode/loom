@@ -6,7 +6,7 @@ license: MIT
 
 # loom-do
 
-The one workflow for getting work done. Talk in the primary language that `docs/LOOM.md` names; files are
+The one workflow for getting work done. Talk in the primary language that `docs/LOOM.md` names; working files are
 English. The git rules of `docs/LOOM.md` hold throughout; without that file, follow
 `../loom-init/templates/loom.md`, and commit and push only when the owner asks.
 

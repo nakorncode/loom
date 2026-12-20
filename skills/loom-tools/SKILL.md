@@ -7,7 +7,7 @@ license: MIT
 # loom-tools
 
 Tools are whatever the project is done with: applications, command line tools and services, and for software
-the language, framework and data store. Talk in the primary language; files are English.
+the language, framework and data store. Talk in the primary language; working files are English.
 
 ## 1. Look
 

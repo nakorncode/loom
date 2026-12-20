@@ -7,7 +7,7 @@ license: MIT
 # loom-skill-creator
 
 A project skill keeps one way of working for one project. It is committed with the project and never written
-to a home folder. Talk in the primary language; files are English. Make or change one only when the owner
+to a home folder. Talk in the primary language; working files are English. Make or change one only when the owner
 asked for it or agreed to an offer.
 
 ## 1. Does it belong in a skill

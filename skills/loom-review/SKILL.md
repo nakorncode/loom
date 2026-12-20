@@ -6,8 +6,8 @@ license: MIT
 
 # loom-review
 
-Check work of any kind: code, documents, plans or settings. Talk in the primary language; files and commit
-messages are English.
+Check work of any kind: code, documents, plans or settings. Talk in the primary language; working files and
+commit messages are English.
 
 Adapted from mattpocock/skills (MIT).
 

@@ -8,7 +8,7 @@ disable-model-invocation: true
 # loom-confirm
 
 The open entries of `docs/CHOICES.md` are choices the model made while working. The owner answers them here.
-Talk in the primary language; files are English. Without the file or without an entry, say that nothing is
+Talk in the primary language; working files are English. Without the file or without an entry, say that nothing is
 waiting and recommend `loom-next`.
 
 ## 1. Look

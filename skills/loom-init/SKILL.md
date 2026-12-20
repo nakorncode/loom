@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Get a folder ready: ask two questions, write three small files, connect GitHub, then point to the goal. The
 owner may not be a developer, so say what each step is for in plain words and keep terms to a minimum. Talk
-in the owner's language; files are English.
+in the owner's language; working files are English.
 
 ## 1. Look
 
@@ -29,7 +29,7 @@ exist yet is created. A folder inside another repository is asked about before a
 Post both questions in one plain message, each with a recommendation, then wait.
 
 **Q1 - Which language should I talk to you in?** Recommend the language the owner is writing in. Say that
-files are always written in English.
+working files are always written in English, and that the owner's own content keeps its language.
 
 **Q2 - Where should the project be kept on GitHub?** GitHub keeps a copy online with the history of every
 change.

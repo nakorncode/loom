@@ -8,7 +8,7 @@ disable-model-invocation: true
 # loom-spec
 
 Write `docs/work/<id>.md` and stop before the work. `loom-do` writes the same file itself when work is large,
-so this is for an owner who wants to read it first. Talk in the primary language; files are English.
+so this is for an owner who wants to read it first. Talk in the primary language; working files are English.
 
 Adapted from mattpocock/skills (MIT).
 

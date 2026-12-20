@@ -7,7 +7,7 @@ license: MIT
 # loom-github
 
 Get the project onto GitHub for an owner who may never have used it. Explain each step in plain words in the
-primary language; files are English. Skip any step that is already done.
+primary language; working files are English. Skip any step that is already done.
 
 ## 1. Tool
 

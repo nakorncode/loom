@@ -8,7 +8,7 @@ disable-model-invocation: true
 # loom-autopilot
 
 Takes rows of `docs/PLAN.md` and runs each through `../loom-do/SKILL.md`, which holds the workflow. This file
-says only what differs with nobody watching. Talk in the primary language; files are English.
+says only what differs with nobody watching. Talk in the primary language; working files are English.
 
 ## 1. Which rows
 
