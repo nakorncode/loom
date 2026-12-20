@@ -4,7 +4,7 @@
 
 loom is a set of skills for AI coding agents that keeps a project's goal, plans, knowledge and history as
 documents. It is made for one person who may not be a developer: say what you want, let the agent do the
-work, and follow it on GitHub. It is instructions only: no script, hook or check is added to your project.
+work, and follow it on GitHub. It is instructions only: loom adds no script, hook or check of its own to your project.
 
 **Status: experimental alpha.** The author is testing it, anything may change without notice, and nothing is
 released. It has been tried in Claude Code. Support for the other agents follows their documentation and has
@@ -91,7 +91,8 @@ project/
     └── handoff/       temporary, never uploaded
 ```
 
-A skill you make for one project lives in `.agents/skills/`, with a short pointer in `.claude/skills/`.
+A skill you make for one project lives in `.agents/skills/`, with a short pointer in `.claude/skills/` (and
+in `.kiro/skills/` when the project uses Kiro).
 
 A file appears only when the work needs it.
 

@@ -6,7 +6,7 @@ created: 2026-12-14T21:04:00+07:00
 work_item: 20261214-2104-general-user-loom
 ---
 
-# loom serves one owner, who installs every skill globally
+# loom serves one owner, who installs every loom skill globally
 
 ## Decision
 
@@ -14,8 +14,8 @@ loom is for one person who may not be a developer. Every skill carries the `loom
 globally with the `skills` CLI, which also covers each harness's folder. No project holds a copy of a loom
 skill or a lock file of one, and loom ships no installer. A project may hold skills of its own, as
 `20261220-1416-project-skills` says. A project holds `docs/LOOM.md`, and its `AGENTS.md` and
-`CLAUDE.md` only point at it. loom puts no script, hook, check or config file into a project, apart from
-lines in `.gitignore`; the rules are instructions that the model follows.
+`CLAUDE.md` only point at it. loom puts no script, hook, check or config file of its own into a project, apart
+from lines in `.gitignore`; a project skill the owner asked for may carry a script; the rules are instructions that the model follows.
 
 The number in the marker that opens `docs/LOOM.md` is never lowered: `loom-init` leaves a file with a higher
 number than its template as it is. Every change to the template raises the number.

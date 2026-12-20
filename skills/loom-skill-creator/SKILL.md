@@ -74,23 +74,25 @@ description against the owner's own words for that.
 
 ## 7. Save
 
-Commit the whole skill folder and every pointer together, and push. When git ignores one of them, say so and
-ask before changing `.gitignore`.
+Run `git status --ignored` on the skill folder and its pointers. When git ignores a file there, say so and
+ask before changing `.gitignore`. Read what is staged: no secret, no personal data and nothing a run left
+behind. Commit the whole skill folder and every pointer together, and push, as the git rules of
+`docs/LOOM.md` say; without that file, only when the owner asks.
 
 ## Improve
 
-Change the file in `.agents/skills/`. When the name or the description changes, change every pointer in the
-same commit. Try it again when the steps changed.
+Change the file in `.agents/skills/`. When any frontmatter line changes, change every pointer in the same
+commit. Try it again when the steps changed.
 
 A skill the owner wrote elsewhere in the project, such as in `.claude/skills/`, can move to
-`.agents/skills/`: ask first, move the whole folder, never over a folder that is already there, and leave a
-pointer behind.
+`.agents/skills/`: ask first, move the whole folder, never over a folder that is already there, then write
+the pointers as section 4 says.
 
 ## Remove
 
 Remove only what is in this project's folders, never a skill in a home folder. Name the skill's folder and
-its pointers. When `git status` shows something in them that is not committed or is ignored, ask before
-deleting, since a revert cannot bring it back. Delete them in one commit.
+its pointers, and run `git status --ignored` on them. When it shows a file that is not committed or is
+ignored, ask before deleting, since a revert cannot bring it back. Delete them in one commit.
 
 ## Skills from others
 
