@@ -119,3 +119,7 @@ changed before you accept it.
 Say in plain words what can be done now, how to try it, what was run and what it showed, and anything left
 for the owner. Say when something was only read and not run. Count the new entries of `docs/CHOICES.md` and
 recommend `loom-confirm` when there are any. Otherwise recommend the next plan row, or `loom-next`.
+
+When the work repeated steps that this project has done before, as this session or the Result of earlier work
+files show, say so and put a `loom-skill-creator` action among the next actions. Offer it once; make no skill
+without a yes.

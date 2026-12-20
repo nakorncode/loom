@@ -44,7 +44,7 @@ sub-agents and the `claude` CLI.
       `docs/LOOM.md`, `README.md`, a new decision record on project skills, and
       `docs/decisions/20261214-2104-global-skills-for-one-owner.md`. Check:
       `node --test tests/*.test.mjs`.
-- [ ] T2 The offer. Files: `skills/loom-do/SKILL.md`, the Report section. Check:
+- [x] T2 The offer. Files: `skills/loom-do/SKILL.md`, the Report section. Check:
       `node --test tests/*.test.mjs`.
 - [ ] T3 The trial. An agent without the context follows the skill in a throwaway git project in a temporary
       folder, and a second one uses the skill it made. Files: `skills/loom-skill-creator/`, only where the
