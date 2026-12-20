@@ -37,8 +37,8 @@ and take none of them: in Claude Code a personal skill wins over a project skill
 The skill is `.agents/skills/<name>/SKILL.md`, from `templates/skill.md` beside this file.
 
 - The description is all an agent sees before it opens the skill. One line of at most 1024 characters: what
-  the skill does, then "Use when" and the words the owner would say. Quote it when it holds a colon followed
-  by a space.
+  the skill does, then "Use when" and the situations in which the owner would want it. Write it in English; an
+  agent matches it to a request in any language. Quote it when it holds a colon followed by a space.
 - The body is the steps in order, each with what shows that it is done, commands taken from runs that worked,
   and what goes wrong. Name the project's documents rather than copying them. Leave out what a capable agent
   does anyway.
