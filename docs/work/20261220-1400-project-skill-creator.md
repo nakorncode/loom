@@ -25,6 +25,9 @@ sub-agents and the `claude` CLI.
 | D3 | A new skill is tried once on a real task by an agent without the context, and the owner sees the result; without sub-agents the owner tries it | Evidence at a low usage cost (owner: "Q3=B") |
 | D4 | The owner asks, or loom suggests at the end of work that repeats the same steps; nothing is created without a yes | Helps an owner who does not know about skills, and keeps them in control (owner: "Q4=A") |
 | D5 | A project skill may carry a small script when steps must be exact; the owner is told what it does, and it runs once before it is saved | Repeated work needs exactness (owner: "Q5=B") |
+| D6 | The skill is named `loom-skill-creator` | The clearest name (owner: "Q6=C") |
+| D7 | It creates, improves and removes project skills, and brings in no skill that someone else published | The pointer and the real skill change together, and outside instructions stay out (owner: "Q7=A") |
+| D8 | When a request fits `AGENTS.md` or `docs/tools/` better than a skill, it says so with the reason, and still makes the skill if the owner insists | An owner may not know the difference (owner: "Q8=A") |
 
 ## Done when
 
