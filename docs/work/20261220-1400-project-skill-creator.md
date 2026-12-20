@@ -39,7 +39,7 @@ sub-agents and the `claude` CLI.
 
 ## Tasks
 
-- [ ] T1 The skill and its place in loom. Files: `skills/loom-skill-creator/` (`SKILL.md`,
+- [x] T1 The skill and its place in loom. Files: `skills/loom-skill-creator/` (`SKILL.md`,
       `templates/skill.md`, `templates/pointer.md`), `skills/loom-init/templates/loom.md` (a row, v:17),
       `docs/LOOM.md`, `README.md`, a new decision record on project skills, and
       `docs/decisions/20261214-2104-global-skills-for-one-owner.md`. Check:

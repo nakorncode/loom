@@ -58,6 +58,7 @@ Codex writes skill names as `$name`, and OpenCode writes them as `@name`.
 | `loom-github` | Installs the GitHub tool, guides the sign-in, creates or links a repository | you or the agent |
 | `loom-goal` | Says what the project is for | you or the agent |
 | `loom-tools` | Chooses the tools and keeps notes on how to use them | you or the agent |
+| `loom-skill-creator` | Turns a repeated way of working into a skill of your project | you or the agent |
 | `loom-plan` | Keeps the plan | you or the agent |
 | `loom-interview` | Asks you until a large or unclear piece of work is settled | you or the agent |
 | `loom-do` | Does a piece of work from start to finish | you or the agent |
@@ -89,6 +90,8 @@ project/
     ├── tools/
     └── handoff/       temporary, never uploaded
 ```
+
+A skill you make for one project lives in `.agents/skills/`, with a short pointer in `.claude/skills/`.
 
 A file appears only when the work needs it.
 

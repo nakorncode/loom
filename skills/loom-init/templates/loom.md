@@ -1,4 +1,4 @@
-<!-- loom v:16 -->
+<!-- loom v:17 -->
 # How this project works with loom
 
 This project keeps its goal, plans, knowledge and history as documents. Follow this file in every session,
@@ -17,6 +17,7 @@ When a request matches a row, use that skill. Any other request to change someth
 |---|---|
 | say what the project is for | `loom-goal` |
 | choose tools, or keep notes on how to use one | `loom-tools` |
+| keep a repeated way of working as a skill of this project | `loom-skill-creator` |
 | note, order or clean up plans | `loom-plan` |
 | be asked before a large or unclear piece of work | `loom-interview` |
 | get something done | `loom-do` |
