@@ -39,19 +39,23 @@ Make the task list first, with the checks, the commit and the push on it.
 Weigh each choice the owner has not made:
 
 - At least 75 percent sure, and it binds nothing later: decide it and go on.
-- It is hard to undo or changes what the owner gets, and you are less than 75 percent sure: ask now, in the
+- It is hard to undo or changes what the owner gets, and you are less than 75 percent sure: ask, in the
   round format of `../loom-interview/SKILL.md`. When many choices hang on each other, recommend
   `loom-interview` instead.
 - Any other choice that you are less than 75 percent sure of, or that later work must respect: decide it,
   and add it to `docs/CHOICES.md` in the shape of `templates/choices.md` beside this file, with an id one
   higher than `Highest id used`.
 
-A caller with no owner present, such as `loom-autopilot`, never asks: every choice is decided, and the unsure
-ones are listed.
+Ask at most once, in one round that holds every such question, before the work starts: before the first edit
+of small work and before the first task of large work. After that, do not stop for a choice. Decide it and
+list it, even one that is hard to undo.
 
-Always stop and ask, whoever calls, before a loss that a revert cannot restore, spending money, using a
-secret, sending anything outside the machine other than the push to this project's remote, or changing files
-outside the project.
+With no owner present, such as under `loom-autopilot`, or when the owner says not to ask, ask nothing: every
+choice is decided, and the unsure ones are listed.
+
+The exception to both: always stop and ask, at any point and whoever calls, before a loss that a revert cannot
+restore, spending money, using a secret, sending anything outside the machine other than the push to this
+project's remote, or changing files outside the project.
 
 ## 4. Small work
 
