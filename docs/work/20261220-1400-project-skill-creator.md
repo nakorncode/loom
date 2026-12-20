@@ -1,5 +1,5 @@
 ---
-status: open
+status: active
 created: 2026-12-20T14:00:00+07:00
 ---
 
@@ -31,12 +31,25 @@ sub-agents and the `claude` CLI.
 
 ## Done when
 
-Not settled yet.
+- [ ] Following the skill in a throwaway project gives a real skill in `.agents/skills/`, a pointer in
+      `.claude/skills/`, and a trial by an agent without the context.
+- [ ] The report of `loom-do` says when to offer the skill.
+- [ ] `docs/LOOM.md` v:17 names `loom-skill-creator`, and `node --test tests/*.test.mjs` passes.
+- [ ] The owner creates one skill in a project of their own and uses it (a person).
 
 ## Tasks
 
-Not planned yet.
+- [ ] T1 The skill and its place in loom. Files: `skills/loom-skill-creator/` (`SKILL.md`,
+      `templates/skill.md`, `templates/pointer.md`), `skills/loom-init/templates/loom.md` (a row, v:17),
+      `docs/LOOM.md`, `README.md`, a new decision record on project skills, and
+      `docs/decisions/20261214-2104-global-skills-for-one-owner.md`. Check:
+      `node --test tests/*.test.mjs`.
+- [ ] T2 The offer. Files: `skills/loom-do/SKILL.md`, the Report section. Check:
+      `node --test tests/*.test.mjs`.
+- [ ] T3 The trial. An agent without the context follows the skill in a throwaway git project in a temporary
+      folder, and a second one uses the skill it made. Files: `skills/loom-skill-creator/`, only where the
+      trial shows a gap. Check: the name, the description, both files and the commit are as the skill says.
 
 ## Result
 
-Not written: the work has not started.
+Not written: the work is not done.
