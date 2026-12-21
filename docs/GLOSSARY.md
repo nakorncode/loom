@@ -8,6 +8,7 @@ One line per term, alphabetical, free of implementation detail.
   language.
 - **decision record**: one file under `docs/decisions/` holding a choice that later work must respect or
   reopen; only records that bind are kept.
+- **idea**: something the owner thought of that may be used now, later or never; its code is `I<n>`.
 - **large work**: work that gets a work file, a branch and a review after each task.
 - **next-actions menu**: the lettered list of things to do next that ends a reply.
 - **owner**: the one person a loom project belongs to.

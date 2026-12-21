@@ -72,6 +72,14 @@ test('the plan template has the Highest id line and the Not doing heading', () =
   assert.match(template, /^## Not doing$/m);
 });
 
+test('ideas have a list, a rule for every session and a step in the skills that sum up', () => {
+  const template = read(join(skills, 'loom-init/templates/loom.md'));
+  assert.match(template, /^## Ideas$/m);
+  for (const name of ['loom-goal', 'loom-interview', 'loom-plan'])
+    assert.match(read(join(skills, name, 'SKILL.md')), /docs\/IDEAS\.md/, name);
+  assert.match(read(join(skills, 'loom-plan/templates/ideas.md')), /^Highest id used: I\d+$/m);
+});
+
 // Test files run in parallel processes, and concurrent npx installs race in one shared cache,
 // so this file gets a cache of its own.
 const npmCache = mkdtempSync(join(tmpdir(), 'loom-npm-cache-'));

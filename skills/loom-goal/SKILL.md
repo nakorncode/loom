@@ -22,8 +22,14 @@ answers such as `recommended`.
 
 ## 3. Write
 
-Write `docs/GOAL.md` from the template, on one screen. Commit it as `docs: set the project goal` and push
-when there is a remote.
+Write `docs/GOAL.md` from the template, on one screen.
+
+The short goal must not lose the rest. Go back over everything the owner proposed in this session, and note in
+`docs/IDEAS.md`, as the `Ideas` rules of `docs/LOOM.md` say, whatever is not in the goal, the plan or the
+idea list. Tell
+the owner what went into the goal and what was noted, by id.
+
+Commit both as `docs: set the project goal` and push when there is a remote.
 
 When a changed goal conflicts with a decision in `docs/decisions/`, list those decisions with the reason and
 ask before changing any of them.

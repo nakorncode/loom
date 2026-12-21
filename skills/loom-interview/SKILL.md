@@ -25,6 +25,10 @@ When the outcome is a plan rather than one piece of work, move its steps into `d
 `../loom-plan/SKILL.md` says, record the choices that bind later work in `docs/decisions/`, and delete the
 work file.
 
+An answer or remark that the work file or the plan does not take up, such as an option the owner liked but
+left for later, goes into `docs/IDEAS.md` as the `Ideas` rules of `docs/LOOM.md` say. When the interview
+ends, tell the owner what was recorded and what was noted as ideas, by id.
+
 When the interview ends, either way, commit what you wrote and push when there is a remote.
 
 ## Glossary

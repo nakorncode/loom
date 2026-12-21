@@ -101,7 +101,9 @@ After two failed attempts at a task, or a last review that does not pass:
    partial changes of this work, the message saying they are not reviewed. Push.
 2. On the default branch, set the work file to `status: blocked`, set the plan row to `blocked` with a note
    that names the branch, and add those entries to `docs/CHOICES.md`, keeping their ids and the highest id.
-   An entry then lives in one place only. Commit and push that.
+   An entry then lives in one place only. Copy there too the rows this branch added to `docs/IDEAS.md` and
+   their files in `docs/ideas/`, with the same ids and highest id, so that no idea is stranded and no id is
+   used twice. Commit and push that.
 3. Say what is needed to go on.
 
 To continue, set `status: active` on the branch after merging the default branch into it, and take the task

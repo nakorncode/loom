@@ -82,6 +82,8 @@ project/
     ├── LOOM.md        how the agent works here
     ├── GOAL.md
     ├── PLAN.md
+    ├── IDEAS.md      what you thought of, used or not
+    ├── ideas/         detail of the bigger ideas
     ├── CHOICES.md    choices waiting for you
     ├── GLOSSARY.md
     ├── work/          one file for each large piece of work

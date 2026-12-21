@@ -1,6 +1,6 @@
 ---
 name: loom-plan
-description: Keep the project plan in docs/PLAN.md - note, order, drop and clean up what may come next. Use when the owner wants to plan steps or ideas, see what is done or waiting, or tidy the plan.
+description: Keep the project plan in docs/PLAN.md - note, order, drop and clean up what may come next. Use when the owner wants to plan steps or ideas, see what is done or waiting, tidy the plan, or look through ideas.
 license: MIT
 ---
 
@@ -21,6 +21,18 @@ Create `docs/PLAN.md` from `templates/plan.md` beside this file when the owner w
 - Work is the work item id when the row has a file in `docs/work/`, otherwise `-`.
 - `## Notes` at the end holds an optional `### P<n>` per row.
 
+## Ideas
+
+`docs/IDEAS.md` holds what the owner thought of, whether or not it will be done; the plan holds what may come
+next. Create it from `templates/ideas.md` beside this file when there is a first idea. The `Ideas` rules of
+`docs/LOOM.md` say what goes in it.
+
+- Read it before proposing rows. An idea that becomes a row keeps its line, with the `P<n>` in Note.
+- Before committing, go back over everything the owner proposed in this session and tell them where each thing
+  went, by id. Whatever the owner proposed that is not in the goal, the plan or the idea list is noted as an
+  idea.
+- When the owner asks about ideas, list them by id with their notes.
+
 ## Older tables
 
 A table `ID | Item | Status | Work`, or a status without its emoji, is an earlier shape. Rewrite it when the
@@ -36,8 +48,8 @@ with its reason in the notes.
 
 ## Clean up
 
-Remove the rows that are `done`, with their notes, after moving any idea that is still open into the note of
-a row that stays. Remove phases left empty. Git history keeps what was removed.
+Remove the rows that are `done`, with their notes, after moving any idea that is still open into
+`docs/IDEAS.md`. Remove phases left empty. Git history keeps what was removed.
 
 ## Show
 

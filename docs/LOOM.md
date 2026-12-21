@@ -1,4 +1,4 @@
-<!-- loom v:18 -->
+<!-- loom v:19 -->
 # How this project works with loom
 
 This project keeps its goal, plans, knowledge and history as documents. Follow this file in every session,
@@ -55,6 +55,8 @@ When a request matches a row, use that skill. Any other request to change someth
 |---|---|
 | `docs/GOAL.md` | what the project is for |
 | `docs/PLAN.md` | what may come next |
+| `docs/IDEAS.md` | ideas the owner had, used or not |
+| `docs/ideas/` | the detail of an idea that needs more than a few lines |
 | `docs/CHOICES.md` | choices made for the owner, waiting for a check |
 | `docs/GLOSSARY.md` | the words of this project |
 | `docs/work/<id>.md` | one large piece of work: problem, decisions, tasks and result |
@@ -70,14 +72,30 @@ When a request matches a row, use that skill. Any other request to change someth
 | Code | Means | Lives in |
 |---|---|---|
 | `P<n>` | a plan row | `docs/PLAN.md` |
+| `I<n>` | an idea | `docs/IDEAS.md` |
 | `C<n>` | a choice waiting for the owner's check | `docs/CHOICES.md` |
 | `D<n>` | a decision | the Decisions table of a work file |
 | `T<n>` | a task | the Tasks list of a work file |
 | `Q<n>` | a question in a round of questions | the chat only |
 | `F<n>` | a finding of a review | the chat only |
 
-`P` and `C` numbers are never reused; the line `Highest id used` keeps count. Earlier documents may call plan
+`P`, `I` and `C` numbers are never reused; the line `Highest id used` keeps count. Earlier documents may call plan
 rows `R<n>` and choices `P<n>`; the number is the same.
+
+## Ideas
+
+An idea is anything the owner thinks of that may be used now, later or never.
+
+- In any session and during any work, note an idea that is not being carried out now in `docs/IDEAS.md`. Do
+  not ask, say its id in one line, commit it and go on with the work.
+- Everything the owner proposes ends up in the goal, the plan or the idea list. When unsure, it is an idea.
+  Never drop one to keep a document short.
+- A row is `ID | Date | Idea | Note` under the line `Highest id used: I<n>`. Write the idea in the owner's
+  words and language, in one to three lines, keeping the detail they gave.
+- When there is more to keep, such as options, examples or a long discussion, write
+  `docs/ideas/YYYYMMDD-HHmm-<slug>.md` and put its path under `docs/` in Note.
+- Ideas have no status and no order. When one becomes a plan row, put its `P<n>` in Note.
+- Read the list when you note an idea, plan, or the owner asks about ideas, not in every session.
 
 ## Before and during work
 
