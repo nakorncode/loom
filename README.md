@@ -66,6 +66,7 @@ Codex writes skill names as `$name`, and OpenCode writes them as `@name`.
 | `loom-confirm` | Shows the choices made for you; keep, change or undo them | you |
 | `loom-spec` | Writes the plan of one large piece of work for you to read first | you |
 | `loom-review` | Checks finished work and fixes it | you or the agent |
+| `loom-improve` | Improves the structure and quality of a codebase, or one area of it | you |
 | `loom-research` | Looks facts up and keeps them | you or the agent |
 | `loom-handoff` | Passes work to another session | you or the agent |
 | `loom-next` | Says what to do next | you or the agent |
@@ -141,6 +142,9 @@ Design choices are recorded in `docs/decisions/`, and changes in [CHANGELOG.md](
 `loom-interview`, `loom-spec`, `loom-do`, `loom-research`, `loom-handoff` and `loom-review` are adapted from
 [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, under the MIT licence. Each adapted
 file keeps the line "Adapted from mattpocock/skills (MIT)."
+
+`loom-improve` is written for loom from methods of several MIT-licensed skill collections, named in
+`skills/loom-improve/LICENSE.md`.
 
 Skills are installed with [vercel-labs/skills](https://github.com/vercel-labs/skills).
 

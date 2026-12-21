@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const skills = join(root, 'skills');
 const NAMES = readdirSync(skills).sort();
 // Skills that only the owner may start.
-const OWNER_STARTED = ['loom-autopilot', 'loom-confirm', 'loom-init', 'loom-spec'];
+const OWNER_STARTED = ['loom-autopilot', 'loom-confirm', 'loom-improve', 'loom-init', 'loom-spec'];
 const read = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));

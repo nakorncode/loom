@@ -1,9 +1,9 @@
 ---
-id: 20261214-2104-global-skills-for-one-owner
+id: 20261221-1415-global-skills-for-one-owner
 status: in-force
 superseded_by: none
-created: 2026-12-14T21:04:00+07:00
-work_item: 20261214-2104-general-user-loom
+created: 2026-12-21T14:15:00+07:00
+work_item: 20261221-1341-loom-improve
 ---
 
 # loom serves one owner, who installs every loom skill globally
@@ -21,7 +21,7 @@ The number in the marker that opens `docs/LOOM.md` is never lowered: `loom-init`
 number than its template as it is. Every change to the template raises the number.
 
 A skill that would be wrong to start on its own says so in its frontmatter, and in `agents/openai.yaml`
-for Codex: `loom-init`, `loom-autopilot`, `loom-confirm` and `loom-spec`.
+for Codex: `loom-init`, `loom-autopilot`, `loom-confirm`, `loom-spec` and `loom-improve`.
 
 ## Why
 

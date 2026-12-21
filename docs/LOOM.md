@@ -1,4 +1,4 @@
-<!-- loom v:19 -->
+<!-- loom v:20 -->
 # How this project works with loom
 
 This project keeps its goal, plans, knowledge and history as documents. Follow this file in every session,
@@ -29,6 +29,7 @@ When a request matches a row, use that skill. Any other request to change someth
 | check the choices made for them | `loom-confirm` (the owner starts it) |
 | read a specification before the work | `loom-spec` (the owner starts it) |
 | check finished work | `loom-review` |
+| clean up, restructure or modularize existing code | `loom-improve` (the owner starts it) |
 | find facts and keep them | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | know what to do next | `loom-next` |
