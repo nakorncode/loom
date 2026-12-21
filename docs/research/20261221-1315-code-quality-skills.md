@@ -18,7 +18,7 @@ supervision, and where do those methods disagree? The design of that skill (I3) 
 The methods exist, but they are spread over skills that gate on the owner, disagree on several rules, and
 mostly review a diff instead of a whole codebase. None of them covers reusable exemplars: code made to be
 removed, composed or copied. A loom skill should own the loop and the rules, reuse `loom-do` and
-`loom-review` for carrying work out and checking it, and treat other skills as optional helpers.
+`loom-review` for carrying work out and checking it, and call no skill from outside the pack.
 
 ## Findings
 

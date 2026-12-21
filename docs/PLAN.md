@@ -3,7 +3,7 @@
 What may come next. A row here is no promise. Earlier documents call these rows `R<n>`; the number is the
 same.
 
-Highest id used: P51
+Highest id used: P52
 
 Status: ⬜ todo · ⏳ doing · ✅ done · 🔴 blocked · 💤 later · 🗑️ dropped
 
@@ -14,6 +14,7 @@ Status: ⬜ todo · ⏳ doing · ✅ done · 🔴 blocked · 💤 later · 🗑�
 | P35 | ⬜ todo | Try loom on real work and fix what gets in the way | - |
 | P50 | ⬜ todo | Move the owner's own projects to the one-owner layout | - |
 | P51 | ⬜ todo | Try the new setup from an empty folder, up to a pushed private repository | - |
+| P52 | ⬜ todo | Add `loom-improve`, which improves a codebase's structure and quality with little supervision | 20261221-1341-loom-improve |
 | P36 | 💤 later | Cut a first beta | - |
 | P37 | 💤 later | Release the first stable version | - |
 

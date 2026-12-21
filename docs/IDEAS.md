@@ -8,4 +8,4 @@ Highest id used: I3
 |---|---|---|---|
 | I1 | 2026-12-21 | A `loom-idea` skill to look through, group and merge ideas and pick some for the plan, once many have piled up. | - |
 | I2 | 2026-12-21 | If ideas still get missed, have `loom-handoff` sweep up the ones left in the chat before a session closes. | - |
-| I3 | 2026-12-21 | สกิล `loom-*` หนึ่งตัวเป็น router เรียกสกิลที่เหมาะสม รีวิวขั้นสูง ให้ LLM มีอำนาจตัดสินใจและแก้เองได้สูง ใช้ subagent สำรวจ แก้ รีวิวซ้ำ แก้ซ้ำ เพื่อให้สถาปัตยกรรม modular ถอดง่าย ประกอบง่าย คัดลอกเป็นต้นแบบหรือเทมเพลตได้ | research/20261221-1315-code-quality-skills.md |
+| I3 | 2026-12-21 | สกิล `loom-*` หนึ่งตัวเป็น router เรียกสกิลที่เหมาะสม รีวิวขั้นสูง ให้ LLM มีอำนาจตัดสินใจและแก้เองได้สูง ใช้ subagent สำรวจ แก้ รีวิวซ้ำ แก้ซ้ำ เพื่อให้สถาปัตยกรรม modular ถอดง่าย ประกอบง่าย คัดลอกเป็นต้นแบบหรือเทมเพลตได้ | P52; research/20261221-1315-code-quality-skills.md |
