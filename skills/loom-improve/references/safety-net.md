@@ -41,6 +41,8 @@ the old construction as the default. This is the one edit allowed before the tes
 
 ## What a useful test does
 
+This is for tests written after the behavior is pinned. A characterization test takes its value from the run.
+
 - Goes through the same interface callers use, and survives a change of the inside.
 - Takes its expected value from somewhere other than the code under test: a known literal or a worked case.
 - Replaces only what lies outside the project's control: network, clock, randomness, third-party services.
@@ -48,7 +50,8 @@ the old construction as the default. This is the one edit allowed before the tes
 
 ## Would the tests notice
 
-Where a wrong change would cost much, copy the file to a temporary place outside the project, break one
+Where a wrong change would cost much, copy the file to a temporary place outside the project (beside the file, and removed afterwards, when
+nothing outside may be written), break one
 condition on purpose in the lines to be edited, run the tests, and copy the file back. Do not restore it with
 `git checkout` or `git restore`, which also throw away uncommitted work. A test run that stays green names a
 missing case. Before going on, confirm that the file and the copy are the same: `git diff --no-index <copy>

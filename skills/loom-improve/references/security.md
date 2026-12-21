@@ -6,7 +6,7 @@ Adapted from addyosmani/agent-skills (MIT).
 
 ## Risky work
 
-Sign-in and permissions, personal data, money, stored-data changes, file paths built from input, commands and
+Sign-in and permissions, personal data, payments, stored-data changes, file paths built from input, commands and
 queries built from input, and new dependencies. Such a task gets a security reader as well as the two of the
 review.
 

@@ -8,7 +8,7 @@ disable-model-invocation: true
 # loom-improve
 
 Finds what makes a codebase hard to change and fixes it without changing what it does. Talk in the primary
-language that `docs/LOOM.md` names; working files are English.
+language that `docs/LOOM.md` names, or without it the owner's; working files are English.
 
 `../loom-do/SKILL.md` holds how work is carried out, how choices are made and the git rules, and
 `../loom-review/SKILL.md` how it is checked. This file says what to look for, what to protect and when to
@@ -28,9 +28,18 @@ change touch fewer places. A change that only moves complexity is undone.
 
 Say in one line what will be covered and that a wider depth uses much more of the owner's allowance.
 
-With `changes`, the request and the work stay as they are in intent: simplify and restructure only what the
-work touches. Write no work file and switch no branch: the task list is the plan. With uncommitted work, commit
-nothing; on committed work, commit each step and push. What is too wide for this is set aside and reported.
+### With `changes`
+
+These replace anything below or in `loom-do` that says otherwise:
+
+- Simplify and restructure only what the work touches. It may start using code elsewhere without editing that
+  code.
+- Write no work file and switch no branch: the task list is the plan.
+- With uncommitted work, commit nothing and put choices in the report only. On committed work, commit each step,
+  push, and list choices in `docs/CHOICES.md` with the commit's message.
+- Review the uncommitted change or the branch, not a work item.
+- One round: measure again, report, and do not go back to triage.
+- What is too wide for this is set aside and reported.
 
 ## The loop
 
@@ -50,6 +59,8 @@ is the first task of the plan, or the failing area is left out.
 
 Note the size of the area, its duplication, its hot spots, its dependency cycles and how long the check
 takes. Use the tools `references/languages.md` names when the project can run them, and read otherwise.
+
+An `npx` run that changes no project file counts as able to run.
 
 Done when each number carries the command that gave it, or the word `read`.
 
@@ -122,7 +133,7 @@ Open a reference when its signal appears, not before.
 | the project keeps making one kind of thing, or the owner wants parts to copy, remove or compose | `references/exemplars.md` |
 | a failure, a bug met on the way, a flaky test | `references/bugs.md` |
 | something measurably slow | `references/performance.md` |
-| input from outside, sign-in, personal data, money, a migration, a new dependency | `references/security.md` |
+| input from outside, sign-in, personal data, payments or amounts, a migration, a new dependency | `references/security.md` |
 | about to run tools on a language | `references/languages.md` |
 
 ## Autonomy
@@ -131,10 +142,13 @@ The choice rules and the serious matters of `../loom-do/SKILL.md` section 3 hold
 
 | The change | Do |
 |---|---|
-| rename, extract, merge copies or delete proven dead code, inside one module | do it |
-| new seam, move across modules, split or merge modules, change an interface used only inside the project | do it and list it in `docs/CHOICES.md` |
+| rename, extract, replace a copy with the existing helper, merge copies or delete proven dead code | do it |
+| new seam, move code to another module, split or merge modules, change an interface used only inside the project | do it and list it in `docs/CHOICES.md` |
 | an interface others use, stored data, a new dependency, a new major version | ask first |
 | sign-in, personal data, payments or a migration | only with a net and a security reader, otherwise ask |
+
+Payments means taking, moving or recording money. Code that only computes an amount needs the net but no
+question. Without sub-agents, a separate security pass of your own counts, and the report says so.
 
 Ask in the one round that section 3 allows. A change that needs an answer after it, or when nobody can be
 asked, is not made: set it aside as a question for the owner.
