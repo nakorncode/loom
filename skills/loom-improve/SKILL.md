@@ -88,7 +88,8 @@ report the rest.
 ### 6. Change
 
 Run the tasks through steps 2 and 3 of section 5 of `../loom-do/SKILL.md`. Structure and behavior never share
-a commit. When the check turns red after a step, undo the step and try once more in smaller steps; a second
+a commit. When the check turns red after a step, undo the step, never with `git checkout` or `git restore` on uncommitted work,
+and try once more in smaller steps; a second
 failure is handled by section 6 there. Prompts for the agents are in `references/subagents.md`.
 
 ### 7. Review
