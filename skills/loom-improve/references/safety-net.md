@@ -33,7 +33,7 @@ They record what the code does now, faults included.
    allowed, one over it, and each error path.
 2. Assert something, run it, and pin the value the code actually returns.
 3. A value that looks wrong stays pinned and is noted as a bug. Callers may depend on it.
-4. Commit these tests on their own before the first structural edit. With `changes` on uncommitted work,
+4. The lead commits these tests on their own before the first structural edit. With `changes` on uncommitted work,
    leave them uncommitted.
 
 When a dependency blocks the test, add the smallest seam: pass the dependency in where it was created, with
@@ -50,8 +50,7 @@ This is for tests written after the behavior is pinned. A characterization test 
 
 ## Would the tests notice
 
-Where a wrong change would cost much, copy the file to a temporary place outside the project (beside the file, and removed afterwards, when
-nothing outside may be written), break one
+Where a wrong change would cost much, copy the file aside (where, `../SKILL.md` says under its rules), break one
 condition on purpose in the lines to be edited, run the tests, and copy the file back. Do not restore it with
 `git checkout` or `git restore`, which also throw away uncommitted work. A test run that stays green names a
 missing case. Before going on, confirm that the file and the copy are the same: `git diff --no-index <copy>

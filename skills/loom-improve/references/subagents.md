@@ -41,6 +41,9 @@ The two readers are those of `../../loom-review/SKILL.md`: one for what was aske
 first also asks whether every input still gives the same output, error, side effect and order, and whether
 there are fewer concepts, branches, layers or places to edit than before, or the complexity has only moved.
 
+A task that `security.md` calls risky gets a third reader after the change and before its commit, with the
+task's diff and the list in that file.
+
 ## Fix rounds
 
 Send findings word for word. A re-check covers those findings and the fix diff only, and answers each with

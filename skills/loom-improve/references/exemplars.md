@@ -25,13 +25,13 @@ best existing one. Do not invent a framework for a kind that exists once and is 
 3. **Copy:** give an agent that has not seen this conversation a request for a new one, the exemplar's path and
    the list. The check passes and the agent did not have to guess.
 
-Run these on a throwaway copy, never on the owner's tree: a fresh clone outside the project, not a worktree,
+Run these on a throwaway copy, allowed as `../SKILL.md` says under its rules, never on the owner's tree: a fresh clone outside the project, not a worktree,
 which shares the owner's remotes and branches. Remove the clone's remotes before anything else and copy no
 secret file into it.
 
 ## Keep it
 
-- Add to `AGENTS.md` one line that names the exemplar and its places.
+- Add to `AGENTS.md` one line that names the exemplar and its places. This line is part of the exemplar task.
 - Where the project already has a way to forbid an import or a folder dependency, propose that rule as the
   project's own check.
 - A scaffold or a generator is worth it only when new ones are made often and copying goes wrong; ask first. A

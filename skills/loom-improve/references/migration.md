@@ -13,8 +13,8 @@ List every use: references, call sites, configuration, stored data, documents, a
 one row per step: the change, the files, the risk, and whether it is structure or behavior. Steps that share a
 file or a symbol run one after another; a rename across the workspace runs alone.
 
-When you cannot see the order, try the change on a throwaway copy outside the project, note what breaks, and
-do the leaves first. Trying it in the owner's tree and undoing it can throw away uncommitted work.
+When you cannot see the order, try the change on a throwaway copy (`../SKILL.md` says when one may be made),
+note what breaks, and do the leaves first. Trying it in the owner's tree and undoing it can throw away uncommitted work.
 
 ## Expand, move, contract
 

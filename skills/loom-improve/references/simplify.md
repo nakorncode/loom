@@ -28,6 +28,8 @@ unrelated changes keep touching; new special cases added to a shared path.
 
 ## Dead code
 
+New work of the owner that nothing calls yet is not dead code.
+
 Delete it once nothing can reach it: search for the name, then for the places a search misses, such as
 reflection, names built from strings, routes, configuration and templates. An exported name that others
 outside the repository may use is a public interface and needs the owner. Run the check after each batch, then

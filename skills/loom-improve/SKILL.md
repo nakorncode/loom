@@ -7,6 +7,9 @@ disable-model-invocation: true
 
 # loom-improve
 
+Adapted from mattpocock/skills (MIT).
+Adapted from obra/superpowers (MIT).
+
 Finds what makes a codebase hard to change and fixes it without changing what it does. Talk in the primary
 language that `docs/LOOM.md` names, or without it the owner's; working files are English.
 
@@ -24,9 +27,12 @@ change touch fewer places. A change that only moves complexity is undone.
 | `loom-improve` | the hot spots: what changed most often lately |
 | `loom-improve <path or topic>` | that area |
 | `loom-improve changes` | the uncommitted work, or the current branch against the default branch, one round |
-| `loom-improve all` | the whole repository, area by area: phases 2 to 8 and one work file for each |
+| `loom-improve all` | the whole repository, area by area |
 
 Say in one line what will be covered and that a wider depth uses much more of the owner's allowance.
+
+With `all`, an area is a top-level module or source folder, taken in order of how much it changed. Each runs
+phases 2 to 8 with its own work file and its own round limit, and is closed and merged before the next starts.
 
 ### With `changes`
 
@@ -37,7 +43,9 @@ These replace anything below or in `loom-do` that says otherwise:
 - Write no work file and switch no branch: the task list is the plan.
 - With uncommitted work, commit nothing and put choices in the report only. On committed work, commit each step,
   push, and list choices in `docs/CHOICES.md` with the commit's message.
-- Review the uncommitted change or the branch, not a work item.
+- Review the uncommitted change or the branch, not a work item, still with two readers. What was asked is this
+  list and the intent of the work.
+- Work that touches sign-in, personal data, payments or a migration is set aside: `loom-do` counts it as large.
 - One round: measure again, report, and do not go back to triage.
 - What is too wide for this is set aside and reported.
 
@@ -83,6 +91,8 @@ worth doing ends the run here with that answer.
 Write one work file as `../loom-do/SKILL.md` section 5 says: tasks that each leave the check green, in an
 order where groundwork comes first, and a "Done when" that can be measured against the baseline.
 
+A task that makes an exemplar is done when the proofs in `references/exemplars.md` pass, or, where no clone may be made, are reported as not run.
+
 For a new interface that many callers will use, have three agents each propose a different shape and pick
 one, as `references/structure.md` says.
 
@@ -90,7 +100,8 @@ one, as `references/structure.md` says.
 
 For the lines a task will edit, follow `references/safety-net.md` before editing them.
 
-Phases 5 and 6 repeat for each task, on the work branch.
+Phases 5 and 6 repeat for each task, on the work branch, which is made before the first of them as section 5
+of `../loom-do/SKILL.md` says (not with `changes`).
 
 Done when those lines are covered, or new characterization tests pass on the unchanged code and are committed
 (with `changes` on uncommitted work, left uncommitted). With no way to test, make only tool-made renames and
@@ -113,7 +124,7 @@ evidence.
 
 Survey the touched area once more and take the baseline measures again, then go back to phase 3 or finish. A
 further round adds its tasks to the same work file. Steps 5 and 6 of section 5, close and merge, wait until
-the run finishes.
+the run finishes, or with `all` until the area's rounds finish.
 
 Finish when any of these holds: a round finds nothing worth doing; three rounds have run; the measures
 stopped improving; or what is left needs an answer from the owner. Each round's fixes follow the two-round
@@ -142,13 +153,13 @@ The choice rules and the serious matters of `../loom-do/SKILL.md` section 3 hold
 
 | The change | Do |
 |---|---|
-| rename, extract, replace a copy with the existing helper, merge copies or delete proven dead code | do it |
-| new seam, move code to another module, split or merge modules, change an interface used only inside the project | do it and list it in `docs/CHOICES.md` |
-| an interface others use, stored data, a new dependency, a new major version | ask first |
-| sign-in, personal data, payments or a migration | only with a net and a security reader, otherwise ask |
+| rename, extract, replace a copy with the existing helper, merge copies or delete proven dead code, inside one module | do it |
+| the same across modules, a new seam, move code to another module, split or merge modules, change an interface used only inside the project | do it and list it in `docs/CHOICES.md` |
+| an interface others use, stored data and its migrations, a new dependency, a new major version | ask first |
+| sign-in, personal data or payments | only with a net and a security reader, otherwise ask |
 
-Payments means taking, moving or recording money. Code that only computes an amount needs the net but no
-question. Without sub-agents, a separate security pass of your own counts, and the report says so.
+When two rows fit, the stricter one wins. Payments means taking, moving or recording money. Code that only computes an amount needs the net but no
+question and no security reader. Without sub-agents, a separate security pass of your own counts, and the report says so.
 
 Ask in the one round that section 3 allows. A change that needs an answer after it, or when nobody can be
 asked, is not made: set it aside as a question for the owner.
@@ -159,6 +170,9 @@ asked, is not made: set it aside as a question for the owner.
 - Numbers such as line counts only say where to read. They are never a reason to change code.
 - A bug found while restructuring is noted and fixed in its own commit, with a test that failed before.
 - A tool that fails has not found nothing. Report the failure.
+- Temporary copies outside the project need the owner's yes, asked in the one round of section 3 of `loom-do`.
+  Without it, keep the copy of a single file beside it and remove it afterwards, find the order of a wide
+  change by search, and report the proofs that need a clone as not run.
 - A finding that keeps coming back becomes a check the project already knows how to run, or a line in
   `AGENTS.md`; propose it, and add it when the owner agrees.
 

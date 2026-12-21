@@ -35,6 +35,9 @@ that adapter with it.
 | a service of this project across a network | an interface owned by the caller, a real and an in-memory adapter |
 | a third party | the same, named in the project's words, not the vendor's |
 
+Take the lightest boundary that does the job: none; one function or facade in front; a function passed in; an
+interface in the same module; an interface with separate real and test packages.
+
 Wrap what has effects, such as network, disk, clock, randomness and framework calls, when a test or a second
 consumer needs it. Leave the standard library and pure functions bare.
 
