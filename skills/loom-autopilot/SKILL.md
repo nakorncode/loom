@@ -32,8 +32,8 @@ Be on the default branch with no uncommitted change that a row would touch; othe
    - Review every row before it counts as done, a small one too: before committing small work, follow
      `../loom-review/SKILL.md` on the uncommitted change and fix what it finds. When the review still does not
      pass after two attempts, the work is bigger than judged: move it to section 5 of `loom-do`, so that
-     section 6 can set it aside.
-   - A blocked row does not stop the run: follow section 6 of that skill, then go on with the rows that do
+     section 7 can set it aside.
+   - A blocked row does not stop the run: follow section 7 of that skill, then go on with the rows that do
      not depend on it. When unsure whether a row depends on it, it does.
 3. Say one line: the row, done or blocked, and what comes next.
 

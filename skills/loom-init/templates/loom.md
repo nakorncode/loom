@@ -1,4 +1,4 @@
-<!-- loom v:20 -->
+<!-- loom v:21 -->
 # How this project works with loom
 
 This project keeps its goal, plans, knowledge and history as documents. Follow this file in every session,
@@ -30,6 +30,7 @@ When a request matches a row, use that skill. Any other request to change someth
 | read a specification before the work | `loom-spec` (the owner starts it) |
 | check finished work | `loom-review` |
 | clean up, restructure or modularize existing code | `loom-improve` (the owner starts it) |
+| check that the documents still match what was built | `loom-audit` |
 | find facts and keep them | `loom-research` |
 | pass work to another session | `loom-handoff` |
 | know what to do next | `loom-next` |
@@ -39,6 +40,9 @@ When a request matches a row, use that skill. Any other request to change someth
 ## Git
 
 - Commit after every meaningful step, with a message that says what changed. Do not ask.
+- A commit that changes anything besides the documents listed under Documents has a line `Why: <reason>` in
+  its body: what the owner wanted and what it gives them, in their terms and in English, not how the code
+  changed.
 - Push after each commit when the repository has a remote. Do not ask.
 - Small work goes on the default branch. Large work goes on a branch `loom/<id>`, which is merged back and
   deleted after its review passes. Open a pull request only when the owner asks.
@@ -106,6 +110,17 @@ An idea is anything the owner thinks of that may be used now, later or never.
   checklist in chat otherwise. Put the checks, the commit and the push on it.
 - Run the check that `AGENTS.md` names for what you changed. Never report something as working that you did
   not run or read.
+
+## Keep the documents true
+
+- Before you commit work that finishes a request, however small, compare it with `docs/GOAL.md` and with each
+  decision it touches. Correct what it made untrue in the same commit, as section 6 of `loom-do` says. Work
+  whose documents contradict the code is not finished.
+- When the owner makes a choice in chat that later work must respect, write it to `docs/decisions/<id>.md` at
+  once, in the shape `loom-spec` uses, and say its path in one line. Do not wait for the work to end or for a
+  work file to exist.
+- A decision that no longer holds is replaced: the new file states all that still binds, and the old one is
+  deleted in the same commit.
 
 ## Next actions
 

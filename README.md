@@ -4,7 +4,8 @@
 
 loom is a set of skills for AI coding agents that keeps a project's goal, plans, knowledge and history as
 documents. It is made for one person who may not be a developer: say what you want, let the agent do the
-work, and follow it on GitHub. It is instructions only: loom adds no script, hook or check of its own to your project.
+work, and follow it on GitHub. loom adds no script, hook or check of its own to your project; one
+read-only script that checks the documents stays inside the installed skills.
 
 **Status: experimental alpha.** The author is testing it, anything may change without notice, and nothing is
 released. It has been tried in Claude Code. Support for the other agents follows their documentation and has
@@ -66,6 +67,7 @@ Codex writes skill names as `$name`, and OpenCode writes them as `@name`.
 | `loom-confirm` | Shows the choices made for you; keep, change or undo them | you |
 | `loom-spec` | Writes the plan of one large piece of work for you to read first | you |
 | `loom-review` | Checks finished work and fixes it | you or the agent |
+| `loom-audit` | Finds documents that no longer match what was built, and puts them right | you or the agent |
 | `loom-improve` | Improves the structure and quality of a codebase, or one area of it | you |
 | `loom-research` | Looks facts up and keeps them | you or the agent |
 | `loom-handoff` | Passes work to another session | you or the agent |
@@ -102,6 +104,8 @@ A file appears only when the work needs it.
 ## How work goes
 
 - **Small work** gets a task list, is checked, committed and uploaded. No extra document.
+- Work of any size is compared with your goal and decisions before it closes, and what it made untrue is
+  corrected with it. Each commit says why you wanted the change.
 - **Large work** gets one file in `docs/work/` and its own branch. Each task is reviewed, then the whole, and
   the branch is merged.
 - The agent commits and uploads **without asking**. It does not force-push, does not commit secrets and does
@@ -109,7 +113,8 @@ A file appears only when the work needs it.
 - A choice the agent had to make for you, and was not sure of, is written in `docs/CHOICES.md` until you
   answer it with `/loom-confirm`.
 
-These are instructions to a model, not a lock: nothing forces the agent to follow them.
+These are instructions to a model, not a lock: nothing forces the agent to follow them. The script reports
+problems when the agent runs it, and blocks nothing.
 
 ## Coming from the earlier layout
 

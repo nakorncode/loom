@@ -34,6 +34,11 @@ returns findings numbered `F1`, `F2` and so on.
 - **Rules:** `AGENTS.md` and the files it names, the decisions in force, and the words in
   `docs/GLOSSARY.md`.
 - **Code:** also read it against the list in `references/smells.md`, beside this file.
+- **Drift:** nothing in `docs/GOAL.md` or a decision in force is contradicted by the code as it now is. Run
+  `node <loom-audit>/scripts/check-docs.mjs --changes <base>` in the project, where `<loom-audit>` is the
+  folder of `../loom-audit/SKILL.md` and `<base>` is the default branch for work on a branch, the commit
+  before the work for work on the default branch, and left out for uncommitted changes. Read the documents it
+  lists as section 6 of `../loom-do/SKILL.md` says. Each error and each contradiction is a finding.
 - **Documents:** claims match their sources, they agree with `docs/GOAL.md` and with each other, and nothing
   asked for is missing.
 - **Safety:** no secret, credential or personal data is in what will be committed.
@@ -47,14 +52,16 @@ Confirm each finding by reading the place it cites, and drop what you cannot con
 work asked for, in at most two rounds, checking each fix. A problem outside it is reported, not changed.
 
 Inside a task of `loom-do`, leave the fixes for that task's commit. Otherwise, when the work was committed,
-commit each round of fixes and push; uncommitted work of the owner stays uncommitted.
+commit each round of fixes, with a `Why:` line, and push; uncommitted work of the owner stays uncommitted.
 
 Before the last verdict on a work item, run the project's full check once when `AGENTS.md` names one.
 
 ## 5. Report
 
 Say whether it passes, what was fixed, what is still open and what a person has to check. It passes when no
-finding that breaks what was asked, a rule or safety is left. Write no report file.
+finding that breaks what was asked, a rule or safety is left, and no document contradicts the code. A
+contradiction fails the work even when the code is right: the document is part of it. An error or
+contradiction that was there before this work is reported and does not fail it. Write no report file.
 
 Called from `loom-do`, return the report and go on. Otherwise recommend what fixes the open findings, or the
 next piece of work.

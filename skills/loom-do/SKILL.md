@@ -57,6 +57,10 @@ The exception to both: always stop and ask, at any point and whoever calls, befo
 restore, spending money, using a secret, sending anything outside the machine other than the push to this
 project's remote, or changing files outside the project.
 
+A choice the owner makes in chat that later work must respect is not listed there: it is settled. Write it at
+once as `docs/decisions/<id>.md` from `../loom-spec/templates/decision.md`, before going on with the work,
+and commit it by itself or with the work it belongs to.
+
 ## 4. Small work
 
 On the default branch, with no work item:
@@ -64,8 +68,8 @@ On the default branch, with no work item:
 1. Do the work.
 2. Check it: run the command that `AGENTS.md` names for what changed. With none, open or read the result and
    compare it with the request.
-3. Commit what you changed, with a message that says what and why, and push.
-4. Set the plan row to `done` and put its change in the same commit.
+3. Compare it with the documents, as section 6 says, and set the plan row to `done`.
+4. Commit all of it together and push, checking the message between the two as section 6 says.
 
 ## 5. Large work
 
@@ -81,18 +85,45 @@ ticked, without planning again.
    - Run its check.
    - Review it: follow `../loom-review/SKILL.md` on the uncommitted change of this task, and fix what it
      finds.
-   - Tick the task, commit it with the work file, and push.
+   - Compare it with the documents, as section 6 says.
+   - Tick the task, commit it with the work file, check the message as section 6 says, and push.
 4. **Review the whole.** When every task is ticked, follow `../loom-review/SKILL.md` on the work item. Fix
    what it finds. A problem that needs more than a fix becomes a new task.
-5. **Close**, only when the last review passes; otherwise follow section 6. Write `## Result`, tick the
-   items of "Done when" that hold, set `status: done` and the plan row to `done`, and commit.
+5. **Close**, only when the last review passes; otherwise follow section 7. Write `## Result`, tick the
+   items of "Done when" that hold, set `status: done` and the plan row to `done`. Compare the whole branch
+   with the documents, as section 6 says with the default branch as `<base>`, and commit.
 6. **Merge.** When the default branch has moved, merge it into `loom/<id>` and rerun the checks; never
    rebase what was pushed. Then fast-forward the default branch to `loom/<id>`, push, and delete the branch,
    locally and on the remote.
 
 A file the owner changed and did not commit is left alone. When a task needs that very file, ask.
 
-## 6. Blocked
+## 6. Compare with the documents
+
+No work closes, small work included, while a document says something that the work made untrue. Before the
+commit:
+
+1. Run `node <loom-audit>/scripts/check-docs.mjs --changes` in the project, where `<loom-audit>` is the folder
+   of `../loom-audit/SKILL.md`. It covers the uncommitted change; add `<base>` to cover the commits since a
+   branch or commit. It lists the errors to fix and the documents to read. Without Node, list
+   `docs/decisions/` yourself and say that the script did not run.
+2. Read `docs/GOAL.md`, each decision that names a changed file, and each other one whose title bears on the
+   change. Look for a sentence that is no longer true, also one about behavior that names no file.
+3. Settle each contradiction in the same commit as the work:
+   - The owner asked for what now differs: update the goal, or replace the decision as
+     `../loom-spec/SKILL.md` step 5 says. Tell the owner which sentence changed.
+   - You chose it and the owner did not ask: change the work so that it respects the document.
+   - A detail that changes no choice, such as a moved file: correct the document in place.
+   - An error the script shows that is older than this work: mend it when that is quick, otherwise report it.
+   - You cannot tell which side the owner wants: ask when section 3 still allows it. Otherwise keep to the
+     document, and list the choice in `docs/CHOICES.md`.
+
+Every commit here that changes more than loom's documents carries the `Why:` line that `docs/LOOM.md` asks
+for, fixes and partial changes included. Before each push, run the script with `--changes HEAD~<n>`, `<n>`
+being the number of commits not pushed yet, and mend a message it reports. Never rewrite a pushed one: the
+script only notes it.
+
+## 7. Blocked
 
 After two failed attempts at a task, or a last review that does not pass:
 
@@ -103,7 +134,9 @@ After two failed attempts at a task, or a last review that does not pass:
    that names the branch, and add those entries to `docs/CHOICES.md`, keeping their ids and the highest id.
    An entry then lives in one place only. Copy there too the rows this branch added to `docs/IDEAS.md` and
    their files in `docs/ideas/`, with the same ids and highest id, so that no idea is stranded and no id is
-   used twice. Commit and push that.
+   used twice. Do the same with each decision the owner made in chat during this work, and delete there the
+   ones it replaces; when the code on the default branch does not follow it yet, say so in the work file.
+   Commit and push that.
 3. Say what is needed to go on.
 
 To continue, set `status: active` on the branch after merging the default branch into it, and take the task

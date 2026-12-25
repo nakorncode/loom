@@ -32,7 +32,7 @@ for (const name of NAMES) {
   test(`${name}: the files it names resolve, and every template is used`, () => {
     const dir = join(skills, name);
     const text = read(join(dir, 'SKILL.md'));
-    for (const [path] of text.matchAll(/(?<![\w./-])(templates|references)\/[\w.-]+\.\w+/g))
+    for (const [path] of text.matchAll(/(?<![\w./-])(templates|references|scripts)\/[\w.-]+\.\w+/g))
       assert.ok(existsSync(join(dir, path)), `${name} names ${path}`);
     for (const [, path] of text.matchAll(/`(\.\.\/[\w./-]+)`/g))
       assert.ok(existsSync(join(dir, path)), `${name} names ${path}`);

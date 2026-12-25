@@ -1,5 +1,5 @@
 ---
-status: active
+status: done
 created: 2026-12-25T13:47:16+07:00
 ---
 
@@ -24,15 +24,35 @@ work left no reason behind. Nothing in loom compares finished work with the docu
 
 ## Done when
 
-- [ ] Small and large work compare the change with the goal and the decisions before closing, in the same commit.
-- [ ] A binding choice made in chat becomes a decision record at once, by a rule that holds in every session.
-- [ ] The `Why:` line is required, and the script reports a commit without it.
-- [ ] `loom-review` does not pass work whose documents contradict the code.
-- [ ] `loom-audit` reports stale decisions, open work without a result, overtaken choices, a long plan and a missing glossary.
-- [ ] The script, run on lenbonto, reports its known problems and changes nothing there.
-- [ ] `node --test tests/*.test.mjs` passes.
+- [x] Small and large work compare the change with the goal and the decisions before closing, in the same commit.
+- [x] A binding choice made in chat becomes a decision record at once, by a rule that holds in every session.
+- [x] The `Why:` line is required, and the script reports a commit without it.
+- [x] `loom-review` does not pass work whose documents contradict the code.
+- [x] `loom-audit` reports stale decisions, open work without a result, overtaken choices, a long plan and a missing glossary.
+- [x] The script, run on lenbonto, reports its known problems and changes nothing there.
+- [x] `node --test tests/*.test.mjs` passes.
 
 ## Tasks
 
 - [x] T1 The script and its tests. Files: `skills/loom-audit/scripts/check-docs.mjs`, `tests/check-docs.test.mjs`. Check: `node --test tests/check-docs.test.mjs`, and a run on lenbonto.
-- [ ] T2 The skill, the rules and the registration. Files: `skills/loom-audit/SKILL.md`, `skills/loom-do/SKILL.md`, `skills/loom-review/SKILL.md`, `skills/loom-spec/SKILL.md`, `skills/loom-next/SKILL.md`, `skills/loom-init/templates/loom.md`, `docs/LOOM.md`, `docs/GLOSSARY.md`, `AGENTS.md`, `README.md`, `tests/skills.test.mjs`, and a decision that replaces `20261221-1415-global-skills-for-one-owner`. Check: `node --test tests/*.test.mjs`.
+- [x] T2 The skill, the rules and the registration. Files: `skills/loom-audit/SKILL.md`, `skills/loom-do/SKILL.md`, `skills/loom-review/SKILL.md`, `skills/loom-spec/SKILL.md`, `skills/loom-next/SKILL.md`, `skills/loom-init/templates/loom.md`, `docs/LOOM.md`, `docs/GLOSSARY.md`, `AGENTS.md`, `README.md`, `tests/skills.test.mjs`, and a decision that replaces `20261221-1415-global-skills-for-one-owner`. Check: `node --test tests/*.test.mjs`.
+
+## Result
+
+2026-12-25. Finished work is now compared with the goal and the decisions before it closes, and
+`loom-audit` checks a whole project. To use it, update the installed skills, then run `loom-init` in a project
+to refresh its `docs/LOOM.md` to version 21.
+
+- Compare before closing, small and large work: read. `loom-do` section 6.
+- Binding choice in chat recorded at once: read. `docs/LOOM.md` and `loom-do` section 3.
+- `Why:` line required and reported by the script: ran, in the tests.
+- `loom-review` fails on a contradiction: read.
+- The audit reports the five kinds of problem: ran, in the tests.
+- The script on lenbonto: ran; 3 decisions without a header, a plan of 397 lines, 19 waiting choices, one of
+  them possibly overtaken, and one open work file. `git status` there was the same before and after the first
+  run.
+- `node --test tests/*.test.mjs`: ran, 63 of 63 passed.
+
+One review covered both tasks and the whole, and found ten problems. All were fixed, and the fixes were
+checked by the lead with tests and by reading, not by a second reviewer. No agent has yet followed the new
+rules in real work, and the script was run on Windows only until CI runs it on Linux.

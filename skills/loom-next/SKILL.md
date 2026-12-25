@@ -29,7 +29,8 @@ The first match wins:
 | none of these | `loom-interview` for something new |
 
 Alternatives worth offering when they fit: `loom-tools` when tools are not chosen, `loom-github` when there
-is no remote, `loom-research` for a question that needs facts, `loom-plan` to clean up finished rows, and
+is no remote, `loom-research` for a question that needs facts, `loom-plan` to clean up finished rows, `loom-audit` when
+much was built since the documents were last checked, and
 `loom-handoff` to stop and go on later.
 
 ## Answer

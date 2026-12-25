@@ -26,5 +26,5 @@ A test that fails without the fix, then the fix, then the first command again. W
 test instead of sleeping for a fixed time.
 
 A second fix that fails, or a fix that breaks something elsewhere, points at the design. Stop patching: record
-it as a structural finding and triage it. The task itself is then blocked, as section 6 of
+it as a structural finding and triage it. The task itself is then blocked, as section 7 of
 `../../loom-do/SKILL.md` says.
