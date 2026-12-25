@@ -34,5 +34,5 @@ work left no reason behind. Nothing in loom compares finished work with the docu
 
 ## Tasks
 
-- [ ] T1 The script and its tests. Files: `skills/loom-audit/scripts/check-docs.mjs`, `tests/check-docs.test.mjs`. Check: `node --test tests/check-docs.test.mjs`, and a run on lenbonto.
+- [x] T1 The script and its tests. Files: `skills/loom-audit/scripts/check-docs.mjs`, `tests/check-docs.test.mjs`. Check: `node --test tests/check-docs.test.mjs`, and a run on lenbonto.
 - [ ] T2 The skill, the rules and the registration. Files: `skills/loom-audit/SKILL.md`, `skills/loom-do/SKILL.md`, `skills/loom-review/SKILL.md`, `skills/loom-spec/SKILL.md`, `skills/loom-next/SKILL.md`, `skills/loom-init/templates/loom.md`, `docs/LOOM.md`, `docs/GLOSSARY.md`, `AGENTS.md`, `README.md`, `tests/skills.test.mjs`, and a decision that replaces `20261221-1415-global-skills-for-one-owner`. Check: `node --test tests/*.test.mjs`.
