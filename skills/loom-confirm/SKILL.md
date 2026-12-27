@@ -15,11 +15,22 @@ waiting and recommend `loom-next`.
 
 For each entry, read the work it names and the files it affects today. Say when later work has overtaken it.
 
+Group the entries by the plan row and the work they belong to. The row is the entry's `Plan:` line; without that
+line, take the row of `docs/PLAN.md` that names the work, when there is one.
+
 ## 2. Show
 
 Write one reply that holds every open entry as plain chat text, then end the turn and wait. Use no
-interactive question form. Write for someone who has not read any file. Start with one line per group of
-entries that belong to the same work. Then, for each entry:
+interactive question form. Write for someone who has not read any file. Start with one line per group that
+says how many entries it holds. Then show one group after another, rows in the order of the plan and work
+without a row last. Head each group with one line:
+
+```text
+📌 **P<n> - <what the row is for>** (<work item id or commit message>)
+```
+
+Without a row, head it with what the work was about and the same parentheses. Under the heading, for each
+entry:
 
 ```text
 ❓ **C1** - **<the choice, phrased so that "yes" keeps it>**
@@ -41,7 +52,7 @@ entries that belong to the same work. Then, for each entry:
 ```
 
 Offer every real other way, each with its pros and cons, and no filler. Close by saying that loose answers
-are fine, such as `keep all`, `C2 B` or a sentence, and that an entry left out stays open. No next-actions
+are fine, such as `keep all`, `keep all P2`, `C2 B` or a sentence, and that an entry left out stays open. No next-actions
 menu follows a waiting round.
 
 ## 3. Apply

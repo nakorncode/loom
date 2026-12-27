@@ -8,6 +8,7 @@ Highest id used: C1
 ## C1 - <the choice, as one sentence>
 
 - Work: <work item id, or the message of the commit that made the choice>
+- Plan: <the plan row `P<n>` the work carries out, or ->
 - Date: <YYYY-MM-DD>
 - Chosen: <what was done>
 - Instead of: <the other options>
