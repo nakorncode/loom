@@ -21,7 +21,7 @@ takes it up again.
 
 Stop, saying why, when uncommitted work in the project folder touches what a row would change: a worktree
 would not hold it. Otherwise start; `Where to work` of `../loom-do/SKILL.md` says where each row is done, and a
-row whose work another worktree has open is skipped. Read `docs/GOAL.md`, the plan with its notes, and the
+row whose work another worktree has open is continued there, since the owner named it. Read `docs/GOAL.md`, the plan with its notes, and the
 decisions in force.
 
 ## 3. Each row
@@ -37,6 +37,8 @@ decisions in force.
      section 7 can set it aside.
    - A blocked row does not stop the run: follow section 7 of that skill, then go on with the rows that do
      not depend on it. When unsure whether a row depends on it, it does.
+   - A row that is done but could not be brought back counts as blocked for the rows that depend on it, and the
+     report lists it as not merged.
 3. Say one line: the row, done or blocked, and what comes next.
 
 The serious matters of `../loom-do/SKILL.md` section 3, a rejected push and a merge conflict beyond plain

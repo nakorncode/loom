@@ -39,11 +39,12 @@ Work that turns out bigger than judged moves to section 5; keep what is done as 
 first edit, run `git status` and `git worktree list`. Large work needs a worktree. So does small work when the
 project folder is busy, unless the request continues the unfinished work there.
 
-**Make it** with the harness's worktree feature, on the branch `loom/<id>`. Without that feature, add
-`.worktrees/` to `.git/info/exclude`, then run `git worktree add .worktrees/<id> -b loom/<id> <default>`, or
-`git worktree add .worktrees/<id> loom/<id>` for a branch that exists. A session that already has a worktree
-of its own switches to `loom/<id>` there. Commit and push what the worktree must start with before making it.
-Say in one line where the work is.
+**Make it** with the harness's worktree feature, on the branch `loom/<id>`. Without that feature, run
+`git worktree add .worktrees/<id> -b loom/<id> <default>`, or `git worktree add .worktrees/<id> loom/<id>` for
+a branch that exists. A session that already has a worktree of its own switches to `loom/<id>` there. Either
+way, a worktree folder inside the project goes into `.git/info/exclude`, so that it does not count as
+uncommitted work. Commit and push what the worktree must start with before making it. Say in one line where
+the work is.
 
 Only then set the plan row to `doing`, when the work comes from the plan: write and commit that where `Other
 sessions` says.
@@ -103,9 +104,10 @@ With no work item, on the default branch, or on `loom/<id>` in a worktree when `
 ## 5. Large work
 
 A topic that already has a work file takes this path, whatever its size. When the branch `loom/<id>` exists,
-the work was started: open it in a worktree, or stay in the project folder when that is already on it, merge
-the default branch into it, and go on at the first task that is not ticked, without planning again. A branch
-that another worktree has open is continued there, and only when the owner names the work.
+the work was started: open it in a worktree. When the project folder is already on it, stay there, since Git
+cannot open a branch twice, and keep the branch at the end. Then merge the default branch into it, and go on at
+the first task that is not ticked, without planning again. A branch that another worktree has open is
+continued there, and only when the owner names the work.
 
 1. **Plan.** Write `docs/work/<id>.md` as `../loom-spec/SKILL.md` steps 2 to 5 say. Set `status: active`
    and put the id in the plan row. Commit and push on the default branch in the project folder; when `Other

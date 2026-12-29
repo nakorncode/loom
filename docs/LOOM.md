@@ -64,8 +64,9 @@ Other agents and sessions may be working in the project folder, the one that is 
 - Large work always runs in a worktree. Small work moves to one when the project folder is busy. A request
   that continues the unfinished work there stays in the folder.
 - Decide and make the worktree without asking, and say so in one line. Use the harness's worktree feature;
-  without one, `git worktree add` under `.worktrees/`, listed in `.git/info/exclude`. A session that already
-  has a worktree of its own works there.
+  without one, `git worktree add` under `.worktrees/`. A session that already has a worktree of its own works
+  there. List the folder that holds worktrees in `.git/info/exclude`, so that it does not count as
+  uncommitted work.
 - Never switch the branch of the project folder.
 - Write plan rows, new work files, ideas and whatever takes a new `P`, `I` or `C` id in the project folder
   when it is on the default branch and the file holds no one else's uncommitted change, and commit your own

@@ -67,7 +67,9 @@ Ask again only about an answer that is unclear.
 
 When the entry belongs to work that is `blocked`, its result exists only on the branch `loom/<id>`: open the
 branch in a worktree as `Where to work` of `../loom-do/SKILL.md` says, make the change or undo there, commit
-and push, remove that worktree, and remove the entry on the default branch.
+and push, and remove the entry on the default branch. Remove the worktree only when you made it; one the session
+already had goes back to its earlier branch. When another session has the branch open, leave the entry and say
+so.
 
 An answer that later work must respect becomes a decision, `docs/decisions/<id>.md` from
 `../loom-spec/templates/decision.md`. When the work item file exists, add the answer to its decisions.

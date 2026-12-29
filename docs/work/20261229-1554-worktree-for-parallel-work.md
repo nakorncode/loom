@@ -1,5 +1,5 @@
 ---
-status: active
+status: done
 created: 2026-12-29T15:54:33+07:00
 ---
 
@@ -40,20 +40,31 @@ The decisions above are recorded in `docs/decisions/20261229-1559-worktrees-for-
 
 ## Done when
 
-- [ ] The `loom.md` template and `docs/LOOM.md` state the rule of the decision, at a higher version (read).
-- [ ] `loom-do` says how to check the folder, make the worktree, bring the work back, block and clean up (read).
-- [ ] No other skill tells a session to switch the branch of the project folder or to lose a file with a
+- [x] The `loom.md` template and `docs/LOOM.md` state the rule of the decision, at a higher version (read).
+- [x] `loom-do` says how to check the folder, make the worktree, bring the work back, block and clean up (read).
+- [x] No other skill tells a session to switch the branch of the project folder or to lose a file with a
       worktree (read).
-- [ ] `node --test tests/*.test.mjs` passes (ran).
+- [x] `node --test tests/*.test.mjs` passes (ran).
 
 ## Tasks
 
-- [ ] T1 The rule in every session. Files: `skills/loom-init/templates/loom.md`, `docs/LOOM.md`. Check:
+- [x] T1 The rule in every session. Files: `skills/loom-init/templates/loom.md`, `docs/LOOM.md`. Check:
       `node --test tests/skills.test.mjs`, and both files read the same apart from the language line.
-- [ ] T2 The steps of the workflow. Files: `skills/loom-do/SKILL.md`. Check: `node --test
+- [x] T2 The steps of the workflow. Files: `skills/loom-do/SKILL.md`. Check: `node --test
       tests/skills.test.mjs`, and each decision D1-D8 is followed.
-- [ ] T3 The skills that would contradict it. Files: `skills/loom-autopilot/SKILL.md`,
+- [x] T3 The skills that would contradict it. Files: `skills/loom-autopilot/SKILL.md`,
       `skills/loom-next/SKILL.md`, `skills/loom-confirm/SKILL.md`, `skills/loom-handoff/SKILL.md`,
       `README.md`. Check: `node --test tests/skills.test.mjs`.
 
 ## Result
+
+A loom session now checks the project folder before it changes anything, and works in a worktree when the work
+is large or the folder is busy. Run `loom-init` in an existing project to get the rule (version 22).
+
+- Rule in the template and `docs/LOOM.md` at version 22: read.
+- Steps in `loom-do`: read.
+- No skill switches the project folder's branch or loses a file with a worktree: read.
+- `node --test tests/*.test.mjs`, 63 of 63: ran.
+- Two real sessions working at once under the new rule: person.
+
+Commits: aa198de, 3760ca4, 6cc69ff and the final review fixes. Choices to check: C2, C3, C4.
