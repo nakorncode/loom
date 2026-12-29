@@ -8,6 +8,10 @@ license: MIT
 
 The reader has only the project and this record. Talk in the primary language; the record is English.
 
+Write and read records in the project folder, the one that is not a worktree, also from a session that works
+in a worktree: a record inside a worktree is lost with it. Name the worktree and its branch in the State when
+the work is in one.
+
 Adapted from mattpocock/skills (MIT).
 
 1. Before writing, make sure `.gitignore` at the root of the project lists `docs/handoff/`: create the file

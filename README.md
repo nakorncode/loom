@@ -106,8 +106,10 @@ A file appears only when the work needs it.
 - **Small work** gets a task list, is checked, committed and uploaded. No extra document.
 - Work of any size is compared with your goal and decisions before it closes, and what it made untrue is
   corrected with it. Each commit says why you wanted the change.
-- **Large work** gets one file in `docs/work/` and its own branch. Each task is reviewed, then the whole, and
-  the branch is merged.
+- **Large work** gets one file in `docs/work/`, its own branch and its own Git worktree. Each task is
+  reviewed, then the whole, and the branch is merged.
+- **Other sessions** are left alone: when the project folder holds unfinished work, small work moves to a
+  worktree too.
 - The agent commits and uploads **without asking**. It does not force-push, does not commit secrets and does
   not make a repository public unless you choose it. Undo anything with a revert.
 - A choice the agent had to make for you, and was not sure of, is written in `docs/CHOICES.md` until you

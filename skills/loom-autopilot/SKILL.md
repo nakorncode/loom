@@ -19,8 +19,10 @@ takes it up again.
 
 ## 2. Before starting
 
-Be on the default branch with no uncommitted change that a row would touch; otherwise say so and stop. Read
-`docs/GOAL.md`, the plan with its notes, and the decisions in force.
+Stop, saying why, when uncommitted work in the project folder touches what a row would change: a worktree
+would not hold it. Otherwise start; `Where to work` of `../loom-do/SKILL.md` says where each row is done, and a
+row whose work another worktree has open is skipped. Read `docs/GOAL.md`, the plan with its notes, and the
+decisions in force.
 
 ## 3. Each row
 

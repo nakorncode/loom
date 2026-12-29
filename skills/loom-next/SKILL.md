@@ -11,7 +11,9 @@ Read, then recommend. Write nothing and start no other skill. Talk in the primar
 ## Read
 
 `docs/LOOM.md`, `docs/GOAL.md`, `docs/PLAN.md`, the `status` of each file in `docs/work/`, the open entries of
-`docs/CHOICES.md`, `git status`, the `loom/*` branches and whether there is a remote.
+`docs/CHOICES.md`, `git status`, `git worktree list`, the `loom/*` branches and whether there is a remote. A
+work item whose branch another worktree has open is in another session's hands: say so, and recommend it only
+to an owner who wants to take it over.
 
 ## Choose
 
