@@ -20,6 +20,7 @@ same id. The owner wants a check before any work starts, and a worktree when it 
 | A linked worktree cannot push or fetch into the branch the main folder has checked out | verified: scratch repository |
 | `git merge --ff-only` run in the main folder works while it holds an untracked file | verified: scratch repository |
 | A new worktree does not receive uncommitted or untracked files | verified: scratch repository |
+| Claude Code refuses git commands in the project folder while a session is inside its worktree | verified: this work, 2026-12-29 |
 | Git cannot show whether another agent is using a clean folder | unverified: no git command was found that reports it |
 
 ## Decisions

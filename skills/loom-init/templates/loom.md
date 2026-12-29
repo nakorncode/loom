@@ -1,4 +1,4 @@
-<!-- loom v:21 -->
+<!-- loom v:22 -->
 # How this project works with loom
 
 This project keeps its goal, plans, knowledge and history as documents. Follow this file in every session,
@@ -44,8 +44,9 @@ When a request matches a row, use that skill. Any other request to change someth
   its body: what the owner wanted and what it gives them, in their terms and in English, not how the code
   changed.
 - Push after each commit when the repository has a remote. Do not ask.
-- Small work goes on the default branch. Large work goes on a branch `loom/<id>`, which is merged back and
-  deleted after its review passes. Open a pull request only when the owner asks.
+- Small work goes on the default branch. Large work, and small work that needs a worktree, goes on a branch
+  `loom/<id>`, which is merged back and deleted after its review passes. Open a pull request only when the
+  owner asks.
 - Commit only what you changed. Leave the owner's other uncommitted changes as they are.
 - Never force-push or rewrite pushed history.
 - Never commit secrets, credentials or personal data. Look at what is staged before each commit.
@@ -53,6 +54,31 @@ When a request matches a row, use that skill. Any other request to change someth
 - Ask first before a loss that a revert cannot restore, spending money, sending anything outside this
   machine other than the push to this project's remote, or changing files outside this project.
 - When a push is rejected, or a merge conflicts in more than plain document text, stop and say so.
+
+## Other sessions
+
+Other agents and sessions may be working in the project folder, the one that is not a worktree.
+
+- Before the first change, run `git status` and `git worktree list`. The project folder is busy when it holds
+  uncommitted work or is not on the default branch.
+- Large work always runs in a worktree. Small work moves to one when the project folder is busy. A request
+  that continues the unfinished work there stays in the folder.
+- Decide and make the worktree without asking, and say so in one line. Use the harness's worktree feature;
+  without one, `git worktree add` under `.worktrees/`, listed in `.git/info/exclude`. A session that already
+  has a worktree of its own works there.
+- Never switch the branch of the project folder.
+- Write plan rows, new work files, ideas and whatever takes a new `P`, `I` or `C` id in the project folder
+  when it is on the default branch and the file holds no one else's uncommitted change, and commit your own
+  files at once. Otherwise write them in the worktree. Handoff records always go in the project folder.
+- Where the harness keeps a session inside its worktree, leave the worktree to work in the project folder.
+  When it cannot be left, write in the worktree and keep the branch for the owner.
+- A new worktree holds no uncommitted or ignored file. Install what the checks need. Copy a local settings
+  file from the project folder only when a check cannot run without it, and never commit it.
+- To bring finished work back, merge the default branch into its branch and rerun the checks, then run
+  `git merge --ff-only` in the project folder when it is on the default branch and Git accepts. Push, and
+  remove the worktree and branch you made. Otherwise keep the branch and tell the owner.
+- A work item whose branch another worktree has open belongs to that session: skip it and say so. When the
+  owner names it, continue in that worktree.
 
 ## Documents
 
