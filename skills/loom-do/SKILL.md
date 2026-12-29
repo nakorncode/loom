@@ -15,10 +15,11 @@ Adapted from mattpocock/skills (MIT).
 ## 1. Understand
 
 Take what was named: a request in plain words, a row `P<n>` of `docs/PLAN.md`, or a work item id. With
-nothing named, continue the one `active` or `open` work item in `docs/work/`; ask when several qualify.
+nothing named, continue the one `active` or `open` work item in `docs/work/`, leaving out one whose branch
+another worktree has open, and saying so; ask when several qualify.
 
 Read what bears on it: `docs/GOAL.md`, the decisions in `docs/decisions/`, the notes in `docs/tools/` and the
-words in `docs/GLOSSARY.md`. Set the row to `doing` when the work comes from the plan.
+words in `docs/GLOSSARY.md`.
 
 ## 2. Size it
 
@@ -31,6 +32,33 @@ it; it finishes in this session; and it needs about five steps or fewer. Follow 
 several independent parts. Follow section 5.
 
 Work that turns out bigger than judged moves to section 5; keep what is done as its first task.
+
+## Where to work
+
+`Other sessions` in `docs/LOOM.md` says when work needs a worktree and where documents are written. Before the
+first edit, run `git status` and `git worktree list`. Large work needs a worktree. So does small work when the
+project folder is busy, unless the request continues the unfinished work there.
+
+**Make it** with the harness's worktree feature, on the branch `loom/<id>`. Without that feature, add
+`.worktrees/` to `.git/info/exclude`, then run `git worktree add .worktrees/<id> -b loom/<id> <default>`, or
+`git worktree add .worktrees/<id> loom/<id>` for a branch that exists. A session that already has a worktree
+of its own switches to `loom/<id>` there. Commit and push what the worktree must start with before making it.
+Say in one line where the work is.
+
+Only then set the plan row to `doing`, when the work comes from the plan: write and commit that where `Other
+sessions` says.
+
+**Bring it back** when the work is finished:
+
+1. In the worktree, merge the default branch into `loom/<id>` when it has moved, and rerun the checks; never
+   rebase what was pushed.
+2. Leave the worktree. In the project folder, when it is on the default branch, run
+   `git merge --ff-only loom/<id>` and push.
+3. Remove the worktree, then delete the branch, locally and on the remote. Remove only what this work made.
+   A worktree the session already had stays: switch it back to the branch it was on before deleting.
+
+When the project folder is not on the default branch, Git refuses the merge, or the harness keeps the session
+inside its worktree, keep the branch, push it, and tell the owner the command that brings it back.
 
 ## 3. Choices
 
@@ -63,23 +91,26 @@ and commit it by itself or with the work it belongs to.
 
 ## 4. Small work
 
-On the default branch, with no work item:
+With no work item, on the default branch, or on `loom/<id>` in a worktree when `Where to work` asks for one:
 
 1. Do the work.
 2. Check it: run the command that `AGENTS.md` names for what changed. With none, open or read the result and
    compare it with the request.
 3. Compare it with the documents, as section 6 says, and set the plan row to `done`.
 4. Commit all of it together and push, checking the message between the two as section 6 says.
+5. From a worktree, bring the work back.
 
 ## 5. Large work
 
 A topic that already has a work file takes this path, whatever its size. When the branch `loom/<id>` exists,
-the work was started: switch to it, merge the default branch into it, and go on at the first task that is not
-ticked, without planning again.
+the work was started: open it in a worktree, or stay in the project folder when that is already on it, merge
+the default branch into it, and go on at the first task that is not ticked, without planning again. A branch
+that another worktree has open is continued there, and only when the owner names the work.
 
 1. **Plan.** Write `docs/work/<id>.md` as `../loom-spec/SKILL.md` steps 2 to 5 say. Set `status: active`
-   and put the id in the plan row. Commit and push on the default branch.
-2. **Branch.** Switch to `loom/<id>`, creating it from the default branch when it does not exist.
+   and put the id in the plan row. Commit and push on the default branch in the project folder; when `Other
+   sessions` rules that out, make the worktree first and commit on the branch.
+2. **Worktree.** Make it for `loom/<id>` as `Where to work` says, and do every task there.
 3. **Each task**, one at a time and in order:
    - Do it, changing only what it names. A sub-agent may do it; see Sub-agents.
    - Run its check.
@@ -92,9 +123,7 @@ ticked, without planning again.
 5. **Close**, only when the last review passes; otherwise follow section 7. Write `## Result`, tick the
    items of "Done when" that hold, set `status: done` and the plan row to `done`. Compare the whole branch
    with the documents, as section 6 says with the default branch as `<base>`, and commit.
-6. **Merge.** When the default branch has moved, merge it into `loom/<id>` and rerun the checks; never
-   rebase what was pushed. Then fast-forward the default branch to `loom/<id>`, push, and delete the branch,
-   locally and on the remote.
+6. **Merge.** Bring the work back, as `Where to work` says.
 
 A file the owner changed and did not commit is left alone. When a task needs that very file, ask.
 
@@ -125,19 +154,24 @@ script only notes it.
 
 ## 7. Blocked
 
-After two failed attempts at a task, or a last review that does not pass:
+After two failed attempts at a task, or a last review that does not pass, first see whether step 2 can be
+done: the project folder is on the default branch, the files it writes hold no one else's uncommitted change,
+and the session can work there. When it cannot, take nothing out in step 1, skip step 2 and say that all of
+it is on the branch.
 
 1. On `loom/<id>`, write what failed under the task, set `status: blocked`, and take out of
    `docs/CHOICES.md` the entries this branch added, keeping them for step 2. Commit it together with the
    partial changes of this work, the message saying they are not reviewed. Push.
-2. On the default branch, set the work file to `status: blocked`, set the plan row to `blocked` with a note
-   that names the branch, and add those entries to `docs/CHOICES.md`, keeping their ids and the highest id.
+2. In the project folder, on the default branch, set the work file to `status: blocked`, set the plan row to
+   `blocked` with a note that names the branch, and add those entries to `docs/CHOICES.md`, keeping their ids and the highest id.
    An entry then lives in one place only. Copy there too the rows this branch added to `docs/IDEAS.md` and
    their files in `docs/ideas/`, with the same ids and highest id, so that no idea is stranded and no id is
    used twice. Do the same with each decision the owner made in chat during this work, and delete there the
    ones it replaces; when the code on the default branch does not follow it yet, say so in the work file.
    Commit and push that.
-3. Say what is needed to go on.
+3. Leave the worktree and remove it when this work made it, keeping the branch, so that the work can be taken
+   up again. When the harness does not let the session leave, keep it and say where it is. Say what is needed
+   to go on.
 
 To continue, set `status: active` on the branch after merging the default branch into it, and take the task
 again.
