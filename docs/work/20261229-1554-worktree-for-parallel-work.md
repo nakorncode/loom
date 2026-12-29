@@ -1,5 +1,5 @@
 ---
-status: open
+status: active
 created: 2026-12-29T15:54:33+07:00
 ---
 
@@ -35,10 +35,24 @@ same id. The owner wants a check before any work starts, and a worktree when it 
 | D7 | The rule goes into the `loom.md` template and `docs/LOOM.md`, and the steps into `loom-do`. | The owner chose Q7 = A: the problem also arises when no skill is invoked. |
 | D8 | A work item whose branch is open in another worktree is skipped, and the owner is told. Named by the owner, it is continued in that worktree. | The owner chose Q8 = A: `git worktree list` already shows it, with no claim file. |
 
-The decisions above are recorded in `docs/decisions/20261229-1559-worktrees-for-parallel-work.md`. No skill or template follows it yet.
+The decisions above are recorded in `docs/decisions/20261229-1559-worktrees-for-parallel-work.md`.
 
 ## Done when
 
+- [ ] The `loom.md` template and `docs/LOOM.md` state the rule of the decision, at a higher version (read).
+- [ ] `loom-do` says how to check the folder, make the worktree, bring the work back, block and clean up (read).
+- [ ] No other skill tells a session to switch the branch of the project folder or to lose a file with a
+      worktree (read).
+- [ ] `node --test tests/*.test.mjs` passes (ran).
+
 ## Tasks
+
+- [ ] T1 The rule in every session. Files: `skills/loom-init/templates/loom.md`, `docs/LOOM.md`. Check:
+      `node --test tests/skills.test.mjs`, and both files read the same apart from the language line.
+- [ ] T2 The steps of the workflow. Files: `skills/loom-do/SKILL.md`. Check: `node --test
+      tests/skills.test.mjs`, and each decision D1-D8 is followed.
+- [ ] T3 The skills that would contradict it. Files: `skills/loom-autopilot/SKILL.md`,
+      `skills/loom-next/SKILL.md`, `skills/loom-confirm/SKILL.md`, `skills/loom-handoff/SKILL.md`,
+      `README.md`. Check: `node --test tests/skills.test.mjs`.
 
 ## Result
